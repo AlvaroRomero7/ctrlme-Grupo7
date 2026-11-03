@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Limpieza (pendiente) · Ctrl+Me</title>
-  <meta name="description" content="Recomendaciones de limpieza digital en Ctrl+Me (módulo pendiente de desarrollo).">
+  <title>Limpieza · Ctrl+Me</title>
+  <meta name="description" content="Guías para revisar cuentas, publicaciones, privacidad y datos en los servicios que utilizas.">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/comun.css">
-  <!-- Estilos propios del módulo: crear assets/css/limpieza.css y enlazarlo aquí -->
+  <link rel="stylesheet" href="assets/css/limpieza.css">
   <script src="assets/js/comun.js" defer></script>
-  <!-- Lógica propia del módulo: crear assets/js/limpieza.js y enlazarlo aquí con defer -->
+  <script src="assets/js/limpieza.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -59,35 +59,80 @@
   </header>
 
   <main id="contenido" class="principal" tabindex="-1">
-    <!-- ===== INICIO DEL CONTENIDO DEL MÓDULO LIMPIEZA =====
-         Página base preparada en la estructura común. Sustituir esta sección
-         al desarrollar el módulo, manteniendo un único <h1>. -->
-    <h1>Limpieza</h1>
-
-    <div class="aviso aviso--pendiente">
-      <svg class="aviso__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <div>
-        <p class="aviso__titulo">Módulo pendiente de desarrollo</p>
-        <p>Esta sección todavía no está disponible en el prototipo v2.0. Puedes usar el menú para ir a otro módulo.</p>
+    <noscript>
+      <div class="aviso aviso--pendiente">
+        <div>
+          <p class="aviso__titulo">Activa JavaScript para usar las guías</p>
+          <p>La navegación común sigue disponible. La búsqueda, los filtros y las instrucciones de Limpieza necesitan JavaScript.</p>
+        </div>
       </div>
-    </div>
+    </noscript>
 
-    <p>Este módulo ofrecerá recomendaciones para revisar tu presencia digital. Las acciones las realizarás tú en cada servicio.</p>
+    <section id="vista-listado" aria-labelledby="titulo-limpieza">
+      <header class="limpieza__cabecera">
+        <h1 id="titulo-limpieza" tabindex="-1">Limpieza</h1>
+        <p class="introduccion">Guías para revisar cuentas, publicaciones, privacidad y datos en los servicios que utilizas.</p>
+      </header>
 
-    <section aria-labelledby="titulo-previsto">
-      <h2 id="titulo-previsto">Qué está previsto</h2>
-      <p>Funciones definidas en los requisitos de la práctica 1:</p>
-      <ul>
-        <li><strong>RF05.</strong> Recomendaciones relacionadas con los hábitos declarados, indicando la acción, el motivo y la prioridad propuesta.</li>
-        <li><strong>RF06.</strong> Instrucciones paso a paso, un ejemplo y enlaces a la ayuda del servicio. Distinción entre cerrar una cuenta, retirar publicaciones y solicitar el borrado de datos.</li>
-      </ul>
+      <div class="aviso aviso--info limpieza__aviso">
+        <svg class="aviso__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></svg>
+        <div>
+          <p class="aviso__titulo">Tú decides y haces los cambios en cada servicio</p>
+          <p>Ctrl+Me no consulta tus cuentas, no guarda lo que escribas o elijas y no elimina nada. La búsqueda y las situaciones solo filtran estas guías en esta pantalla; los ejemplos son ficticios.</p>
+        </div>
+      </div>
+
+      <section class="limpieza__controles" aria-labelledby="titulo-controles">
+        <h2 id="titulo-controles">Busca una recomendación</h2>
+
+        <form id="form-busqueda" class="buscador" role="search">
+          <label class="campo__etiqueta" for="campo-busqueda">Buscar recomendaciones</label>
+          <span class="campo__ayuda" id="ayuda-busqueda">Busca palabras del título o de la descripción.</span>
+          <div class="buscador__fila">
+            <input class="entrada limpieza__busqueda" id="campo-busqueda" name="q" type="search" aria-describedby="ayuda-busqueda">
+            <button class="boton boton--principal" type="submit">Buscar</button>
+          </div>
+        </form>
+
+        <fieldset class="limpieza__situaciones">
+          <legend>Elige situaciones que te describen (opcional)</legend>
+          <p class="campo__ayuda" id="ayuda-situaciones">Puedes elegir varias. Se mostrarán las guías de cualquiera de esas situaciones, combinadas con la búsqueda. Si no marcas ninguna, verás todas.</p>
+          <ul class="filtros-limpieza" aria-describedby="ayuda-situaciones">
+            <li><button class="filtro-limpieza" type="button" data-situacion="todos" aria-pressed="true"><span class="filtro-limpieza__marca" aria-hidden="true">✓</span><span>Todos</span></button></li>
+            <li><button class="filtro-limpieza" type="button" data-situacion="cuentas" aria-pressed="false"><span class="filtro-limpieza__marca" aria-hidden="true">✓</span><span>Conservo cuentas antiguas</span></button></li>
+            <li><button class="filtro-limpieza" type="button" data-situacion="privacidad" aria-pressed="false"><span class="filtro-limpieza__marca" aria-hidden="true">✓</span><span>Quiero revisar quién ve mis publicaciones</span></button></li>
+            <li><button class="filtro-limpieza" type="button" data-situacion="publicaciones" aria-pressed="false"><span class="filtro-limpieza__marca" aria-hidden="true">✓</span><span>Tengo publicaciones antiguas que revisar</span></button></li>
+            <li><button class="filtro-limpieza" type="button" data-situacion="datos" aria-pressed="false"><span class="filtro-limpieza__marca" aria-hidden="true">✓</span><span>Quiero saber qué datos conserva un servicio</span></button></li>
+            <li><button class="filtro-limpieza" type="button" data-situacion="herramientas" aria-pressed="false"><span class="filtro-limpieza__marca" aria-hidden="true">✓</span><span>Quiero revisar actividad o aplicaciones conectadas</span></button></li>
+          </ul>
+        </fieldset>
+
+        <div class="acciones limpieza__acciones-filtros">
+          <button class="boton boton--secundario" id="boton-restablecer" type="button">Restablecer búsqueda y filtros</button>
+        </div>
+      </section>
+
+      <section class="limpieza__resultados" aria-labelledby="titulo-resultados">
+        <h2 id="titulo-resultados" tabindex="-1">Recomendaciones</h2>
+        <p id="estado-resultados" class="resultados__estado" role="status" aria-atomic="true"></p>
+
+        <div id="sin-resultados" class="sin-resultados" hidden>
+          <p id="texto-sin-resultados">No hay recomendaciones que coincidan con la búsqueda y las situaciones elegidas.</p>
+          <button class="boton boton--secundario" id="boton-mostrar-todas" type="button">Mostrar todas las recomendaciones</button>
+        </div>
+
+        <ul id="lista-recomendaciones" class="rejilla-tarjetas lista-recomendaciones"></ul>
+      </section>
+
+      <div id="aviso-recomendacion-no-encontrada" class="aviso aviso--error" role="alert" hidden>
+        <div>
+          <p class="aviso__titulo">No se encuentra esa guía</p>
+          <p>La recomendación puede haberse movido o la dirección puede estar incompleta. Aquí tienes el listado disponible.</p>
+        </div>
+      </div>
     </section>
 
-    <div class="acciones">
-      <a class="boton boton--secundario" href="index.html">Volver al inicio</a>
-      <a class="boton boton--secundario" href="aprender.html">Ir a Aprender</a>
-    </div>
-    <!-- ===== FIN DEL CONTENIDO DEL MÓDULO LIMPIEZA ===== -->
+    <section id="vista-detalle" class="limpieza__detalle" aria-label="Detalle de la recomendación" hidden></section>
   </main>
 
   <footer class="pie">
