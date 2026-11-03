@@ -74,13 +74,13 @@
 .filtro[aria-pressed="true"] {
   background: var(--color-principal);
   border-color: var(--color-principal);
-  color: #FFFFFF;
+  color: var(--color-sobre-principal);
   font-weight: bold;
 }
 
 .filtro[aria-pressed="true"]:hover {
   background: var(--color-principal-oscuro);
-  color: #FFFFFF;
+  color: var(--color-sobre-principal);
 }
 
 .filtro__marca {
@@ -202,6 +202,7 @@
   height: auto;
   margin: 0 auto;
   border-radius: var(--radio-pequeno);
+  background: var(--color-fondo-figura);
 }
 
 .figura figcaption {

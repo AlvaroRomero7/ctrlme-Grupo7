@@ -101,7 +101,7 @@
 }
 
 .filtro-limpieza[aria-pressed="true"] {
-  color: #FFFFFF;
+  color: var(--color-sobre-principal);
   background: var(--color-principal);
   border-color: var(--color-principal);
   font-weight: bold;

@@ -20,6 +20,18 @@ Los identificadores RF y RNF y las necesidades N-E proceden de la memoria de la 
 | **RNF06** (acciones descriptivas, legibilidad, volver) | Enlaces «Leer la guía «título»» (nombre accesible con el título); «Volver a las guías» arriba y abajo del detalle; texto base 1rem e interlineado 1,5; controles de al menos 44 px. | Teclado: Enter abre la guía y el foco va al título; «Volver a las guías» devuelve el foco al enlace de origen y conserva `q` y `tema`. El botón Atrás del navegador hace lo mismo y Adelante vuelve a abrir la guía. | — |
 | **N-E01** / **N-E05** | Búsqueda y filtros (N-E01); jerarquía, tamaño de texto, contraste y botones grandes en PC y móvil (N-E05). | Ver filas anteriores. | Validación con personas usuarias. |
 
+### Ampliación del 3/11/2026: internacionalización y personalización
+
+Se añaden para cubrir dos aspectos de la rúbrica de evaluación entre iguales del enunciado de la práctica 2: la internacionalización (indicador «Accesibilidad») y la personalización (indicador «Flexibilidad»). Son **decisiones de implementación de la v2.0**, no requisitos RF/RNF de la memoria de la práctica 1.
+
+| Aspecto | Elementos implementados | Comprobado (3/11/2026) | Pendiente |
+|---|---|---|---|
+| **Internacionalización** (Aprender e Inicio) | Selector Español/English en «Preferencias». `lang` del documento cambia a `en`; nombres de idioma marcados con su `lang`. Traducidos: navegación, «Saltar al contenido», pie, Inicio, interfaz de Aprender, las 5 guías, `alt`, pies de imagen y las 5 ilustraciones (`aprender-*-en.svg`). Búsqueda sobre el idioma mostrado. Enlaces externos en español con `hreflang="es"` y aviso «Website in Spanish». Cambio de idioma sin recargar y sin perder el foco. | Cambio ES→EN y EN→ES en listado y en guía; `lang`, título del documento, navegación, tarjetas, recuento de resultados, sin resultados y guía en inglés; «passwords» → 1 guía; imágenes en inglés cargan; volver al listado devuelve el foco a la tarjeta; preferencia conservada en Inicio. | Revisión del inglés por el equipo. Test, Huella y Limpieza no se traducen (el panel lo avisa y mantienen `lang="es"`). |
+| **Personalización** (todas las páginas) | Tamaño del texto (100 %, 125 %, 150 %) y tema (Claro, Oscuro, Según el dispositivo). Guardado en `localStorage`; si no está disponible, se aplica solo en la página abierta. Paleta oscura con las mismas variables; nueva variable `--color-sobre-principal` para el texto sobre morado (sustituye a `#FFFFFF` en `comun.css`, `aprender.css` y una línea de `limpieza.css`). | 150 % aplicado; fondo oscuro aplicado y conservado al pasar a Limpieza; «Según el dispositivo» sigue al sistema oscuro. Contraste del tema oscuro (fórmula WCAG): texto/fondo 16,30:1; texto secundario/superficie 9,85:1; enlaces/fondo 9,67:1; texto de botón principal 8,66:1; bordes de controles/superficie 5,71:1; etiquetas y errores ≥ 6,49:1. | WAVE y validador de contraste externo en tema oscuro. |
+| **Panel de preferencias** | Botón «Preferencias» con `aria-expanded` y `aria-controls`; panel no modal con `fieldset`/`legend` y botones de opción nativos; «Cerrar preferencias» y Escape devuelven el foco al botón. En móvil, junto al logotipo; en PC, bajo el logotipo en el menú lateral. | Escape cierra y devuelve el foco. 70 pulsaciones de Tab en móvil (375 px) con el panel abierto, en los dos idiomas: ningún elemento con foco queda tapado por la barra inferior. | Lectores de pantalla. |
+
+**Comprobación automática con axe-core 4.x** (no es WAVE): 260 vistas (las 5 páginas, las 5 guías y el estado sin resultados; español e inglés; tema claro y oscuro; 1280, 375 y 320 px; texto al 125 % y 150 %; con el panel abierto en Aprender y Limpieza), reglas WCAG 2.0, 2.1 y 2.2 A/AA y buenas prácticas: **0 incidencias**. Ninguna vista con desplazamiento horizontal, sin errores de JavaScript ni recursos rotos. Se repitieron las 45 pruebas de recorrido del 3/11 (búsqueda, filtros, detalle, Atrás/Adelante, foco) con los mismos resultados.
+
 ## 2. Modificaciones respecto a las capturas del prototipo v1.0
 
 Diferencias entre las capturas de la memoria (apartado 8, figuras 13 y 14) y la v2.0. Son **cambios introducidos en la v2.0**; las capturas antiguas no los incluían.
@@ -50,7 +62,7 @@ Se conserva el nombre «Limpieza» (la memoria menciona un posible cambio de nom
 
 ## 4. Pendiente (no realizado)
 
-- WAVE y un validador de contraste externo (los exige el enunciado de la práctica 2). Se hacen sobre las URL locales indicadas en el README.
+- WAVE y un validador de contraste externo (los exige el enunciado de la práctica 2), también en inglés y en tema oscuro. Se hacen sobre las URL locales indicadas en el README. Las comprobaciones con axe-core no los sustituyen.
 - Validación del HTML con el validador del W3C.
 - Pruebas con lectores de pantalla (NVDA, VoiceOver, TalkBack) y con zoom real del navegador o del sistema en dispositivos.
 - Pruebas con personas usuarias.

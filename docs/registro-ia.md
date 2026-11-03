@@ -347,3 +347,42 @@ El resultado debe ser una base común reutilizable y mi módulo Aprender funcion
 | Navegador integrado de la aplicación | Pruebas funcionales, de teclado, de vista en PC y móvil (375 px y 320 px), de texto ampliado y de enlaces o recursos rotos. |
 
 No se usaron otras herramientas de IA en esta sesión. No se han ejecutado WAVE ni lectores de pantalla.
+
+## Sesión del 3/11/2026
+
+- **Herramienta:** Claude (claude.ai, chat con herramientas de código) con el modelo Claude Opus 5.5 de Anthropic.
+- **Persona que la utilizó:** integrante del grupo 7 responsable de Aprender (*completar el nombre*).
+- **Finalidad:** revisar el prototipo v2.0 de Aprender tras la incorporación de Limpieza y añadir internacionalización (español/inglés) y personalización (tamaño del texto y tema), aspectos que menciona la rúbrica de evaluación de la práctica 2.
+- **Archivos aportados:** enunciado de la práctica 2 (PDF), memoria de la práctica 1 (PDF) y ZIP del repositorio.
+
+### Mensajes enviados en la sesión (literales)
+
+1. «tengo q hacer la parte 2, te adjunto la memoria de la parte anterior. Yo no hago ni test nu huella ni limpieza, hago la otra. https://github.com/AlvaroRomero7/ctrlme-Grupo7» (con los dos PDF adjuntos).
+2. ZIP del repositorio, sin texto (el repositorio es privado y no se pudo clonar).
+3. Respuesta a una pregunta de opciones de la IA sobre qué hacer con Aprender: «Revisar v2.0 para el vídeo».
+4. «cumple todas las especificaciones necesarias q pide la practica?»
+5. «pues metelo al 100% haciendo lo q pide»
+
+### Herramientas que usó la IA durante la sesión
+
+| Herramienta | Uso |
+|---|---|
+| `git` | Intento de clonar el repositorio (rechazado por ser privado). Repositorio local temporal solo para ver los cambios; no se hizo *commit* en el repositorio del grupo ni *push*. |
+| `unzip` | Extraer el ZIP del repositorio. |
+| Python (`http.server`) | Servidor estático local para las pruebas. |
+| Playwright con Google Chrome sin interfaz | Recorridos funcionales, teclado, historial, foco, vistas a 1280, 375 y 320 px, texto al 125 % y 150 %, idiomas y temas, capturas para revisión visual. |
+| axe-core (paquete npm) | Comprobación automática de accesibilidad (WCAG 2.0–2.2 A/AA y buenas prácticas) en 260 vistas. **No es WAVE.** |
+| Node.js | Comprobar la sintaxis de `comun.js` y `aprender.js`. |
+| Scripts de Python temporales | Marcar textos para traducción en `index.html` y `aprender.html`, generar las ilustraciones en inglés a partir de las españolas y calcular relaciones de contraste del tema oscuro. No forman parte del repositorio. |
+
+No se han ejecutado WAVE, un validador de contraste externo, el validador del W3C ni lectores de pantalla, ni se han hecho pruebas con personas. Las traducciones al inglés son de la IA y deben revisarse.
+
+### Archivos modificados o creados
+
+- `assets/js/comun.js`: panel de preferencias, guardado de preferencias e infraestructura de traducción (y textos en inglés de la base e Inicio).
+- `assets/css/comun.css`: tamaños de texto, tema oscuro, estilos del panel y variable `--color-sobre-principal`.
+- `assets/js/aprender.js`, `assets/css/aprender.css`, `aprender.html`: Aprender en inglés.
+- `index.html`: Inicio en inglés y texto de la tarjeta de Limpieza en presente («Recomendaciones para…»), porque el módulo ya está disponible.
+- `assets/css/limpieza.css`: **una línea** (`color: #FFFFFF` → `var(--color-sobre-principal)` en el filtro activo) para que el filtro de Limpieza sea legible en el tema oscuro. Avisar a su responsable.
+- Nuevos: `assets/img/aprender-{visibilidad,cuentas,ia,suplantacion,contenido}-en.svg`.
+- `README.md` y `docs/registro-tecnico-aprender.md`: documentación de los cambios y comprobaciones.

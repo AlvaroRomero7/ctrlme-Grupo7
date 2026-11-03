@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-idiomas="es en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inicio · Ctrl+Me</title>
-  <meta name="description" content="Ctrl+Me: aplicación educativa para comprender y cuidar tu identidad digital.">
+  <title data-i18n="inicio.titulo">Inicio · Ctrl+Me</title>
+  <meta name="description" data-i18n-attr="content:inicio.meta" content="Ctrl+Me: aplicación educativa para comprender y cuidar tu identidad digital.">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/comun.css">
   <script src="assets/js/comun.js" defer></script>
@@ -57,8 +57,8 @@
   </header>
 
   <main id="contenido" class="principal" tabindex="-1">
-    <h1>Conoce, protege y mejora tu identidad digital</h1>
-    <p class="introduccion">
+    <h1 data-i18n="inicio.h1">Conoce, protege y mejora tu identidad digital</h1>
+    <p class="introduccion" data-i18n="inicio.intro">
       Ctrl+Me te ayuda a entender qué información compartes en Internet y qué puedes hacer
       para cuidarla. Es una herramienta educativa y orientativa: no entra en tus cuentas
       ni busca datos sobre ti.
@@ -67,13 +67,13 @@
     <div class="aviso aviso--info">
       <svg class="aviso__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></svg>
       <div>
-        <p class="aviso__titulo">Sin registro ni inicio de sesión</p>
-        <p>No necesitas crear una cuenta. Ctrl+Me nunca te pedirá contraseñas y los ejemplos que verás son ficticios.</p>
+        <p class="aviso__titulo" data-i18n="inicio.aviso.titulo">Sin registro ni inicio de sesión</p>
+        <p data-i18n="inicio.aviso.texto">No necesitas crear una cuenta. Ctrl+Me nunca te pedirá contraseñas y los ejemplos que verás son ficticios.</p>
       </div>
     </div>
 
-    <h2>Elige por dónde empezar</h2>
-    <p>Puedes abrir los módulos en el orden que prefieras. Para leer las guías de Aprender no hace falta hacer antes el test.</p>
+    <h2 data-i18n="inicio.h2">Elige por dónde empezar</h2>
+    <p data-i18n="inicio.orden">Puedes abrir los módulos en el orden que prefieras. Para leer las guías de Aprender no hace falta hacer antes el test.</p>
 
     <ul class="rejilla-tarjetas">
       <li>
@@ -82,42 +82,42 @@
             <svg class="tarjeta-modulo__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8.5 9 1.5 1.5L13.5 7"/><path d="M8.5 15h7"/></svg>
             <h3>Test</h3>
           </div>
-          <p>Permitirá responder preguntas breves sobre tus hábitos digitales y recibir una orientación. No será un examen de conocimientos.</p>
-          <p><span class="etiqueta etiqueta--pendiente">Pendiente de desarrollo</span></p>
-          <a class="boton boton--secundario" href="test.html">Ir a Test</a>
+          <p data-i18n="inicio.test.texto">Permitirá responder preguntas breves sobre tus hábitos digitales y recibir una orientación. No será un examen de conocimientos.</p>
+          <p><span class="etiqueta etiqueta--pendiente" data-i18n="inicio.pendiente">Pendiente de desarrollo</span></p>
+          <a class="boton boton--secundario" href="test.html" data-i18n="inicio.test.ir">Ir a Test</a>
         </article>
       </li>
       <li>
         <article class="tarjeta tarjeta-modulo">
           <div class="tarjeta-modulo__cabecera">
             <svg class="tarjeta-modulo__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15c.3-1 .5-2 .5-3a7 7 0 0 1 12.6-4.2"/><path d="M19 11.5c0 3.5-.6 6.5-1.6 9"/><path d="M6.8 18.8C7.6 16.8 8 14.5 8 12a4 4 0 0 1 8 0c0 2.2-.3 4.3-1 6.3"/><path d="M12 12c0 3-.6 5.8-1.8 8.5"/></svg>
-            <h3>Huella</h3>
+            <h3 data-i18n="inicio.huella.titulo">Huella</h3>
           </div>
-          <p>Permitirá organizar por categorías la información que tú indiques que compartes. No buscará datos en Internet.</p>
-          <p><span class="etiqueta etiqueta--pendiente">Pendiente de desarrollo</span></p>
-          <a class="boton boton--secundario" href="huella.html">Ir a Huella</a>
+          <p data-i18n="inicio.huella.texto">Permitirá organizar por categorías la información que tú indiques que compartes. No buscará datos en Internet.</p>
+          <p><span class="etiqueta etiqueta--pendiente" data-i18n="inicio.pendiente">Pendiente de desarrollo</span></p>
+          <a class="boton boton--secundario" href="huella.html" data-i18n="inicio.huella.ir">Ir a Huella</a>
         </article>
       </li>
       <li>
         <article class="tarjeta tarjeta-modulo">
           <div class="tarjeta-modulo__cabecera">
             <svg class="tarjeta-modulo__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3l-3.5 8"/><path d="M7 11h9l2 10H5z"/><path d="M9.5 15.5v5M13.5 15.5v5"/></svg>
-            <h3>Limpieza</h3>
+            <h3 data-i18n="inicio.limpieza.titulo">Limpieza</h3>
           </div>
-          <p>Ofrecerá recomendaciones para revisar cuentas en desuso, publicaciones antiguas y opciones de privacidad, con pasos que realizas tú.</p>
-          <p><span class="etiqueta etiqueta--disponible">Disponible</span></p>
-          <a class="boton boton--principal" href="limpieza.html">Ir a Limpieza</a>
+          <p data-i18n="inicio.limpieza.texto">Recomendaciones para revisar cuentas en desuso, publicaciones antiguas y opciones de privacidad, con pasos que realizas tú.</p>
+          <p><span class="etiqueta etiqueta--disponible" data-i18n="inicio.disponible">Disponible</span></p>
+          <a class="boton boton--principal" href="limpieza.html" data-i18n="inicio.limpieza.ir">Ir a Limpieza</a>
         </article>
       </li>
       <li>
         <article class="tarjeta tarjeta-modulo">
           <div class="tarjeta-modulo__cabecera">
             <svg class="tarjeta-modulo__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg>
-            <h3>Aprender</h3>
+            <h3 data-i18n="inicio.aprender.titulo">Aprender</h3>
           </div>
-          <p>Guías breves con ejemplos sobre privacidad, protección de cuentas, inteligencia artificial y suplantación.</p>
-          <p><span class="etiqueta etiqueta--disponible">Disponible</span></p>
-          <a class="boton boton--principal" href="aprender.html">Ir a Aprender</a>
+          <p data-i18n="inicio.aprender.texto">Guías breves con ejemplos sobre privacidad, protección de cuentas, inteligencia artificial y suplantación.</p>
+          <p><span class="etiqueta etiqueta--disponible" data-i18n="inicio.disponible">Disponible</span></p>
+          <a class="boton boton--principal" href="aprender.html" data-i18n="inicio.aprender.ir">Ir a Aprender</a>
         </article>
       </li>
     </ul>

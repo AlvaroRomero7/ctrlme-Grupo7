@@ -22,6 +22,8 @@
   --color-error-suave: #FEE2E2;
   --color-aviso-suave: #FEF3C7;
   --color-aviso-texto: #78350F;
+  --color-sobre-principal: #FFFFFF;    /* texto sobre fondo morado */
+  --color-fondo-figura: #FFFFFF;       /* fondo de ilustraciones SVG */
 
   /* Tipografía */
   --fuente: Arial, "Helvetica Neue", Helvetica, sans-serif;
@@ -155,7 +157,7 @@ a:hover {
   z-index: 100;
   padding: 0.75rem 1rem;
   background: var(--color-principal);
-  color: #FFFFFF;
+  color: var(--color-sobre-principal);
   font-weight: bold;
   border-radius: var(--radio-pequeno);
   transform: translateY(-200%);
@@ -163,7 +165,7 @@ a:hover {
 
 .saltar:focus {
   transform: none;
-  color: #FFFFFF;
+  color: var(--color-sobre-principal);
 }
 
 /* ---------- 4. Estructura general ---------- */
@@ -485,13 +487,13 @@ html {
 
 .boton--principal {
   background: var(--color-principal);
-  color: #FFFFFF;
+  color: var(--color-sobre-principal);
 }
 
 .boton--principal:hover {
   background: var(--color-principal-oscuro);
   border-color: var(--color-principal-oscuro);
-  color: #FFFFFF;
+  color: var(--color-sobre-principal);
 }
 
 .boton--secundario {
@@ -718,5 +720,159 @@ html {
 
   .boton {
     border: 2px solid ButtonText;
+  }
+}
+
+/* ---------- 7. Preferencias: tamaño del texto, tema e idioma ----------
+   Las aplica comun.js con atributos en <html>:
+   data-texto="normal|grande|muy-grande" y data-tema="claro|oscuro|sistema".
+   Los tamaños son porcentajes: respetan el tamaño elegido en el navegador. */
+html[data-texto="grande"] {
+  font-size: 125%;
+}
+
+html[data-texto="muy-grande"] {
+  font-size: 150%;
+}
+
+/* Tema oscuro: mismas funciones de color, contrastes recalculados */
+html[data-tema="oscuro"] {
+  color-scheme: dark;
+  --color-principal: #C4B5FD;
+  --color-principal-oscuro: #DDD6FE;
+  --color-principal-suave: #2E1065;
+  --color-sobre-principal: #1E1B4B;
+  --color-fondo: #0F172A;
+  --color-superficie: #1E293B;
+  --color-texto: #F1F5F9;
+  --color-texto-secundario: #CBD5E1;
+  --color-borde-control: #94A3B8;
+  --color-borde-suave: #475569;
+  --color-confirmacion: #86EFAC;
+  --color-confirmacion-suave: #14532D;
+  --color-error: #FCA5A5;
+  --color-error-suave: #450A0A;
+  --color-aviso-suave: #422006;
+  --color-aviso-texto: #FDE68A;
+  --color-fondo-figura: #F8FAFC;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-tema="sistema"] {
+    color-scheme: dark;
+    --color-principal: #C4B5FD;
+    --color-principal-oscuro: #DDD6FE;
+    --color-principal-suave: #2E1065;
+    --color-sobre-principal: #1E1B4B;
+    --color-fondo: #0F172A;
+    --color-superficie: #1E293B;
+    --color-texto: #F1F5F9;
+    --color-texto-secundario: #CBD5E1;
+    --color-borde-control: #94A3B8;
+    --color-borde-suave: #475569;
+    --color-confirmacion: #86EFAC;
+    --color-confirmacion-suave: #14532D;
+    --color-error: #FCA5A5;
+    --color-error-suave: #450A0A;
+    --color-aviso-suave: #422006;
+    --color-aviso-texto: #FDE68A;
+    --color-fondo-figura: #F8FAFC;
+    --sombra: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Botón y panel de preferencias (los crea comun.js en la cabecera) */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preferencias__boton {
+  margin: 0.5rem 1rem;
+  padding: 0.375rem 0.875rem;
+}
+
+.preferencias__boton[aria-expanded="true"] {
+  background: var(--color-principal-suave);
+}
+
+.preferencias__panel {
+  flex: 1 1 100%;
+  margin: 0 1rem 1rem;
+  padding: 1rem;
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde-control);
+  border-radius: var(--radio);
+}
+
+.preferencias__grupo {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.preferencias__grupo legend {
+  padding: 0;
+}
+
+.preferencias__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.preferencias__opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tactil-minimo);
+}
+
+.preferencias__opcion input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-principal);
+  flex: none;
+}
+
+.preferencias__opcion label {
+  cursor: pointer;
+}
+
+.preferencias__nota,
+.preferencias__ayuda {
+  color: var(--color-texto-secundario);
+  font-size: 0.9375rem;
+  margin: 0.5rem 0 0;
+}
+
+.preferencias__ayuda {
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 60em) {
+  .cabecera {
+    display: block;
+  }
+
+  .preferencias__boton {
+    margin: 0 0.75rem 1rem;
+    width: calc(100% - 1.5rem);
+    justify-content: flex-start;
+  }
+
+  .preferencias__panel {
+    margin: 0 0.75rem 1rem;
+    padding: 0.75rem;
+  }
+
+  .preferencias__opciones {
+    flex-direction: column;
+    gap: 0;
   }
 }

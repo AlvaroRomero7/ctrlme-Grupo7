@@ -234,6 +234,305 @@
     }
   ];
 
+  /* ---------- Internacionalización: textos en inglés ----------
+     El español es el idioma original. Cada guía en inglés tiene la misma
+     estructura que en GUIAS; los campos que no aparecen aquí (id, tema,
+     minutos, url, tamaño de la imagen) se toman de la versión española. */
+  var TEMAS_EN = {
+    todos: 'All',
+    privacidad: 'Privacy',
+    cuentas: 'Accounts',
+    ia: 'Artificial intelligence',
+    suplantacion: 'Impersonation and personal content'
+  };
+
+  var AYUDA_INCIBE_EN = {
+    texto: 'Tu Ayuda en Ciberseguridad, the helpline of INCIBE, the Spanish National Cybersecurity Institute (phone 017)',
+    detalle: 'Free, confidential service for questions or problems about cybersecurity. Website in Spanish.'
+  };
+
+  var GUIAS_EN = {
+    visibilidad: {
+      titulo: 'Control who sees your posts',
+      descripcion: 'Check who can see your posts and your profile before and after you share.',
+      introduccion: [
+        'Many social networks let you choose who can see each post: anyone, only your contacts or only you. This choice is usually called the audience.',
+        'If you do not check it, a photo meant for your friends could reach people you do not know. A picture can also show more than it seems, such as the name of your street or your school.'
+      ],
+      pasosTitulo: 'What you can do',
+      pasos: [
+        'Before posting, look next to the post button to see who will be able to see it and check which option is selected.',
+        'Check which parts of your profile are visible: photo, bio, contact list, school or workplace.',
+        'Go through your old posts and change the audience of those that reveal more about you.',
+        'Look at what appears in your photos apart from you: number plates, documents, the entrance to your home or signs with street names.',
+        'If you cannot find an option, check the official help of the service. Menus change over time and can be different on a phone and on a computer.'
+      ],
+      ejemplo: {
+        texto: [
+          'Someone wants to share photos of a day trip only with their friends. Before tapping “Post”, they check the audience and change it from “Public” to “Friends”. They also notice that the name of their street can be read in the background, so they crop that part of the picture.'
+        ],
+        alt: 'Fictitious post with the audience selector set to “Friends” and a street name highlighted in the photo.',
+        pie: 'Illustration of the example. Marker 1 points to a sign with the street name that can be seen in the photo. Marker 2 points to the question “Who can see this?” with three options: “Public: anyone”, “Friends: only your contacts”, which is selected, and “Only me”.'
+      },
+      terminos: [
+        ['Audience', 'The people who can see a post or a detail on your profile.'],
+        ['Public profile', 'A profile whose content anyone who visits it can see, even if they are not one of your contacts.']
+      ]
+    },
+    cuentas: {
+      titulo: 'Protect your accounts',
+      descripcion: 'Use different passwords and turn on two-step verification for your most important accounts.',
+      introduccion: [
+        'If you use the same password for several accounts and one of them is leaked, whoever gets it can try it on the others. A data breach happens when the data of a service is exposed without permission.',
+        'Using different passwords and adding a second step when you log in reduces that risk, although no measure removes it completely.'
+      ],
+      pasosTitulo: 'What you can do',
+      pasos: [
+        'Start with your most important accounts: email (it is used to recover the others), banking and social networks.',
+        'Use a different password for each account. A long phrase made of several words is usually easier to remember than a short mix of symbols.',
+        'If you find them hard to remember, consider using a password manager: an app that stores them securely and helps you create them.',
+        'Turn on two-step verification whenever the service offers it. As well as your password, it will ask for a second proof, such as a code on your phone.',
+        'Never share the verification codes you receive, even if someone who says they are from the service asks for them.',
+        'Check your recovery details (backup email and phone number) and keep them up to date.'
+      ],
+      ejemplo: {
+        texto: [
+          'When logging in to a fictitious email account, after the password the service asks for a six-digit code sent to the phone. Even if someone knew the password, they would also need that code to get in.',
+          'Ctrl+Me will never ask for your passwords or your codes.'
+        ],
+        alt: 'Fictitious log-in on two screens: first the password and then a six-digit code.',
+        pie: 'Illustration of the example. Screen “Step 1: password”: email persona@ejemplo.es, hidden password and a “Next” button. Screen “Step 2: code”: asks for the code sent to the phone, shows 4 8 1 2 9 3 and warns: “Do not share this code with anyone, even if they ask you for it”. All the details are made up.'
+      },
+      terminos: [
+        ['Two-step verification', 'A second check as well as the password, for example a code sent to your phone. It is also called two-factor authentication.'],
+        ['Password manager', 'An app that stores your passwords protected by a main password and helps you create different passwords.'],
+        ['Data breach', 'A situation in which information from a service, such as emails or passwords, is exposed without authorisation.']
+      ]
+    },
+    ia: {
+      titulo: 'Look after your data when using AI',
+      descripcion: 'Which details you should not type into an artificial intelligence chat and how to ask for help without sharing them.',
+      introduccion: [
+        'Artificial intelligence (AI) assistants generate answers from what you type or upload. Depending on the service and its settings, that information may be kept in your history, reviewed to improve the system or stored for a while.',
+        'That is why it is a good idea to write only what is needed to get the answer.'
+      ],
+      listaExtra: {
+        titulo: 'Details it is best not to share',
+        elementos: [
+          'The number of your ID card, passport or other identity documents.',
+          'Passwords and verification codes.',
+          'Bank or card details.',
+          'Your address or your exact location.',
+          'Information about your health.',
+          'Other people’s details without their permission.',
+          'Photos of documents or screenshots showing personal data.'
+        ]
+      },
+      pasosTitulo: 'What you can do',
+      pasos: [
+        'Before sending a message, read it again and remove any details that are not needed for the answer.',
+        'Replace real details with general expressions, such as “a member of my family” or “[my city]”.',
+        'Crop or cover the personal details in images and documents before uploading them.',
+        'Check the privacy settings of the service: some let you delete your history or decide whether your conversations are used to train the system.'
+      ],
+      ejemplo: {
+        texto: [
+          'Someone needs to write a complaint about a duplicated electricity bill. Instead of typing their name, ID number and address, they ask the assistant for a text with blanks and then fill in their details in the document, outside the chat.'
+        ],
+        alt: 'Comparison of two fictitious messages to an AI assistant: one with personal data and one without.',
+        pie: 'Illustration of the example. At the top, marked “Avoid”, a message that includes a full name, an ID number and a full address. Below, marked “Better”, a message that only asks for the complaint and leaves blanks for the details.'
+      },
+      terminos: [
+        ['Generative artificial intelligence (AI)', 'Systems that create text, images or audio from the instructions you type.'],
+        ['Personal data', 'Information that identifies a person or makes it possible to identify them, such as their name, face, voice or ID number.'],
+        ['Training a system', 'Using data to adjust and improve the way an AI works.']
+      ]
+    },
+    suplantacion: {
+      titulo: 'Spot identity impersonation',
+      descripcion: 'Signs that help you detect messages or profiles pretending to be another person, company or organisation.',
+      introduccion: [
+        'Impersonation happens when someone pretends to be another person, a company or a public body to get data, money or access to your accounts.',
+        'It can arrive by text message, email, messaging apps or social networks. Sometimes it uses fake profiles of people you know.'
+      ],
+      listaExtra: {
+        titulo: 'Warning signs',
+        elementos: [
+          'Urgency or threats: “your account will be blocked today”.',
+          'A sender or a web address that does not exactly match the official one.',
+          'Requests for passwords, verification codes or bank details.',
+          'Links or files you were not expecting.',
+          'A newly created profile of someone you know asking you for money or an urgent favour.'
+        ]
+      },
+      pasosTitulo: 'What you can do',
+      pasos: [
+        'Do not tap the link or reply from the message itself.',
+        'Check in another way: open the official app or type the website address yourself. If the message seems to come from someone you know, call them.',
+        'If you have already shared a password, change it as soon as possible from the official website or app and check the activity of the account.',
+        'Report the message or the profile on the platform where you received it. If someone is pretending to be you, warn your contacts.'
+      ],
+      ejemplo: {
+        texto: [
+          'A text message arrives that claims to be from “BancoEjemplo”. It rushes you, includes a link that is not the official website and asks for a code. Instead of tapping the link, the person opens the official app of their bank to check whether there is a real notice.'
+        ],
+        alt: 'Fictitious text message from “BancoEjemplo” with four numbered signs of impersonation.',
+        pie: 'Illustration of the example. The message says: “NOTICE: your account will be blocked TODAY. Verify your details here” followed by a link and a request for a code. Signs marked: 1, urgency or threat; 2, a link that is not the official website; 3, a request for a code; 4, a suspicious sender, because the name shown can be faked.'
+      },
+      terminos: [
+        ['Identity impersonation', 'Pretending to be another person or organisation in order to deceive.'],
+        ['Phishing', 'A scam using messages that imitate a well-known organisation to obtain data. When it arrives by text message it is often called smishing.'],
+        ['Web address', 'The text that identifies a page, such as www.ejemplo.es. A small change in that text can take you to a fake website.']
+      ],
+      ayuda: [AYUDA_INCIBE_EN]
+    },
+    contenido: {
+      titulo: 'What to do if your photos or videos are used without permission',
+      descripcion: 'Steps to take if someone posts, shares or edits images of you without your consent.',
+      introduccion: [
+        'Someone may post a photo or a video of you without asking, use it in a fake profile or edit it with artificial intelligence tools.',
+        'Acting step by step helps you ask for it to be removed and find support. It is not your fault.'
+      ],
+      pasosTitulo: 'What you can do',
+      pasos: [
+        'Do not reply to whoever posted it if they pressure or threaten you.',
+        'Keep evidence before it disappears: screenshots showing the content, the date, the profile that posted it and the address (link) of the post.',
+        'Use the report option of the platform and choose the reason that fits best, for example content posted without permission or impersonation.',
+        'Ask someone you trust for help. If you are under 18, tell an adult.',
+        'If the content is sexual or violent, you can ask the Spanish Data Protection Agency (AEPD) to remove it urgently through its Priority Channel.',
+        'If you think it may be a crime, you can get information or report it to the Policía Nacional, the Guardia Civil or the police of your autonomous community.'
+      ],
+      ejemplo: {
+        texto: [
+          'Someone discovers that an unknown profile is using a photo of them. They take screenshots showing the photo, the date and the name of the profile, copy the link, report the profile on the platform choosing “impersonation” as the reason and tell someone they trust.'
+        ],
+        alt: 'Fictitious diagram in three steps: keep evidence, report on the platform and ask for help.',
+        pie: 'Illustration of the example. Step 1, “Keep evidence”: a screenshot with the date, the profile that posted it and the link. Step 2, “Report on the platform”: a “Report” button and choosing the reason. Step 3, “Ask for help”: someone you trust and the official help channels.'
+      },
+      terminos: [
+        ['Consent', 'Permission you give freely for someone to use your image or your information.'],
+        ['Deepfake', 'An image, video or audio created or edited with AI so that it looks as if a person says or does something they have not done.'],
+        ['Reporting on the platform', 'Telling the service so that it reviews a piece of content according to its rules. It is not the same as reporting a crime to the police.']
+      ],
+      ayuda: [
+        {
+          texto: 'Priority Channel of the AEPD (Spanish Data Protection Agency)',
+          detalle: 'To ask for the urgent removal of sexual or violent photos, videos or audio posted without permission. Website in Spanish.'
+        },
+        AYUDA_INCIBE_EN
+      ]
+    }
+  };
+
+  /* Textos fijos de aprender.html en inglés (los aplica comun.js) */
+  var TEXTOS_HTML_EN = {
+    'ap.meta': 'Learn: short Ctrl+Me guides to look after your privacy.',
+    'ap.h1': 'Learn',
+    'ap.intro': 'Short guides to look after your privacy',
+    'ap.nota': 'You can read any guide without taking the test. They are general tips, not recommendations based on your answers.',
+    'ap.noencontrada.titulo': 'The requested guide could not be found',
+    'ap.noencontrada.texto': 'The link may not be correct. Choose one of the guides in the list.',
+    'ap.form': 'Learn guides',
+    'ap.buscar.etiqueta': 'Search content',
+    'ap.buscar.ayuda': 'Type words from the title or the description. Capital letters and accents do not matter.',
+    'ap.buscar.boton': 'Search',
+    'ap.filtros': 'Filter by topic',
+    'ap.tema.todos': TEMAS_EN.todos,
+    'ap.tema.privacidad': TEMAS_EN.privacidad,
+    'ap.tema.cuentas': TEMAS_EN.cuentas,
+    'ap.tema.ia': TEMAS_EN.ia,
+    'ap.tema.suplantacion': TEMAS_EN.suplantacion,
+    'ap.restablecer': 'Reset search and filters',
+    'ap.guias': 'Guides',
+    'ap.sin.titulo': 'No guides match',
+    'ap.mostrar': 'Show all guides'
+  };
+
+  /* Textos que genera este archivo, en los dos idiomas */
+  var UI = {
+    es: {
+      tema: 'Tema: ',
+      lectura: function (m) { return 'Lectura estimada: ' + m + ' min'; },
+      leer: 'Leer la guía',
+      volver: 'Volver a las guías',
+      formato: 'Formato: texto con ilustración',
+      porQue: 'Por qué es importante',
+      ejemplo: 'Ejemplo',
+      terminos: 'Palabras clave',
+      ayuda: 'Dónde pedir ayuda',
+      aviso: 'Los ejemplos de esta guía son ficticios. Ctrl+Me no consulta tus cuentas ni muestra datos detectados sobre ti.',
+      tituloPagina: 'Aprender',
+      sinTexto: 'Prueba con otras palabras, revisa cómo están escritas o elige otro tema.',
+      resultados: function (n, q, tema, nombreTema) {
+        var criterios = (q ? ' para «' + q + '»' : '') + (tema !== 'todos' ? ' en el tema ' + nombreTema : '');
+        if (n === 0) { return 'No se ha encontrado ninguna guía' + criterios + '.'; }
+        if (!criterios) { return 'Se muestran las ' + n + ' guías disponibles.'; }
+        return n + ' ' + (n === 1 ? 'guía encontrada' : 'guías encontradas') + criterios + '.';
+      }
+    },
+    en: {
+      tema: 'Topic: ',
+      lectura: function (m) { return 'Estimated reading time: ' + m + ' min'; },
+      leer: 'Read the guide',
+      volver: 'Back to the guides',
+      formato: 'Format: text with illustration',
+      porQue: 'Why it matters',
+      ejemplo: 'Example',
+      terminos: 'Key terms',
+      ayuda: 'Where to get help',
+      aviso: 'The examples in this guide are fictitious. Ctrl+Me does not access your accounts or show data detected about you.',
+      tituloPagina: 'Learn',
+      sinTexto: 'Try other words, check how they are spelt or choose another topic.',
+      resultados: function (n, q, tema, nombreTema) {
+        var criterios = (q ? ' for “' + q + '”' : '') + (tema !== 'todos' ? ' in the topic ' + nombreTema : '');
+        if (n === 0) { return 'No guide found' + criterios + '.'; }
+        if (!criterios) { return 'Showing all ' + n + ' guides.'; }
+        return n + ' ' + (n === 1 ? 'guide found' : 'guides found') + criterios + '.';
+      }
+    }
+  };
+
+  function idioma() {
+    return window.CtrlMe && window.CtrlMe.idioma ? window.CtrlMe.idioma() : 'es';
+  }
+
+  function ui() {
+    return UI[idioma()] || UI.es;
+  }
+
+  function nombreTema(tema) {
+    return idioma() === 'en' ? TEMAS_EN[tema] : TEMAS[tema];
+  }
+
+  /* Devuelve la guía en el idioma actual (copia; no modifica GUIAS) */
+  function localizar(guia) {
+    if (idioma() !== 'en' || !GUIAS_EN[guia.id]) {
+      return guia;
+    }
+    var en = GUIAS_EN[guia.id];
+    var copia = {};
+    var k;
+    for (k in guia) { copia[k] = guia[k]; }
+    for (k in en) {
+      if (k !== 'ejemplo' && k !== 'ayuda') { copia[k] = en[k]; }
+    }
+    copia.ejemplo = {};
+    for (k in guia.ejemplo) { copia.ejemplo[k] = guia.ejemplo[k]; }
+    for (k in en.ejemplo) { copia.ejemplo[k] = en.ejemplo[k]; }
+    copia.ejemplo.imagen = guia.ejemplo.imagen.replace('.svg', '-en.svg');
+    if (guia.ayuda) {
+      copia.ayuda = guia.ayuda.map(function (a, i) {
+        var t = en.ayuda && en.ayuda[i] ? en.ayuda[i] : {};
+        return { url: a.url, texto: t.texto || a.texto, detalle: t.detalle || a.detalle, hreflang: 'es' };
+      });
+    }
+    return copia;
+  }
+
+  if (window.CtrlMe && window.CtrlMe.registrarTextos) {
+    window.CtrlMe.registrarTextos(TEXTOS_HTML_EN);
+  }
+
   /* ---------- Referencias al DOM ---------- */
   var normalizar = window.CtrlMe ? window.CtrlMe.normalizarTexto : function (t) {
     return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -310,10 +609,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  function plural(n, singular, varios) {
-    return n === 1 ? singular : varios;
-  }
-
   /* ---------- Filtrado (RF07) ---------- */
   function filtrarGuias(q, tema) {
     var palabras = normalizar(q).split(/\s+/).filter(Boolean);
@@ -321,7 +616,8 @@
       if (tema !== 'todos' && guia.tema !== tema) {
         return false;
       }
-      var texto = normalizar(guia.titulo + ' ' + guia.descripcion);
+      var g = localizar(guia);
+      var texto = normalizar(g.titulo + ' ' + g.descripcion);
       return palabras.every(function (palabra) {
         return texto.indexOf(palabra) !== -1;
       });
@@ -329,37 +625,26 @@
   }
 
   function mensajeResultados(n, q, tema) {
-    var criterios = '';
-    if (q) {
-      criterios += ' para «' + q + '»';
-    }
-    if (tema !== 'todos') {
-      criterios += ' en el tema ' + TEMAS[tema];
-    }
-    if (n === 0) {
-      return 'No se ha encontrado ninguna guía' + criterios + '.';
-    }
-    if (!criterios) {
-      return 'Se muestran las ' + n + ' guías disponibles.';
-    }
-    return n + ' ' + plural(n, 'guía encontrada', 'guías encontradas') + criterios + '.';
+    return ui().resultados(n, q, tema, nombreTema(tema));
   }
 
   /* ---------- Pintar el listado ---------- */
-  function crearTarjeta(guia) {
+  function crearTarjeta(guiaOriginal) {
+    var guia = localizar(guiaOriginal);
+    var t = ui();
     var href = crearURL({ guia: guia.id, q: estado.q, tema: estado.tema });
     return '' +
       '<li>' +
         '<article class="tarjeta tarjeta-guia">' +
           '<h3 class="tarjeta-guia__titulo">' + escaparHTML(guia.titulo) + '</h3>' +
-          '<p class="tarjeta-guia__tema"><span class="solo-lector">Tema: </span><span class="etiqueta">' + escaparHTML(TEMAS[guia.tema]) + '</span></p>' +
+          '<p class="tarjeta-guia__tema"><span class="solo-lector">' + t.tema + '</span><span class="etiqueta">' + escaparHTML(nombreTema(guia.tema)) + '</span></p>' +
           '<p>' + escaparHTML(guia.descripcion) + '</p>' +
           '<p class="tarjeta-guia__meta">' +
             '<svg class="tarjeta-guia__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' +
-            'Lectura estimada: ' + guia.minutos + ' min' +
+            t.lectura(guia.minutos) +
           '</p>' +
           '<a class="boton boton--secundario tarjeta-guia__enlace" href="' + escaparHTML(href) + '" data-guia="' + guia.id + '">' +
-            'Leer la guía<span class="solo-lector"> «' + escaparHTML(guia.titulo) + '»</span>' +
+            t.leer + '<span class="solo-lector"> ' + (idioma() === 'en' ? '“' + escaparHTML(guia.titulo) + '”' : '«' + escaparHTML(guia.titulo) + '»') + '</span>' +
             '<svg class="boton__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>' +
           '</a>' +
         '</article>' +
@@ -380,7 +665,7 @@
     sinResultados.hidden = encontradas.length !== 0;
 
     if (encontradas.length === 0) {
-      textoSinResultados.textContent = 'Prueba con otras palabras, revisa cómo están escritas o elige otro tema.';
+      textoSinResultados.textContent = ui().sinTexto;
     }
 
     var mensaje = mensajeResultados(encontradas.length, estado.q, estado.tema);
@@ -402,25 +687,27 @@
   }
 
   /* ---------- Pintar el detalle (RF07, RF09) ---------- */
-  function htmlGuia(guia) {
+  function htmlGuia(guiaOriginal) {
+    var guia = localizar(guiaOriginal);
+    var t = ui();
     var hrefVolver = escaparHTML(crearURL({ q: estado.q, tema: estado.tema }));
     var iconoVolver = '<svg class="boton__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>';
     var partes = [];
 
     partes.push(
-      '<p class="guia__volver"><a class="enlace-volver" href="' + hrefVolver + '" data-volver>' + iconoVolver + 'Volver a las guías</a></p>',
+      '<p class="guia__volver"><a class="enlace-volver" href="' + hrefVolver + '" data-volver>' + iconoVolver + t.volver + '</a></p>',
       '<header class="guia__cabecera">',
-        '<p class="guia__tema"><span class="solo-lector">Tema: </span><span class="etiqueta">' + escaparHTML(TEMAS[guia.tema]) + '</span></p>',
+        '<p class="guia__tema"><span class="solo-lector">' + t.tema + '</span><span class="etiqueta">' + escaparHTML(nombreTema(guia.tema)) + '</span></p>',
         '<h1 id="titulo-guia" tabindex="-1">' + escaparHTML(guia.titulo) + '</h1>',
         '<p class="introduccion">' + escaparHTML(guia.descripcion) + '</p>',
         '<ul class="guia__meta">',
-          '<li>Lectura estimada: ' + guia.minutos + ' min</li>',
-          '<li>Formato: texto con ilustración</li>',
+          '<li>' + t.lectura(guia.minutos) + '</li>',
+          '<li>' + t.formato + '</li>',
         '</ul>',
       '</header>'
     );
 
-    partes.push('<section aria-labelledby="guia-por-que"><h2 id="guia-por-que">Por qué es importante</h2>');
+    partes.push('<section aria-labelledby="guia-por-que"><h2 id="guia-por-que">' + t.porQue + '</h2>');
     guia.introduccion.forEach(function (p) {
       partes.push('<p>' + escaparHTML(p) + '</p>');
     });
@@ -441,7 +728,7 @@
     );
 
     var ej = guia.ejemplo;
-    partes.push('<section class="guia__ejemplo" aria-labelledby="guia-ejemplo"><h2 id="guia-ejemplo">Ejemplo</h2>');
+    partes.push('<section class="guia__ejemplo" aria-labelledby="guia-ejemplo"><h2 id="guia-ejemplo">' + t.ejemplo + '</h2>');
     ej.texto.forEach(function (p) {
       partes.push('<p>' + escaparHTML(p) + '</p>');
     });
@@ -454,7 +741,7 @@
     );
 
     partes.push(
-      '<section class="glosario" aria-labelledby="guia-terminos"><h2 id="guia-terminos">Palabras clave</h2><dl>' +
+      '<section class="glosario" aria-labelledby="guia-terminos"><h2 id="guia-terminos">' + t.terminos + '</h2><dl>' +
       guia.terminos.map(function (t) {
         return '<div class="glosario__item"><dt>' + escaparHTML(t[0]) + '</dt><dd>' + escaparHTML(t[1]) + '</dd></div>';
       }).join('') +
@@ -463,9 +750,9 @@
 
     if (guia.ayuda && guia.ayuda.length) {
       partes.push(
-        '<section aria-labelledby="guia-ayuda"><h2 id="guia-ayuda">Dónde pedir ayuda</h2><ul class="guia__ayuda">' +
+        '<section aria-labelledby="guia-ayuda"><h2 id="guia-ayuda">' + t.ayuda + '</h2><ul class="guia__ayuda">' +
         guia.ayuda.map(function (a) {
-          return '<li><a href="' + escaparHTML(a.url) + '" rel="noopener">' + escaparHTML(a.texto) + '</a>. ' + escaparHTML(a.detalle) + '</li>';
+          return '<li><a href="' + escaparHTML(a.url) + '"' + (a.hreflang ? ' hreflang="' + a.hreflang + '"' : '') + ' rel="noopener">' + escaparHTML(a.texto) + '</a>. ' + escaparHTML(a.detalle) + '</li>';
         }).join('') +
         '</ul></section>'
       );
@@ -474,9 +761,9 @@
     partes.push(
       '<div class="aviso aviso--info guia__aviso">' +
         '<svg class="aviso__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></svg>' +
-        '<p>Los ejemplos de esta guía son ficticios. Ctrl+Me no consulta tus cuentas ni muestra datos detectados sobre ti.</p>' +
+        '<p>' + t.aviso + '</p>' +
       '</div>',
-      '<p class="acciones"><a class="boton boton--secundario" href="' + hrefVolver + '" data-volver>' + iconoVolver + 'Volver a las guías</a></p>'
+      '<p class="acciones"><a class="boton boton--secundario" href="' + hrefVolver + '" data-volver>' + iconoVolver + t.volver + '</a></p>'
     );
 
     return partes.join('');
@@ -488,7 +775,7 @@
     vistaGuia.innerHTML = htmlGuia(guia);
     vistaListado.hidden = true;
     vistaGuia.hidden = false;
-    document.title = guia.titulo + ' · Aprender · ' + TITULO_BASE;
+    document.title = localizar(guia).titulo + ' · ' + ui().tituloPagina + ' · ' + TITULO_BASE;
     if (enfocar) {
       window.scrollTo(0, 0);
       var titulo = document.getElementById('titulo-guia');
@@ -501,7 +788,7 @@
     vistaGuia.hidden = true;
     vistaGuia.innerHTML = '';
     vistaListado.hidden = false;
-    document.title = 'Aprender · ' + TITULO_BASE;
+    document.title = ui().tituloPagina + ' · ' + TITULO_BASE;
     actualizarControles();
     pintarListado(false);
 
@@ -590,6 +877,18 @@
     var origen = guiaActual;
     history.pushState({ vista: 'listado', q: estado.q, tema: estado.tema }, '', crearURL(estado));
     mostrarListado(origen);
+  });
+
+  /* Cambio de idioma desde el panel de preferencias: se vuelve a pintar
+     la vista actual sin mover el foco (sigue en el panel). */
+  document.addEventListener('ctrlme:idioma', function () {
+    var guia = guiaActual ? buscarGuia(guiaActual) : null;
+    if (guia) {
+      mostrarGuia(guia, false);
+    } else {
+      document.title = ui().tituloPagina + ' · ' + TITULO_BASE;
+      pintarListado(false);
+    }
   });
 
   window.addEventListener('popstate', function (evento) {

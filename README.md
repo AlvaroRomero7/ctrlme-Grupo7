@@ -39,6 +39,11 @@ docs/registro-tecnico-aprender.md  Requisitos → implementación → comprobaci
   - Si las etiquetas no caben (texto ampliado o pantalla muy estrecha), `comun.js` pasa la navegación a una lista apilada y sin recortes.
   - La página actual se marca con color, una barra y `aria-current="page"`.
 - **Accesibilidad de base:** `lang="es"`, enlace «Saltar al contenido», regiones `header`, `nav`, `main` y `footer`, foco visible, iconos decorativos con `aria-hidden` y respeto de `prefers-reduced-motion` y del modo de alto contraste.
+- **Preferencias** (botón «Preferencias» en la cabecera de todas las páginas, lo crea `comun.js`):
+  - **Idioma:** Español o English. Solo se traducen las páginas que lo declaran con `<html lang="es" data-idiomas="es en">` (ahora Inicio y Aprender). En las demás el panel avisa de que la página solo está en español y la página mantiene `lang="es"`.
+  - **Tamaño del texto:** Normal, Grande (125 %) o Muy grande (150 %), en porcentaje para respetar el tamaño del navegador.
+  - **Tema:** Claro, Oscuro o Según el dispositivo (`prefers-color-scheme`).
+  - Se aplican al momento, se guardan en el navegador (`localStorage`) y valen para todas las páginas. Es un panel desplegable (no modal) con `aria-expanded`; Escape o «Cerrar preferencias» lo cierran y devuelven el foco al botón.
 - **Páginas pendientes:** `test.html`, `huella.html` y `limpieza.html` dicen «Módulo pendiente de desarrollo», resumen lo previsto según los RF de la práctica 1 y enlazan a Inicio y a Aprender. No tienen botones que simulen funciones.
 
 ## Módulo Aprender
@@ -52,8 +57,9 @@ docs/registro-tecnico-aprender.md  Requisitos → implementación → comprobaci
   - «Volver a las guías» y el botón Atrás del navegador vuelven al listado con la misma búsqueda y el mismo filtro, y devuelven el foco al enlace de origen.
 - Cada guía incluye tema, descripción, lectura estimada, formato, explicación, pasos, ejemplo con ilustración SVG ficticia (`alt` y pie descriptivo), palabras clave y, cuando procede, dónde pedir ayuda (INCIBE 017 y el Canal prioritario de la AEPD).
 - Se puede usar sin hacer el test y no muestra recomendaciones personalizadas.
+- **En español y en inglés:** interfaz, las 5 guías, textos alternativos, pies de imagen e ilustraciones (`assets/img/aprender-*-en.svg`). La búsqueda funciona sobre el idioma que se muestra. Los enlaces a INCIBE y a la AEPD llevan `hreflang="es"` y en inglés se avisa de que esas webs están en español.
 
-Para añadir o editar guías, modifica el array `GUIAS` de `assets/js/aprender.js`. Los temas están en `TEMAS`, y cada tema necesita su botón de filtro en `aprender.html`.
+Para añadir o editar guías, modifica el array `GUIAS` de `assets/js/aprender.js` y su traducción en `GUIAS_EN`. Los temas están en `TEMAS` y `TEMAS_EN`, y cada tema necesita su botón de filtro en `aprender.html`.
 
 ## Cómo trabajar en los módulos pendientes
 
@@ -71,7 +77,7 @@ En cada página pendiente, sustituye el contenido entre los comentarios `INICIO 
 
 - `assets/css/comun.css` y `assets/js/comun.js`.
 - **La cabecera y la navegación**, que están copiadas en las 5 páginas HTML: si cambia un nombre, un icono o un enlace, hay que cambiarlo en todas.
-- `index.html` (tarjetas de los módulos): al terminar un módulo, cambia su etiqueta a «Disponible» y su texto.
+- `index.html` (tarjetas de los módulos): al terminar un módulo, cambia su etiqueta a «Disponible» y su texto, también en inglés (`TEXTOS_EN` de `comun.js`, claves `inicio.*`).
 - `assets/img/logo.svg`.
 
 ### Colores y componentes reutilizables (`comun.css`)
@@ -90,6 +96,15 @@ Variables CSS en `:root`:
 | `--color-confirmacion` | `#166534` | Confirmaciones |
 | `--color-error` | `#B91C1C` | Errores |
 
+| `--color-sobre-principal` | `#FFFFFF` | Texto sobre fondo morado (botones, filtro activo). **No uses `#FFFFFF` directamente**: en el tema oscuro esta variable cambia. |
+
+En el tema oscuro todas las variables cambian de valor (están en `comun.css`, apartado 7). Si tu módulo solo usa estas variables, funciona en los dos temas sin hacer nada más.
+
+### Preferencias en vuestros módulos
+
+- **Tamaño del texto y tema:** funcionan solos si usáis `rem` y las variables de color.
+- **Traducir un módulo (opcional):** añade `data-idiomas="es en"` a `<html>`, marca los textos fijos con `data-i18n="clave"` (o `data-i18n-attr="aria-label:clave"` para atributos) y registra el inglés desde tu JS con `window.CtrlMe.registrarTextos({ clave: 'English text' })`. Para el contenido que generes con JavaScript, consulta `window.CtrlMe.idioma()` y escucha el evento `ctrlme:idioma` en `document` para volver a pintarlo. Aprender es el ejemplo completo.
+
 Componentes:
 
 - **Botones:** `.boton.boton--principal` (morado con texto blanco) y `.boton.boton--secundario` (borde morado). Usa `<button>` para acciones y `<a class="boton">` para navegar.
@@ -101,6 +116,8 @@ Componentes:
 - **JavaScript:** `window.CtrlMe.normalizarTexto(texto)` (quita tildes y mayúsculas) y `window.CtrlMe.anunciar(region, mensaje)` (anuncia en una región `role="status"`).
 
 ## Comprobar con WAVE y un validador de contraste
+
+Para revisar el inglés, el tema oscuro o el texto grande, cámbialos en «Preferencias» antes de activar WAVE en cada URL.
 
 Con el servidor en marcha, abre estas URL en el navegador:
 
