@@ -1,20 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Huella (pendiente) · Ctrl+Me</title>
-  <meta name="description" content="Huella digital por categorías en Ctrl+Me (módulo pendiente de desarrollo).">
+  <title>Mi huella digital · Ctrl+Me</title>
+  <meta name="description" content="Organiza y revisa manualmente tu huella digital por categorías.">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/comun.css">
-  <!-- Estilos propios del módulo: crear assets/css/huella.css y enlazarlo aquí -->
+  <link rel="stylesheet" href="assets/css/huella.css">
   <script src="assets/js/comun.js" defer></script>
-  <!-- Lógica propia del módulo: crear assets/js/huella.js y enlazarlo aquí con defer -->
+  <script src="assets/js/huella.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- ===== Cabecera y navegación común (igual en todas las páginas) ===== -->
+  <!-- Navegación compartida -->
   <header class="cabecera">
     <div class="cabecera__marca">
       <a class="marca" href="index.html">
@@ -59,34 +60,82 @@
   </header>
 
   <main id="contenido" class="principal" tabindex="-1">
-    <!-- ===== INICIO DEL CONTENIDO DEL MÓDULO HUELLA =====
-         Página base preparada en la estructura común. Sustituir esta sección
-         al desarrollar el módulo, manteniendo un único <h1>. -->
-    <h1>Huella</h1>
+    <section class="huella" aria-labelledby="titulo-huella">
+      <h1 id="titulo-huella">Mi huella digital</h1>
+      <p class="huella__intro">Organiza la información que compartes y revisa dónde puede estar visible.</p>
 
-    <div class="aviso aviso--pendiente">
-      <svg class="aviso__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <div>
-        <p class="aviso__titulo">Módulo pendiente de desarrollo</p>
-        <p>Esta sección todavía no está disponible en el prototipo v2.0. Puedes usar el menú para ir a otro módulo.</p>
+      <div class="aviso">
+        <div>
+          <p class="aviso__titulo">Tú tienes el control</p>
+          <p>Ctrl+Me no rastrea Internet ni consulta tus cuentas. Solo muestra los datos que introduces manualmente. Se guardan en este navegador, no se envían a un servidor. Evita introducir contraseñas o datos sensibles.</p>
+        </div>
       </div>
-    </div>
 
-    <p>Este módulo ayudará a organizar la información que tú indiques que compartes. No hará búsquedas automáticas en Internet.</p>
+      <!-- Resumen -->
+      <section class="tarjeta huella__bloque" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen">Resumen de mi huella</h2>
+        <p id="huella-total" class="huella__total" role="status" aria-live="polite">0 elementos registrados</p>
+        <div id="huella-resumen" class="huella__resumen"></div>
+      </section>
 
-    <section aria-labelledby="titulo-previsto">
-      <h2 id="titulo-previsto">Qué está previsto</h2>
-      <p>Funciones definidas en los requisitos de la práctica 1:</p>
-      <ul>
-        <li><strong>RF04.</strong> Aviso de que no se realiza una búsqueda automática y organización de la información facilitada en categorías personales, sociales, de comportamiento y profesionales, con explicación de su significado.</li>
-      </ul>
+      <!-- Formulario -->
+      <section class="tarjeta huella__bloque" aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario">Añadir información</h2>
+        <p>Registra una cuenta, una publicación o cualquier dato que quieras revisar.</p>
+
+        <form id="huella-form">
+          <input type="hidden" id="huella-id">
+          <div class="huella__campos">
+            <div>
+              <label class="campo__etiqueta" for="huella-nombre">Nombre o descripción *</label>
+              <input class="entrada" id="huella-nombre" maxlength="80" required placeholder="Ej.: Mi perfil de Instagram">
+            </div>
+            <div>
+              <label class="campo__etiqueta" for="huella-categoria">Categoría *</label>
+              <select class="entrada" id="huella-categoria" required>
+                <option value="personales">Datos personales</option>
+                <option value="sociales">Redes y vida social</option>
+                <option value="comportamiento">Actividad y comportamiento</option>
+                <option value="profesionales">Información profesional</option>
+              </select>
+            </div>
+            <div>
+              <label class="campo__etiqueta" for="huella-visibilidad">¿Quién puede verlo?</label>
+              <select class="entrada" id="huella-visibilidad">
+                <option value="No lo sé">No lo sé</option>
+                <option value="Público">Público</option>
+                <option value="Contactos">Solo contactos</option>
+                <option value="Privado">Privado</option>
+              </select>
+            </div>
+            <div>
+              <label class="campo__etiqueta" for="huella-detalles">Detalles (opcional)</label>
+              <textarea class="entrada" id="huella-detalles" maxlength="300" rows="3" placeholder="Ej.: Tengo fotos antiguas visibles"></textarea>
+            </div>
+          </div>
+          <div class="acciones">
+            <button type="submit" id="huella-guardar" class="boton boton--principal">Guardar información</button>
+            <button type="button" id="huella-cancelar" class="boton boton--secundario" hidden>Cancelar edición</button>
+          </div>
+        </form>
+        <p id="huella-mensaje" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- Listado -->
+      <section class="huella__bloque" aria-labelledby="titulo-detalles">
+        <h2 id="titulo-detalles">Consultar mi información</h2>
+        <p>Filtra por categoría y selecciona un elemento para consultar o modificar sus detalles.</p>
+        <div class="huella__filtros" role="group" aria-label="Filtrar por categoría">
+          <button class="huella__filtro" type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button class="huella__filtro" type="button" data-filtro="personales" aria-pressed="false">Personales</button>
+          <button class="huella__filtro" type="button" data-filtro="sociales" aria-pressed="false">Sociales</button>
+          <button class="huella__filtro" type="button" data-filtro="comportamiento" aria-pressed="false">Comportamiento</button>
+          <button class="huella__filtro" type="button" data-filtro="profesionales" aria-pressed="false">Profesionales</button>
+        </div>
+        <div id="huella-lista" class="huella__lista" aria-live="polite"></div>
+        <p class="huella__nota">Consejo: revisa periódicamente qué información es pública. Puedes consultar las secciones <a href="aprender.html">Aprender</a> y <a href="limpieza.html">Limpieza</a> para conocer medidas de privacidad.</p>
+      </section>
     </section>
-
-    <div class="acciones">
-      <a class="boton boton--secundario" href="index.html">Volver al inicio</a>
-      <a class="boton boton--secundario" href="aprender.html">Ir a Aprender</a>
-    </div>
-    <!-- ===== FIN DEL CONTENIDO DEL MÓDULO HUELLA ===== -->
   </main>
 
   <footer class="pie">
