@@ -1,0 +1,395 @@
+
+/* =========================================
+   CTRL+ME - MI HUELLA DIGITAL
+   Estilos propios del modulo Huella
+   ========================================= */
+
+.huella {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.huella__intro {
+  font-size: 1.2em;
+  color: #475569;
+  margin-bottom: 24px;
+}
+
+.huella__bloque {
+  margin-top: 28px;
+  margin-bottom: 28px;
+}
+
+.huella .tarjeta {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+}
+
+.huella h2 {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.huella__total {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: #5b21b6;
+  margin: 14px 0 22px;
+}
+
+/* Resumen por categorias */
+
+.huella__resumen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.huella__categoria {
+  background: #f8fafc;
+  border: 1px solid #d5dce8;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.huella__categoria h3 {
+  font-size: 1.05em;
+  margin: 0 0 8px;
+}
+
+.huella__numero {
+  display: block;
+  color: #5b21b6;
+  font-size: 2em;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.huella__categoria p {
+  margin: 8px 0 0;
+  color: #475569;
+  font-size: 0.95em;
+}
+
+/* Formulario */
+
+.huella__campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 22px 0;
+}
+
+.huella__campos > div {
+  min-width: 0;
+}
+
+.huella .campo__etiqueta {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.huella .entrada {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 2px solid #64748b;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+}
+
+.huella textarea.entrada {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.huella .entrada:focus-visible {
+  outline: 3px solid #5b21b6;
+  outline-offset: 2px;
+}
+
+.huella .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.huella .boton--principal {
+  background: #5b21b6;
+  border: 2px solid #5b21b6;
+  color: #ffffff;
+  border-radius: 9px;
+  padding: 12px 22px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.huella .boton--principal:hover {
+  background: #46188e;
+}
+
+.huella .boton--principal:focus-visible,
+.huella .boton--secundario:focus-visible,
+.huella__filtro:focus-visible,
+.huella__accion:focus-visible {
+  outline: 3px solid #5b21b6;
+  outline-offset: 3px;
+}
+
+.huella [hidden] {
+  display: none !important;
+}
+
+#huella-mensaje:not(:empty) {
+  margin-top: 16px;
+  font-weight: 700;
+  color: #5b21b6;
+}
+
+/* Filtros */
+
+.huella__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.huella__filtro {
+  border: 2px solid #64748b;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 11px 18px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.huella__filtro:hover {
+  border-color: #5b21b6;
+  color: #5b21b6;
+}
+
+.huella__filtro[aria-pressed="true"] {
+  background: #5b21b6;
+  border-color: #5b21b6;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Elementos registrados */
+
+.huella__lista {
+  display: grid;
+  gap: 16px;
+}
+
+.huella__elemento {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+}
+
+.huella__elemento h3 {
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.huella__etiqueta {
+  display: inline-block;
+  background: #ede9fe;
+  border: 1px solid #7c3aed;
+  color: #5b21b6;
+  border-radius: 25px;
+  padding: 5px 12px;
+  font-size: 0.9em;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.huella__elemento p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.huella__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.huella__accion {
+  border: 2px solid #5b21b6;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #5b21b6;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.huella__accion:hover {
+  background: #ede9fe;
+}
+
+.huella__accion--eliminar {
+  border-color: #b91c1c;
+  color: #991b1b;
+}
+
+.huella__accion--eliminar:hover {
+  background: #fef2f2;
+}
+
+.huella__vacio {
+  padding: 30px;
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #475569;
+  text-align: center;
+}
+
+.huella__nota {
+  margin-top: 24px;
+  color: #475569;
+}
+
+/* Tema oscuro: compatible con distintas
+   formas de aplicar el tema compartido */
+
+:is(
+  [data-theme="dark"],
+  [data-tema="oscuro"],
+  .tema-oscuro,
+  .dark
+) .huella .tarjeta,
+:is(
+  [data-theme="dark"],
+  [data-tema="oscuro"],
+  .tema-oscuro,
+  .dark
+) .huella__elemento,
+:is(
+  [data-theme="dark"],
+  [data-tema="oscuro"],
+  .tema-oscuro,
+  .dark
+) .huella__vacio {
+  background: #1e293b;
+  border-color: #475569;
+  color: #f8fafc;
+}
+
+:is(
+  [data-theme="dark"],
+  [data-tema="oscuro"],
+  .tema-oscuro,
+  .dark
+) .huella__categoria {
+  background: #273449;
+  border-color: #475569;
+  color: #f8fafc;
+}
+
+:is(
+  [data-theme="dark"],
+  [data-tema="oscuro"],
+  .tema-oscuro,
+  .dark
+) .huella__intro,
+:is(
+  [data-theme="dark"],
+  [data-tema="oscuro"],
+  .tema-oscuro,
+  .dark
+) .huella__categoria p,
+:is(
+  [data-theme="dark"],
+  [data-tema="oscuro"],
+  .tema-oscuro,
+  .dark
+) .huella__nota {
+  color: #cbd5e1;
+}
+
+:is(
+  [data-theme="dark"],
+  [data-tema="oscuro"],
+  .tema-oscuro,
+  .dark
+) .huella__numero,
+:is(
+  [data-theme="dark"],
+  [data-tema="oscuro"],
+  .tema-oscuro,
+  .dark
+) .huella__total {
+  color: #c4b5fd;
+}
+
+:is(
+  [data-theme="dark"],
+  [data-tema="oscuro"],
+  .tema-oscuro,
+  .dark
+) .huella .entrada,
+:is(
+  [data-theme="dark"],
+  [data-tema="oscuro"],
+  .tema-oscuro,
+  .dark
+) .huella__filtro:not([aria-pressed="true"]) {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+/* Adaptacion a movil */
+
+@media (max-width: 700px) {
+  .huella__resumen,
+  .huella__campos {
+    grid-template-columns: 1fr;
+  }
+
+  .huella .tarjeta {
+    padding: 18px;
+  }
+
+  .huella__elemento {
+    padding: 18px;
+  }
+
+  .huella__filtro {
+    padding: 10px 14px;
+  }
+
+  .huella .acciones,
+  .huella__acciones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .huella .acciones .boton,
+  .huella__accion {
+    width: 100%;
+    text-align: center;
+  }
+}
