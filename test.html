@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test (pendiente) · Ctrl+Me</title>
-  <meta name="description" content="Test orientativo sobre hábitos digitales de Ctrl+Me (módulo pendiente de desarrollo).">
+  <title>Test de hábitos digitales · Ctrl+Me</title>
+  <meta name="description" content="Conoce tus hábitos digitales en 3–5 minutos con un test privado y orientativo.">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/comun.css">
-  <!-- Estilos propios del módulo: crear assets/css/test.css y enlazarlo aquí -->
+  <link rel="stylesheet" href="assets/css/test.css">
   <script src="assets/js/comun.js" defer></script>
-  <!-- Lógica propia del módulo: crear assets/js/test.js y enlazarlo aquí con defer -->
+  <script src="assets/js/test.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -59,35 +59,12 @@
   </header>
 
   <main id="contenido" class="principal" tabindex="-1">
-    <!-- ===== INICIO DEL CONTENIDO DEL MÓDULO TEST =====
-         Página base preparada en la estructura común. Sustituir esta sección
-         al desarrollar el módulo, manteniendo un único <h1>. -->
-    <h1>Test</h1>
+    <h1>Test de hábitos digitales</h1>
+    <p class="introduccion">¿Cómo llevas tu privacidad en el día a día?</p>
+    <p id="test-guardado" class="test__nota" role="status"></p>
+    <div id="test-vista"></div>
+    <noscript><div class="aviso aviso--info"><p>Activa JavaScript para responder al test. Puedes consultar las <a href="aprender.html">guías de Aprender</a> sin completarlo.</p></div></noscript>
 
-    <div class="aviso aviso--pendiente">
-      <svg class="aviso__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <div>
-        <p class="aviso__titulo">Módulo pendiente de desarrollo</p>
-        <p>Esta sección todavía no está disponible en el prototipo v2.0. Puedes usar el menú para ir a otro módulo.</p>
-      </div>
-    </div>
-
-    <p>Este módulo ofrecerá un test breve y orientativo sobre tus hábitos digitales. No será un examen de conocimientos.</p>
-
-    <section aria-labelledby="titulo-previsto">
-      <h2 id="titulo-previsto">Qué está previsto</h2>
-      <p>Funciones definidas en los requisitos de la práctica 1:</p>
-      <ul>
-        <li><strong>RF02.</strong> Preguntas sobre hábitos de exposición, cuentas y uso de inteligencia artificial, con ejemplos de qué se considera dato personal. Se podrán revisar y modificar las respuestas antes de finalizar.</li>
-        <li><strong>RF03.</strong> Al finalizar, una orientación visual acompañada de texto que explique qué hábitos motivan el resultado y su carácter orientativo.</li>
-      </ul>
-    </section>
-
-    <div class="acciones">
-      <a class="boton boton--secundario" href="index.html">Volver al inicio</a>
-      <a class="boton boton--secundario" href="aprender.html">Ir a Aprender</a>
-    </div>
-    <!-- ===== FIN DEL CONTENIDO DEL MÓDULO TEST ===== -->
   </main>
 
   <footer class="pie">

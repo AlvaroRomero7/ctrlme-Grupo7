@@ -191,7 +191,7 @@
     'inicio.orden': 'You can open the modules in any order. You do not need to take the test before reading the Learn guides.',
     'inicio.pendiente': 'In development',
     'inicio.disponible': 'Available',
-    'inicio.test.texto': 'You will be able to answer short questions about your digital habits and get guidance. It will not be a knowledge exam.',
+    'inicio.test.texto': 'Answer 10 questions about your digital habits and get recommendations based on your answers. It takes 3–5 minutes, with no registration.',
     'inicio.test.ir': 'Go to Test',
     'inicio.huella.titulo': 'Footprint',
     'inicio.huella.texto': 'You will be able to organise into categories the information you say you share. It will not search for data on the Internet.',
