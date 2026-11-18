@@ -876,3 +876,13 @@ html[data-tema="oscuro"] {
     gap: 0;
   }
 }
+
+/* ---------- 8. Ajustes visuales discretos ---------- */
+h1 { letter-spacing: -.025em; }
+h2 { letter-spacing: -.015em; }
+.boton:active { box-shadow: inset 0 2px 3px rgb(0 0 0 / .12); }
+@media (prefers-reduced-motion: no-preference) {
+  .boton, .nav-principal__enlace {
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+}
