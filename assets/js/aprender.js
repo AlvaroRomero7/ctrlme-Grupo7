@@ -27,6 +27,8 @@
       titulo: 'Controla quién ve tus publicaciones',
       descripcion: 'Revisa la audiencia de tus publicaciones y de tu perfil antes y después de compartir.',
       minutos: 3,
+      // A07 (v3.0): resumen visual «De un vistazo» con lo esencial de los pasos
+      vistazo: [['Antes de publicar', 'Comprueba quién podrá verlo.'], ['En tu perfil', 'Revisa qué partes son visibles.'], ['En lo antiguo', 'Cambia la audiencia de lo que más muestra de ti.']],
       introduccion: [
         'Muchas redes sociales permiten elegir quién puede ver cada publicación: cualquier persona, solo tus contactos o solo tú. A esa elección se le suele llamar audiencia.',
         'Si no la revisas, una foto pensada para tus amistades puede quedar al alcance de personas que no conoces. Además, una imagen puede mostrar más de lo que parece, como el nombre de tu calle o tu centro de estudios.'
@@ -46,7 +48,7 @@
         imagen: 'assets/img/aprender-visibilidad.svg',
         ancho: 480,
         alto: 470,
-        alt: 'Publicación ficticia con el selector de audiencia en «Amigos» y el nombre de una calle marcado en la foto.',
+        alt: 'Publicación ficticia con la audiencia en «Amigos»',
         pie: 'Ilustración del ejemplo. La marca 1 señala un cartel con el nombre de la calle que se ve en la foto. La marca 2 señala la pregunta «¿Quién puede verlo?» con tres opciones: «Público: cualquier persona», «Amigos: solo tus contactos», que aparece elegida, y «Solo yo».'
       },
       terminos: [
@@ -60,6 +62,8 @@
       titulo: 'Protege tus cuentas',
       descripcion: 'Usa contraseñas distintas y activa la verificación en dos pasos en tus cuentas más importantes.',
       minutos: 4,
+      // A07 (v3.0): resumen visual «De un vistazo» con lo esencial de los pasos
+      vistazo: [['Contraseñas distintas', 'Una para cada cuenta, empezando por el correo.'], ['Segundo paso', 'Activa la verificación en dos pasos.'], ['Códigos', 'No los compartas con nadie.']],
       introduccion: [
         'Si usas la misma contraseña en varias cuentas y una de ellas se filtra, quien la consiga puede probarla en las demás. Una filtración ocurre cuando los datos de un servicio quedan expuestos sin permiso.',
         'Usar contraseñas diferentes y añadir un segundo paso al iniciar sesión reduce ese riesgo, aunque ninguna medida lo elimina por completo.'
@@ -81,7 +85,7 @@
         imagen: 'assets/img/aprender-cuentas.svg',
         ancho: 640,
         alto: 420,
-        alt: 'Inicio de sesión ficticio en dos pantallas: primero la contraseña y después un código de seis cifras.',
+        alt: 'Inicio de sesión ficticio en dos pasos: contraseña y código',
         pie: 'Ilustración del ejemplo. Pantalla «Paso 1: contraseña»: correo persona@ejemplo.es, contraseña oculta y botón «Siguiente». Pantalla «Paso 2: código»: pide el código enviado al móvil, muestra 4 8 1 2 9 3 y avisa: «No compartas este código con nadie, aunque te lo pidan». Todos los datos son inventados.'
       },
       terminos: [
@@ -96,6 +100,8 @@
       titulo: 'Cuida tus datos al usar IA',
       descripcion: 'Qué datos conviene no escribir en un chat de inteligencia artificial y cómo pedir ayuda sin compartirlos.',
       minutos: 3,
+      // A07 (v3.0): resumen visual «De un vistazo» con lo esencial de los pasos
+      vistazo: [['Relee', 'Quita los datos que no hacen falta.'], ['Sustituye', 'Usa expresiones generales en lugar de datos reales.'], ['Configura', 'Revisa el historial y la privacidad del servicio.']],
       introduccion: [
         'Los asistentes de inteligencia artificial (IA) generan respuestas a partir de lo que escribes o subes. Según el servicio y su configuración, esa información puede guardarse en tu historial, revisarse para mejorar el sistema o conservarse durante un tiempo.',
         'Por eso conviene escribir solo lo necesario para obtener la respuesta.'
@@ -126,7 +132,7 @@
         imagen: 'assets/img/aprender-ia.svg',
         ancho: 560,
         alto: 512,
-        alt: 'Comparación de dos mensajes ficticios a un asistente de IA: uno con datos personales y otro sin ellos.',
+        alt: 'Dos mensajes ficticios a una IA: con datos personales y sin ellos',
         pie: 'Ilustración del ejemplo. Arriba, marcado como «Evita», un mensaje que incluye nombre y apellidos, número del DNI y dirección completa. Abajo, marcado como «Mejor así», un mensaje que solo pide la reclamación y deja huecos para los datos.'
       },
       terminos: [
@@ -141,6 +147,8 @@
       titulo: 'Reconoce una suplantación de identidad',
       descripcion: 'Señales para detectar mensajes o perfiles que se hacen pasar por otra persona, empresa o entidad.',
       minutos: 4,
+      // A07 (v3.0): resumen visual «De un vistazo» con lo esencial de los pasos
+      vistazo: [['Para', 'No pulses el enlace ni contestes desde el mensaje.'], ['Comprueba', 'Por otra vía: la aplicación oficial o una llamada.'], ['Actúa', 'Si compartiste una contraseña, cámbiala, y denuncia el mensaje.']],
       introduccion: [
         'Hay suplantación de identidad cuando alguien se hace pasar por otra persona, una empresa o un organismo para conseguir datos, dinero o acceso a tus cuentas.',
         'Puede llegar por SMS, correo, aplicaciones de mensajería o redes sociales. A veces usa perfiles falsos de personas que conoces.'
@@ -169,7 +177,7 @@
         imagen: 'assets/img/aprender-suplantacion.svg',
         ancho: 640,
         alto: 450,
-        alt: 'SMS ficticio de «BancoEjemplo» con cuatro señales de suplantación numeradas.',
+        alt: 'SMS ficticio de suplantación con cuatro señales marcadas',
         pie: 'Ilustración del ejemplo. El mensaje dice: «AVISO: su cuenta será bloqueada HOY. Verifique sus datos aquí» seguido de un enlace y la petición de un código. Señales marcadas: 1, urgencia o amenaza; 2, enlace que no es la web oficial; 3, petición de un código; 4, remitente dudoso, porque el nombre que aparece se puede falsificar.'
       },
       terminos: [
@@ -191,6 +199,8 @@
       titulo: 'Qué hacer si usan tus fotos o vídeos sin permiso',
       descripcion: 'Pasos para actuar si alguien publica, comparte o modifica imágenes tuyas sin tu consentimiento.',
       minutos: 4,
+      // A07 (v3.0): resumen visual «De un vistazo» con lo esencial de los pasos
+      vistazo: [['Mantén la calma', 'No respondas si te presionan o amenazan.'], ['Guarda y denuncia', 'Haz capturas y usa la opción de la plataforma.'], ['Pide ayuda', 'A una persona de confianza y a los canales oficiales.']],
       introduccion: [
         'Alguien puede publicar una foto o un vídeo tuyo sin preguntarte, usarlo en un perfil falso o modificarlo con herramientas de inteligencia artificial.',
         'Actuar con orden te ayuda a pedir que se retire y a buscar apoyo. No es culpa tuya.'
@@ -211,7 +221,7 @@
         imagen: 'assets/img/aprender-contenido.svg',
         ancho: 480,
         alto: 500,
-        alt: 'Esquema ficticio de tres pasos: guardar pruebas, denunciar en la plataforma y pedir ayuda.',
+        alt: 'Esquema de tres pasos ante una foto publicada sin permiso',
         pie: 'Ilustración del ejemplo. Paso 1, «Guarda pruebas»: una captura con la fecha, el perfil que lo publicó y el enlace. Paso 2, «Denuncia en la plataforma»: un botón «Denunciar» y la elección del motivo. Paso 3, «Pide ayuda»: una persona de confianza y los canales oficiales de ayuda.'
       },
       terminos: [
@@ -253,6 +263,7 @@
 
   var GUIAS_EN = {
     visibilidad: {
+      vistazo: [['Before posting', 'Check who will be able to see it.'], ['On your profile', 'Review which parts are visible.'], ['Older posts', 'Change the audience of what shows most about you.']],
       titulo: 'Control who sees your posts',
       descripcion: 'Check who can see your posts and your profile before and after you share.',
       introduccion: [
@@ -271,7 +282,7 @@
         texto: [
           'Someone wants to share photos of a day trip only with their friends. Before tapping “Post”, they check the audience and change it from “Public” to “Friends”. They also notice that the name of their street can be read in the background, so they crop that part of the picture.'
         ],
-        alt: 'Fictitious post with the audience selector set to “Friends” and a street name highlighted in the photo.',
+        alt: 'Fictitious post with the audience set to “Friends”',
         pie: 'Illustration of the example. Marker 1 points to a sign with the street name that can be seen in the photo. Marker 2 points to the question “Who can see this?” with three options: “Public: anyone”, “Friends: only your contacts”, which is selected, and “Only me”.'
       },
       terminos: [
@@ -280,6 +291,7 @@
       ]
     },
     cuentas: {
+      vistazo: [['Different passwords', 'One for each account, starting with your email.'], ['Second step', 'Turn on two-step verification.'], ['Codes', 'Never share them with anyone.']],
       titulo: 'Protect your accounts',
       descripcion: 'Use different passwords and turn on two-step verification for your most important accounts.',
       introduccion: [
@@ -300,7 +312,7 @@
           'When logging in to a fictitious email account, after the password the service asks for a six-digit code sent to the phone. Even if someone knew the password, they would also need that code to get in.',
           'Ctrl+Me will never ask for your passwords or your codes.'
         ],
-        alt: 'Fictitious log-in on two screens: first the password and then a six-digit code.',
+        alt: 'Fictitious two-step log-in: password and code',
         pie: 'Illustration of the example. Screen “Step 1: password”: email persona@ejemplo.es, hidden password and a “Next” button. Screen “Step 2: code”: asks for the code sent to the phone, shows 4 8 1 2 9 3 and warns: “Do not share this code with anyone, even if they ask you for it”. All the details are made up.'
       },
       terminos: [
@@ -310,6 +322,7 @@
       ]
     },
     ia: {
+      vistazo: [['Reread', 'Remove the details that are not needed.'], ['Replace', 'Use general wording instead of real data.'], ['Settings', 'Check the service’s history and privacy settings.']],
       titulo: 'Look after your data when using AI',
       descripcion: 'Which details you should not type into an artificial intelligence chat and how to ask for help without sharing them.',
       introduccion: [
@@ -339,7 +352,7 @@
         texto: [
           'Someone needs to write a complaint about a duplicated electricity bill. Instead of typing their name, ID number and address, they ask the assistant for a text with blanks and then fill in their details in the document, outside the chat.'
         ],
-        alt: 'Comparison of two fictitious messages to an AI assistant: one with personal data and one without.',
+        alt: 'Two fictitious messages to an AI: with and without personal data',
         pie: 'Illustration of the example. At the top, marked “Avoid”, a message that includes a full name, an ID number and a full address. Below, marked “Better”, a message that only asks for the complaint and leaves blanks for the details.'
       },
       terminos: [
@@ -349,6 +362,7 @@
       ]
     },
     suplantacion: {
+      vistazo: [['Stop', 'Do not tap the link or reply from the message.'], ['Check', 'Another way: the official app or a phone call.'], ['Act', 'If you shared a password, change it, and report the message.']],
       titulo: 'Spot identity impersonation',
       descripcion: 'Signs that help you detect messages or profiles pretending to be another person, company or organisation.',
       introduccion: [
@@ -376,7 +390,7 @@
         texto: [
           'A text message arrives that claims to be from “BancoEjemplo”. It rushes you, includes a link that is not the official website and asks for a code. Instead of tapping the link, the person opens the official app of their bank to check whether there is a real notice.'
         ],
-        alt: 'Fictitious text message from “BancoEjemplo” with four numbered signs of impersonation.',
+        alt: 'Fictitious impersonation text message with four marked signs',
         pie: 'Illustration of the example. The message says: “NOTICE: your account will be blocked TODAY. Verify your details here” followed by a link and a request for a code. Signs marked: 1, urgency or threat; 2, a link that is not the official website; 3, a request for a code; 4, a suspicious sender, because the name shown can be faked.'
       },
       terminos: [
@@ -387,6 +401,7 @@
       ayuda: [AYUDA_INCIBE_EN]
     },
     contenido: {
+      vistazo: [['Stay calm', 'Do not reply if you are pressured or threatened.'], ['Save and report', 'Take screenshots and use the platform’s report option.'], ['Get help', 'From someone you trust and from official channels.']],
       titulo: 'What to do if your photos or videos are used without permission',
       descripcion: 'Steps to take if someone posts, shares or edits images of you without your consent.',
       introduccion: [
@@ -406,7 +421,7 @@
         texto: [
           'Someone discovers that an unknown profile is using a photo of them. They take screenshots showing the photo, the date and the name of the profile, copy the link, report the profile on the platform choosing “impersonation” as the reason and tell someone they trust.'
         ],
-        alt: 'Fictitious diagram in three steps: keep evidence, report on the platform and ask for help.',
+        alt: 'Three-step diagram for a photo posted without permission',
         pie: 'Illustration of the example. Step 1, “Keep evidence”: a screenshot with the date, the profile that posted it and the link. Step 2, “Report on the platform”: a “Report” button and choosing the reason. Step 3, “Ask for help”: someone you trust and the official help channels.'
       },
       terminos: [
@@ -457,6 +472,15 @@
       leer: 'Leer la guía',
       volver: 'Volver a las guías',
       volverTest: 'Volver a mis resultados del test',
+      vistazo: 'De un vistazo',
+      vistazoPie: function (seccion) { return 'Resumen de la guía en tres pasos. El detalle completo está en «' + seccion + '».'; },
+      marcar: 'Marcar como leída',
+      desmarcar: 'Marcar como no leída',
+      completada: 'Has completado esta guía',
+      anuncioDesmarcar: 'La guía ya no está marcada como leída.',
+      leida: 'Leída',
+      estadoLeida: 'Estado: leída',
+      errorGuardar: ' No se ha podido guardar en este navegador: se recordará solo mientras la página esté abierta.',
       verTodas: 'Ver todas las guías',
       indice: 'En esta guía',
       criterios: function (q, nombreTema) {
@@ -486,6 +510,15 @@
       leer: 'Read the guide',
       volver: 'Back to the guides',
       volverTest: 'Back to my test results',
+      vistazo: 'At a glance',
+      vistazoPie: function (seccion) { return 'Summary of the guide in three steps. The full details are in “' + seccion + '”.'; },
+      marcar: 'Mark as read',
+      desmarcar: 'Mark as unread',
+      completada: 'You have completed this guide',
+      anuncioDesmarcar: 'The guide is no longer marked as read.',
+      leida: 'Read',
+      estadoLeida: 'Status: read',
+      errorGuardar: ' It could not be saved in this browser: it will only be remembered while the page is open.',
       verTodas: 'See all guides',
       indice: 'In this guide',
       criterios: function (q, nombreTema) {
@@ -584,6 +617,37 @@
     test: { href: 'test.html', etiqueta: 'volverTest' }
   };
 
+  /* U08 (v3.0): guías marcadas como leídas. Clave nueva propia de Aprender
+     (no toca las del Test, Huella ni las preferencias). Si el navegador no
+     permite guardar, el estado se mantiene solo mientras la página está abierta. */
+  var CLAVE_LEIDAS = 'ctrlme-aprender-leidas';
+  var leidasMemoria = null;
+
+  function leerLeidas() {
+    if (leidasMemoria) { return leidasMemoria.slice(); }
+    try {
+      var datos = JSON.parse(window.localStorage.getItem(CLAVE_LEIDAS) || '[]');
+      return Array.isArray(datos) ? datos.filter(function (id) { return typeof id === 'string' && buscarGuia(id); }) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function guardarLeidas(lista) {
+    try {
+      window.localStorage.setItem(CLAVE_LEIDAS, JSON.stringify(lista));
+      leidasMemoria = null;
+      return true;
+    } catch (e) {
+      leidasMemoria = lista.slice();
+      return false;
+    }
+  }
+
+  function estaLeida(id) {
+    return leerLeidas().indexOf(id) !== -1;
+  }
+
   var TITULO_BASE = 'Ctrl+Me';
   var ruta = window.location.pathname;
 
@@ -674,6 +738,7 @@
           '<p class="tarjeta-guia__meta">' +
             '<svg class="tarjeta-guia__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' +
             t.lectura(guia.minutos) +
+            (estaLeida(guia.id) ? ' <span class="tarjeta-guia__leida"><span aria-hidden="true">✓ </span>' + t.leida + '</span>' : '') +
           '</p>' +
           '<a class="boton boton--secundario tarjeta-guia__enlace" href="' + escaparHTML(href) + '" data-guia="' + guia.id + '">' +
             t.leer + '<span class="solo-lector"> ' + (idioma() === 'en' ? '“' + escaparHTML(guia.titulo) + '”' : '«' + escaparHTML(guia.titulo) + '»') + '</span>' +
@@ -746,12 +811,13 @@
         '<ul class="guia__meta">',
           '<li>' + t.lectura(guia.minutos) + '</li>',
           '<li>' + t.formato + '</li>',
+          (estaLeida(guia.id) ? '<li class="guia__meta-leida"><span aria-hidden="true">✓ </span>' + t.estadoLeida + '</li>' : ''),
         '</ul>',
       '</header>'
     );
 
     // Índice de la guía (v3.0): orienta en contenidos largos
-    var indice = [['guia-por-que', t.porQue]];
+    var indice = [['guia-vistazo', t.vistazo], ['guia-por-que', t.porQue]];
     if (guia.listaExtra) { indice.push(['guia-extra', guia.listaExtra.titulo]); }
     indice.push(['guia-pasos', guia.pasosTitulo], ['guia-ejemplo', t.ejemplo], ['guia-terminos', t.terminos]);
     if (guia.ayuda && guia.ayuda.length) { indice.push(['guia-ayuda', t.ayuda]); }
@@ -759,6 +825,17 @@
       '<nav class="indice-guia" aria-labelledby="guia-indice"><h2 id="guia-indice" class="indice-guia__titulo">' + t.indice + '</h2><ol>' +
       indice.map(function (e) { return '<li><a href="#' + e[0] + '" data-salto>' + escaparHTML(e[1]) + '</a></li>'; }).join('') +
       '</ol></nav>'
+    );
+
+    // A07 (v3.0): resumen visual por pasos. Es texto (no imagen), así que
+    // no necesita alternativa aparte; no depende del color (números y textos).
+    partes.push(
+      '<section class="vistazo" aria-labelledby="guia-vistazo"><h2 id="guia-vistazo" tabindex="-1">' + t.vistazo + '</h2>' +
+      '<figure class="vistazo__figura"><ol class="vistazo__pasos">' +
+      guia.vistazo.map(function (paso) {
+        return '<li class="vistazo__paso"><span class="vistazo__titulo">' + escaparHTML(paso[0]) + '</span><span class="vistazo__texto">' + escaparHTML(paso[1]) + '</span></li>';
+      }).join('') +
+      '</ol><figcaption>' + escaparHTML(t.vistazoPie(guia.pasosTitulo)) + '</figcaption></figure></section>'
     );
 
     partes.push('<section aria-labelledby="guia-por-que"><h2 id="guia-por-que" tabindex="-1">' + t.porQue + '</h2>');
@@ -811,6 +888,18 @@
         '</ul></section>'
       );
     }
+
+    // U08 (v3.0): finalización de la guía. La guía no se marca sola al abrirla.
+    var leida = estaLeida(guia.id);
+    partes.push(
+      '<div class="guia__lectura">' +
+        '<p class="guia__estado-lectura" id="guia-estado-lectura"' + (leida ? '' : ' hidden') + '>' +
+          '<svg class="boton__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>' +
+          '<span>' + t.completada + '</span></p>' +
+        '<button type="button" class="boton ' + (leida ? 'boton--secundario' : 'boton--principal') + '" data-leida>' + (leida ? t.desmarcar : t.marcar) + '</button>' +
+        '<p class="solo-lector" role="status" id="guia-anuncio-lectura"></p>' +
+      '</div>'
+    );
 
     partes.push(
       '<div class="aviso aviso--info guia__aviso">' +
@@ -936,6 +1025,23 @@
 
   vistaGuia.addEventListener('click', function (evento) {
     if (!esClicNormal(evento)) {
+      return;
+    }
+
+    // U08: marcar o desmarcar la guía como leída
+    var botonLeida = evento.target.closest('button[data-leida]');
+    if (botonLeida && guiaActual) {
+      var lista = leerLeidas();
+      var posicion = lista.indexOf(guiaActual);
+      var ahoraLeida = posicion === -1;
+      if (ahoraLeida) { lista.push(guiaActual); } else { lista.splice(posicion, 1); }
+      var guardado = guardarLeidas(lista);
+      var tx = ui();
+      botonLeida.textContent = ahoraLeida ? tx.desmarcar : tx.marcar;
+      botonLeida.classList.toggle('boton--principal', !ahoraLeida);
+      botonLeida.classList.toggle('boton--secundario', ahoraLeida);
+      document.getElementById('guia-estado-lectura').hidden = !ahoraLeida;
+      anunciar(document.getElementById('guia-anuncio-lectura'), (ahoraLeida ? tx.completada + '.' : tx.anuncioDesmarcar) + (guardado ? '' : tx.errorGuardar));
       return;
     }
 

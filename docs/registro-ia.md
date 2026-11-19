@@ -577,3 +577,207 @@ Empieza inspeccionando los archivos y después implementa las mejoras confirmada
 | Node.js y Google Chrome sin interfaz | `node --check` de los JS y generación de las capturas reales con `docs/pruebas/capturas.mjs`. |
 
 **No se han ejecutado WAVE, un validador de contraste externo, el validador del W3C ni lectores de pantalla, ni se han hecho pruebas con personas.** Los textos nuevos en inglés de Inicio son de la IA y deben revisarse.
+
+## Sesión del 19/11/2026: cierre de v3.0 (misma conversación)
+
+- **Herramienta:** Claude Code (aplicación de escritorio) con el modelo Claude Opus 5.5 de Anthropic.
+- **Persona que la utilizó:** Álvaro (grupo 7).
+- **Finalidad:** cerrar A06, A07 y U08 y revisar las incidencias de WAVE (W01–W06) y las mediciones de CCA de v2.0 aportadas por el equipo. En el mensaje no llegaron las capturas de WAVE ni de CCA, solo su descripción en el texto.
+
+### Mensajes enviados (literales)
+
+1. «sube todo» (la IA hizo el *push* de `feature/v3` y de la etiqueta `v2.0`; no pudo crear el *pull request* porque el navegador de la aplicación no tenía sesión en GitHub).
+2. El siguiente texto:
+
+```text
+Trabaja sobre el repositorio actual de Ctrl+Me, grupo 7, para terminar la versión v3 de la práctica de Interacción Persona-Ordenador de la URJC.
+
+IMPLEMENTA las correcciones y compruébalas. No te limites a proponer un plan. Conserva el diseño, la estructura y las funcionalidades existentes. No rehagas la aplicación ni añadas funciones ajenas a este encargo.
+
+CONTEXTO
+La v3 ya incorpora mejoras en Inicio, Test, Huella, Limpieza y Aprender. Lee primero el código y docs/registro-cambios-v3.md para identificar cuáles están resueltas y evitar duplicarlas.
+
+Las evidencias adjuntas de WAVE y Colour Contrast Analyser (CCA) corresponden a v2. No las presentes como resultados de v3. Algunos problemas de v2 pueden estar ya corregidos: verifica su estado actual.
+
+OBJETIVO
+Cerrar A06, A07 y U08, revisar las incidencias de los validadores y dejar un registro verificable de los cambios y de cualquier comprobación pendiente.
+
+1. INCIDENCIAS DE WAVE
+
+Usa los identificadores W01–W06 de las evidencias. No los renumeres ni inventes resultados.
+
+W01 — Limpieza: cinco incidencias de contraste 1:1.
+Las evidencias sitúan las incidencias en las marcas ✓ de los filtros NO seleccionados, cuyo texto es transparente. No demuestran que el texto visible de los filtros tenga contraste insuficiente.
+
+Revisa el componente:
+- Conserva el botón nativo y su estado aria-pressed.
+- En el estado no seleccionado, no representes una marca textual usando color transparente: ocúltala realmente o utiliza otra representación decorativa adecuada.
+- Al seleccionar, muestra una marca visible, además del estado accesible.
+- Mantén visible el límite del control y su foco en ambos temas.
+- No ocultes etiquetas ni información necesaria para eliminar avisos.
+- Comprueba filtros seleccionados y no seleccionados, con ratón y teclado.
+
+W02 — Aprender/Preferencias: Broken ARIA reference.
+En v2, un contenedor vacío u oculto tenía aria-labelledby="titulo-guia" cuando ese título no existía.
+- Comprueba si la v3 ya lo corrige.
+- Toda referencia ARIA debe apuntar a un identificador existente y apropiado para el estado actual.
+- Comprueba listado, guía abierta, regreso al listado y Preferencias abierto desde Aprender.
+- No elimines nombres accesibles válidos para silenciar el error.
+
+W03 — Enlaces redundantes.
+Inspecciona cada caso:
+- Une icono y texto en un mismo enlace si son dos enlaces contiguos innecesarios con el mismo destino.
+- Conserva los enlaces repetidos que tengan una utilidad real, por ejemplo volver desde distintos puntos de una guía larga, y justifica su conservación.
+- No elimines navegación útil solo para reducir el contador de avisos.
+
+W04 — Huella: Possible heading en “2 elementos registrados”.
+Determina su función real. Si es un contador de resultados, mantenlo como información de estado, no lo conviertas en encabezado solo por el aviso.
+Asegura encabezados correctos y evita anuncios duplicados del contador.
+
+W05 — Aprender: Long alternative text.
+Revisa las ilustraciones:
+- Alternativa breve que comunique su finalidad.
+- Explicación extensa en texto visible cercano cuando sea necesaria.
+- Conserva la información educativa y evita repetir íntegramente el mismo contenido en alt y pie.
+- No uses alt vacío en imágenes informativas.
+
+W06 — Noscript element.
+Comprueba que ofrece una explicación útil cuando JavaScript está desactivado. La presencia de noscript no es por sí misma un error.
+No lo elimines únicamente para evitar el aviso.
+
+2. CONTRASTE — EVIDENCIAS DE CCA
+
+Las mediciones aportadas de v2 indican:
+- Aprender, botón Buscar: 9,6:1.
+- Test, texto secundario: 4,2:1, señalado como insuficiente para texto regular.
+- Inicio, etiqueta Disponible: 6,5:1.
+- Limpieza, etiqueta de filtro: 12,3:1.
+- Aprender, subtítulo claro: 5,1:1.
+- Aprender, texto oscuro: 16,3:1.
+
+Localiza el texto secundario del Test señalado y comprueba sus estilos efectivos en la v3.
+Si ya está corregido, documenta los colores actuales y su contraste; si no, corrígelo usando la paleta compartida.
+
+Comprueba texto normal, texto secundario, botones, enlaces, estados y foco en:
+- Tema claro.
+- Tema oscuro.
+- Según el dispositivo con el sistema en oscuro.
+
+Usa como criterios de comprobación 4,5:1 para texto normal, 3:1 para texto grande y 3:1 para indicadores y límites visuales necesarios de controles.
+
+Distingue las mediciones aportadas por el usuario de tus cálculos actuales. Si los colores de las capturas no coinciden con los del código, documenta la discrepancia y comprueba el elemento; no inventes una explicación.
+
+3. A06 — TECNOLOGÍAS DE APOYO
+
+Revisa y corrige:
+- HTML semántico y jerarquía de encabezados.
+- Etiquetas de campos y nombres accesibles de botones y enlaces.
+- Referencias ARIA válidas.
+- Estado accesible de filtros, pregunta actual y controles desplegables.
+- Navegación completa con teclado y foco visible.
+- Gestión del foco al cambiar pregunta, abrir/cerrar Preferencias, abrir/volver de una guía, editar o eliminar registros.
+- Mensajes dinámicos anunciados sin duplicación.
+- Contenido oculto sin controles enfocables accidentalmente.
+
+Prioriza elementos HTML nativos. No añadas ARIA innecesaria.
+
+Prueba con lector de pantalla si tienes acceso real a uno. Si no, indica expresamente que esa prueba queda pendiente y ofrece un recorrido breve para comprobarla manualmente. No equipares revisar atributos ARIA con haber probado NVDA, VoiceOver o TalkBack.
+
+4. A07 — RECURSOS EXPLICATIVOS ALTERNATIVOS
+
+El requisito dice:
+“Incorporar recursos explicativos alternativos, como vídeos con subtítulos, manteniendo la información en texto”, en las guías de Aprender y Limpieza.
+
+Los vídeos son un ejemplo, no el único formato admisible. No inventes vídeos ni reproductores vacíos.
+
+- Revisa las ilustraciones y ejemplos que ya existían en v2.
+- Conserva los recursos útiles.
+- Añade una mejora concreta respecto a v2 en Aprender y Limpieza: un resumen visual o ejemplo esquemático por pasos que facilite comprender la acción.
+- Reutiliza el contenido educativo existente, sin introducir afirmaciones nuevas no justificadas.
+- Mantén toda la información disponible en texto.
+- No dependas exclusivamente del color.
+- Haz los recursos legibles en móvil, con texto ampliado y ambos temas.
+- Los gráficos informativos deben tener una alternativa textual adecuada.
+
+Documenta exactamente qué recurso es nuevo, dónde está y cómo complementa el texto. No presentes ilustraciones antiguas como una mejora de v3 ni afirmes que se añadieron vídeos.
+
+5. U08 — FINALIZACIÓN CLARA
+
+El requisito pide aclarar la finalización de una píldora o cuestionario mediante un mensaje o ventana clara.
+
+Aprender:
+- Añade al final de cada guía un botón “Marcar como leída”.
+- Al pulsarlo, muestra “Has completado esta guía”.
+- Refleja claramente el estado completado.
+- Anuncia el cambio mediante una región de estado accesible, sin anuncios duplicados.
+- No marques automáticamente la guía como leída al abrirla.
+- Si guardas este estado, utiliza almacenamiento local sin sobrescribir los datos existentes y gestiona posibles fallos.
+- Adapta los textos al inglés donde Aprender ya lo admite.
+
+Test:
+- Al finalizar correctamente y mostrar resultados, incluye “Has completado el test”.
+- Comunica la finalización de manera accesible, coordinada con el foco de la pantalla de resultados.
+- No muestres éxito si faltan respuestas.
+- Conserva puntuación, revisión, edición y respuestas guardadas.
+
+No hace falta una ventana emergente.
+
+6. CONSERVAR Y COMPROBAR
+
+No rompas:
+- Datos guardados de Test y Huella.
+- Mapa de preguntas y revisión.
+- Regreso de una guía al Test.
+- Búsqueda, filtros y edición de Huella.
+- Búsqueda y filtros de Aprender.
+- Navegación y filtros de Limpieza.
+- Preferencias, tema y tamaño de texto.
+- Traducciones existentes.
+
+Comprueba los estados modificados en ordenador y móvil, incluyendo una anchura de 320 px y texto ampliado. Realiza pruebas funcionales centradas en los cambios, además de revisar la sintaxis.
+
+Vuelve a ejecutar WAVE y un validador de contraste si están disponibles. Si no puedes ejecutarlos, no inventes resultados: deja una lista precisa de pantallas y estados que debemos validar.
+
+7. DOCUMENTACIÓN Y CAPTURAS
+
+Actualiza docs/registro-cambios-v3.md con:
+- Identificador del requisito o incidencia.
+- Problema de v2 y evidencia de origen.
+- Estado encontrado al revisar v3.
+- Cambio realizado y archivos afectados.
+- Comprobación realmente ejecutada y resultado.
+- Limitaciones o comprobaciones pendientes.
+
+Relaciona W01–W06 con los requisitos de validadores que ya existan en la documentación. Si aún no tienen equivalencia, indícalo sin inventar una numeración definitiva.
+
+Actualiza las capturas afectadas y añade evidencias de:
+- Guía antes y después de marcarla como leída.
+- Test completado.
+- Nuevos apoyos visuales de Aprender y Limpieza.
+- Filtros de Limpieza seleccionados y no seleccionados.
+- Foco visible en controles modificados.
+
+Las capturas deben proceder de la aplicación real. No generes imágenes simuladas ni resultados de validación ficticios.
+
+ENTREGA FINAL
+Resume:
+1. Qué has implementado.
+2. Qué estaba ya corregido.
+3. Qué has probado realmente.
+4. Qué sigue pendiente de comprobación manual.
+5. Dónde están el registro y las capturas para incorporarlos a la memoria.
+
+No afirmes “accesibilidad completa” por obtener cero errores automáticos. No hagas despliegues ni publiques cambios sin que se te pida.
+```
+
+### Herramientas que usó la IA durante la sesión
+
+| Herramienta | Uso |
+|---|---|
+| `git` | *Push* de `feature/v3` y de la etiqueta `v2.0` (mensaje 1). En el cierre: rama `feature/v3-cierre` desde `main` y *commit* local, **sin *push***. |
+| Navegador integrado de la aplicación (Chromium) | Pruebas funcionales con clics y teclado, scripts de comprobación (ARIA, orden de tabulación, enlaces contiguos, desbordamiento) y emulación de temas. |
+| `docs/pruebas/auditoria-contraste.js` | Cálculo WCAG 2.x de contraste. **No es WAVE ni CCA.** |
+| Node.js y Google Chrome sin interfaz | `node --check` y regeneración de las capturas reales (`docs/pruebas/capturas.mjs`). |
+| Scripts temporales de Python | Reemplazos de texto en el código (no forman parte del repositorio). |
+
+**No se han ejecutado WAVE, CCA ni lectores de pantalla, ni se han hecho pruebas con personas.** Los textos nuevos en inglés de Aprender son de la IA y deben revisarse.

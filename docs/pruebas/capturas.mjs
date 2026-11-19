@@ -53,7 +53,21 @@ const ESTADOS = [
   { id: '18-test-resultados-tema-oscuro', url: 'test.html', datos: { 'ctrlme-tema': 'oscuro', 'ctrlme.test-habitos.v1': TEST_RESULTADOS } },
   { id: '19-aprender-ingles', url: 'aprender.html', datos: { 'ctrlme-idioma': 'en' } },
   { id: '20-aprender-texto-muy-grande', url: 'aprender.html', datos: { 'ctrlme-texto': 'muy-grande' } },
-  { id: '21-preferencias-abiertas', url: 'index.html', acciones: ['#boton-preferencias'] }
+  { id: '21-preferencias-abiertas', url: 'index.html', acciones: ['#boton-preferencias'] },
+  // Cierre de v3.0 (A07, U08, W01 y foco)
+  { id: '22-aprender-guia-sin-leer', url: 'aprender.html?guia=cuentas', ver: '.guia__lectura' },
+  { id: '23-aprender-guia-leida', url: 'aprender.html?guia=cuentas', acciones: ['[data-leida]'], ver: '.guia__lectura' },
+  { id: '24-aprender-de-un-vistazo', url: 'aprender.html?guia=suplantacion', ver: '#guia-vistazo' },
+  { id: '25-aprender-listado-guia-leida', url: 'aprender.html', datos: { 'ctrlme-aprender-leidas': ['cuentas'] }, ver: '#titulo-resultados' },
+  { id: '26-limpieza-de-un-vistazo', url: 'limpieza.html?guia=cuentas', ver: '#titulo-vistazo' },
+  { id: '27-limpieza-filtros-sin-elegir', url: 'limpieza.html', ver: '.limpieza__situaciones' },
+  { id: '28-limpieza-filtros-elegidos', url: 'limpieza.html?sit=cuentas,datos', ver: '.limpieza__situaciones' },
+  { id: '29-test-completado', url: 'test.html', datos: { 'ctrlme.test-habitos.v1': { version: 1, respuestas: [2, 0, 1, 1, 0, 2, 1, 0, 1, 2], paso: 9, pantalla: 'pregunta' } }, acciones: ['[data-accion="empezar"]', '[data-accion="revisar"]', '[data-accion="resultados"]'], mantenerFoco: true },
+  { id: '30-foco-marcar-como-leida', url: 'aprender.html?guia=ia', foco: '[data-leida]' },
+  { id: '31-foco-filtro-limpieza', url: 'limpieza.html?sit=cuentas', foco: '.filtro-limpieza[data-situacion="privacidad"]' },
+  { id: '32-foco-mapa-test', url: 'test.html', datos: { 'ctrlme.test-habitos.v1': TEST_A_MEDIAS }, acciones: ['[data-accion="empezar"]'], foco: '.test__mapa-boton[data-ir="5"]' },
+  { id: '33-foco-filtro-huella-oscuro', url: 'huella.html', datos: { 'ctrlme-tema': 'oscuro', ctrlme_huella_v1: HUELLA }, foco: '.huella__filtro[data-filtro="sociales"]' },
+  { id: '34-foco-fase-limpieza', url: 'limpieza.html?guia=datos', foco: '.vistazo__texto' }
 ];
 
 const DISPOSITIVOS = [
@@ -113,7 +127,16 @@ async function main() {
           await espera(250);
         }
         if (estado.script) { await cdp.evaluar(estado.script); await espera(300); }
-        await cdp.evaluar(`document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); ${estado.ver ? `(document.querySelector(${JSON.stringify(estado.ver)}) || document.body).scrollIntoView({ block: 'start' }); window.scrollBy(0, -16);` : ''}`);
+        if (estado.foco) {
+          // Foco visible real: se envía la tecla Tab desde el elemento anterior
+          await cdp.evaluar(`(function () { var el = document.querySelector(${JSON.stringify(estado.foco)}); var todos = Array.prototype.filter.call(document.querySelectorAll('a[href], button, input, select, textarea, summary'), function (e) { return e.getClientRects().length; }); var i = todos.indexOf(el); if (i > 0) { todos[i - 1].focus(); } })()`);
+          await cdp.enviar('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+          await cdp.enviar('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+          await espera(150);
+          await cdp.evaluar(`document.activeElement.scrollIntoView({ block: 'center' });`);
+        } else if (!estado.mantenerFoco) {
+          await cdp.evaluar(`document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); ${estado.ver ? `(document.querySelector(${JSON.stringify(estado.ver)}) || document.body).scrollIntoView({ block: 'start' }); window.scrollBy(0, -16);` : ''}`);
+        }
         await espera(200);
         const { data } = await cdp.enviar('Page.captureScreenshot', { format: 'png' });
         writeFileSync(join(SALIDA, disp.carpeta, `${estado.id}.png`), Buffer.from(data, 'base64'));

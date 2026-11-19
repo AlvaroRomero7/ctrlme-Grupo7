@@ -1000,3 +1000,115 @@ h3 {
   overflow-wrap: break-word;
   hyphens: auto;
 }
+
+/* ---------- A07 (v3.0): resumen visual por pasos «De un vistazo» ----------
+   Componente de texto (no imagen) para Aprender y Limpieza. El orden se
+   indica con números y flechas, no con color. Se adapta a móvil y a texto
+   ampliado (pasos apilados) y usa las variables de color de ambos temas. */
+.vistazo__figura {
+  margin: 0 0 1.5rem;
+}
+
+.vistazo__pasos {
+  counter-reset: vistazo;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vistazo__pasos > li + li {
+  margin-top: 0;
+}
+
+.vistazo__paso {
+  counter-increment: vistazo;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: start;
+  padding: 0.875rem 1rem;
+  background: var(--color-superficie);
+  border: 2px solid var(--color-borde-control);
+  border-radius: var(--radio);
+}
+
+.vistazo__paso::before {
+  content: counter(vistazo);
+  grid-row: span 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-principal);
+  background: var(--color-principal-suave);
+  color: var(--color-principal);
+  font-weight: bold;
+  font-size: 1.125rem;
+}
+
+/* Flecha decorativa entre pasos (hacia abajo en móvil) */
+.vistazo__paso:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 2rem;
+  bottom: -1.05rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-right: 3px solid var(--color-borde-control);
+  border-bottom: 3px solid var(--color-borde-control);
+  transform: rotate(45deg);
+}
+
+.vistazo__titulo {
+  font-weight: bold;
+  overflow-wrap: break-word;
+}
+
+.vistazo__texto {
+  overflow-wrap: break-word;
+}
+
+.vistazo__lugar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: bold;
+  color: var(--color-texto);
+}
+
+.vistazo__lugar svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  color: var(--color-principal);
+}
+
+.vistazo__figura figcaption {
+  margin-top: 0.75rem;
+  color: var(--color-texto-secundario);
+  font-size: 0.9375rem;
+}
+
+/* En pantallas anchas, pasos en fila con flecha hacia la derecha */
+@media (min-width: 48em) {
+  html:not([data-texto="muy-grande"]) .vistazo__pasos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  html:not([data-texto="muy-grande"]) .vistazo__paso:not(:last-child)::after {
+    left: auto;
+    right: -1.15rem;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}

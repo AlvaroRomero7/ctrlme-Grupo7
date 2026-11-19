@@ -112,6 +112,10 @@
   border-color: var(--color-principal-oscuro);
 }
 
+/* W01 (v3.0): casilla decorativa. Sin seleccionar es un recuadro vacío
+   (solo el borde); la ✓ se genera con CSS únicamente al seleccionar.
+   En v2.0 la ✓ era texto con color transparente y WAVE la marcaba con
+   contraste 1:1. El estado real lo comunica aria-pressed del botón. */
 .filtro-limpieza__marca {
   display: inline-flex;
   flex: 0 0 1.1rem;
@@ -121,13 +125,12 @@
   height: 1.1rem;
   border: 1px solid currentColor;
   border-radius: 3px;
-  color: transparent;
   font-size: 0.875rem;
   line-height: 1;
 }
 
-.filtro-limpieza[aria-pressed="true"] .filtro-limpieza__marca {
-  color: currentColor;
+.filtro-limpieza[aria-pressed="true"] .filtro-limpieza__marca::after {
+  content: "✓";
 }
 
 .limpieza__acciones-filtros {
