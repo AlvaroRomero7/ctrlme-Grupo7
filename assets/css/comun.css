@@ -881,8 +881,122 @@ html[data-tema="oscuro"] {
 h1 { letter-spacing: -.025em; }
 h2 { letter-spacing: -.015em; }
 .boton:active { box-shadow: inset 0 2px 3px rgb(0 0 0 / .12); }
+/* Las transiciones se activan cuando la página ya tiene aplicado el tema
+   (clase .listo que añade comun.js). Así, al cargar con el tema oscuro, los
+   enlaces y botones no pasan un instante por los colores del tema claro. */
 @media (prefers-reduced-motion: no-preference) {
-  .boton, .nav-principal__enlace {
+  html.listo .boton, html.listo .nav-principal__enlace {
     transition: background-color .15s ease, border-color .15s ease, color .15s ease;
   }
+}
+
+/* ---------- 9. Componentes añadidos en v3.0 ---------- */
+
+/* Índice «En esta guía» (Aprender y Limpieza): ayuda a orientarse en
+   contenidos largos y a saltar a una sección con teclado. */
+.indice-guia {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio);
+}
+
+.indice-guia__titulo {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.indice-guia ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.indice-guia li + li {
+  margin-top: 0;
+}
+
+.indice-guia a {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+/* Secciones con foco por programa desde el índice */
+h2[tabindex="-1"] {
+  scroll-margin-top: 1rem;
+}
+
+/* Resumen de criterios activos (búsqueda y filtros) */
+.criterios-activos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-principal-suave);
+  border: 1px solid var(--color-principal);
+  border-radius: var(--radio);
+}
+
+.criterios-activos p {
+  margin: 0;
+}
+
+.criterios-activos .boton {
+  min-height: var(--tactil-minimo);
+}
+
+/* Estado de disponibilidad de un módulo: icono + texto, sin depender del color */
+.estado-modulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: bold;
+  color: var(--color-texto);
+}
+
+.estado-modulo svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  color: var(--color-confirmacion);
+}
+
+/* Inicio (U01): bloque de la acción recomendada */
+.inicio__recomendado {
+  margin: 1.5rem 0;
+  border-left: 6px solid var(--color-principal);
+}
+
+.inicio__recomendado h2 {
+  margin-top: 0.25rem;
+}
+
+.inicio__antetitulo {
+  margin: 0;
+  color: var(--color-principal);
+  font-weight: bold;
+}
+
+.inicio__boton {
+  font-size: 1.0625rem;
+}
+
+.tarjeta-modulo .estado-modulo {
+  margin-bottom: 0.5rem;
+}
+
+.tarjeta-modulo__idioma {
+  color: var(--color-texto-secundario);
+  font-size: 0.9375rem;
+}
+
+/* Con texto muy grande en pantallas de 320 px, una palabra larga de un
+   encabezado («Recomendaciones») podía salirse de la pantalla. */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+  hyphens: auto;
 }

@@ -246,16 +246,37 @@
       : [];
   }
 
+  /* v3.0: la búsqueda y las situaciones también viajan en la dirección
+     (?q=...&sit=a,b). Así se conservan al volver al listado aunque se
+     recargue la página o se abra el enlace de una guía en otra pestaña. */
+  function parametros(id) {
+    var params = new URLSearchParams();
+    if (id) { params.set('guia', id); }
+    if (estado.q) { params.set('q', estado.q); }
+    if (estado.situaciones.length) { params.set('sit', estado.situaciones.join(',')); }
+    var cadena = params.toString();
+    return ruta + (cadena ? '?' + cadena : '');
+  }
+
   function urlListado() {
-    return ruta;
+    return parametros('');
   }
 
   function urlDetalle(id) {
-    return ruta + '?guia=' + encodeURIComponent(id);
+    return parametros(id);
+  }
+
+  function leerURL() {
+    var params = new URLSearchParams(window.location.search);
+    return {
+      guia: params.get('guia') || '',
+      q: (params.get('q') || '').trim().slice(0, 100),
+      situaciones: situacionesValidas((params.get('sit') || '').split(',').filter(Boolean))
+    };
   }
 
   function leerGuiaDeURL() {
-    return new URLSearchParams(window.location.search).get('guia') || '';
+    return leerURL().guia;
   }
 
   function tarjetaHTML(recomendacion) {
@@ -288,7 +309,7 @@
     if (numero === 0) {
       return 'No se ha encontrado ninguna recomendación con la búsqueda y las situaciones elegidas.';
     }
-    return 'Se muestran ' + numero + ' de ' + RECOMENDACIONES.length + ' recomendaciones según la búsqueda y las situaciones elegidas.';
+    return (numero === 1 ? 'Se muestra 1 de ' : 'Se muestran ' + numero + ' de ') + RECOMENDACIONES.length + ' recomendaciones según la búsqueda y las situaciones elegidas.';
   }
 
   function estadoListado(foco) {
@@ -364,22 +385,34 @@
         '<h1 id="titulo-recomendacion" tabindex="-1">' + escaparHTML(recomendacion.titulo) + '</h1>' +
         '<p class="introduccion">' + escaparHTML(recomendacion.descripcion) + '</p>' +
       '</header>' +
-      '<div class="limpieza__meta">' +
-        '<p><strong>Tipo de acción:</strong> ' + escaparHTML(recomendacion.tipo) + '</p>' +
-        '<p><strong>Acción:</strong> ' + escaparHTML(recomendacion.accion) + '</p>' +
-        '<p><strong>Motivo:</strong> ' + escaparHTML(recomendacion.motivo) + '</p>' +
-        '<p><strong>Prioridad propuesta:</strong> ' + escaparHTML(recomendacion.prioridad) + '</p>' +
-      '</div>' +
+      '<section class="limpieza__meta" aria-labelledby="titulo-resumen">' +
+        '<h2 id="titulo-resumen" class="limpieza__meta-titulo">Resumen</h2>' +
+        '<dl class="limpieza__resumen">' +
+          '<div><dt>Tipo de acción</dt><dd>' + escaparHTML(recomendacion.tipo) + '</dd></div>' +
+          '<div><dt>Qué hacer</dt><dd>' + escaparHTML(recomendacion.accion) + '</dd></div>' +
+          '<div><dt>Por qué</dt><dd>' + escaparHTML(recomendacion.motivo) + '</dd></div>' +
+          '<div><dt>Cuándo hacerlo</dt><dd>' + escaparHTML(recomendacion.prioridad) + '</dd></div>' +
+        '</dl>' +
+      '</section>' +
+      '<nav class="indice-guia" aria-labelledby="titulo-indice">' +
+        '<h2 id="titulo-indice" class="indice-guia__titulo">En esta guía</h2>' +
+        '<ol>' +
+          '<li><a href="#titulo-pasos" data-salto>Pasos para hacerlo en el servicio</a></li>' +
+          '<li><a href="#titulo-ejemplo" data-salto>Ejemplo</a></li>' +
+          '<li><a href="#titulo-ayuda" data-salto>Ayuda oficial de algunos servicios</a></li>' +
+        '</ol>' +
+      '</nav>' +
       '<section aria-labelledby="titulo-pasos">' +
-        '<h2 id="titulo-pasos">Pasos para hacerlo en el servicio</h2>' +
+        '<h2 id="titulo-pasos" tabindex="-1">Pasos para hacerlo en el servicio</h2>' +
+        '<p class="limpieza__nota-pasos">' + recomendacion.pasos.length + ' pasos. Los haces tú en el servicio; Ctrl+Me no realiza ningún cambio.</p>' +
         '<ol class="limpieza__pasos">' + pasos + '</ol>' +
       '</section>' +
       '<section aria-labelledby="titulo-ejemplo">' +
-        '<h2 id="titulo-ejemplo">Ejemplo</h2>' +
+        '<h2 id="titulo-ejemplo" tabindex="-1">Ejemplo</h2>' +
         ejemploHTML(recomendacion) +
       '</section>' +
       '<section aria-labelledby="titulo-ayuda">' +
-        '<h2 id="titulo-ayuda">Ayuda oficial de algunos servicios</h2>' +
+        '<h2 id="titulo-ayuda" tabindex="-1">Ayuda oficial de algunos servicios</h2>' +
         '<p>Estos enlaces son ejemplos concretos para Google o X. Si usas otro servicio, busca el tema equivalente en su centro de ayuda oficial. Los nombres y las opciones pueden cambiar.</p>' +
         '<ul class="limpieza__ayuda">' + ayudas + '</ul>' +
       '</section>' +
@@ -491,6 +524,18 @@
   });
 
   vistaDetalle.addEventListener('click', function (evento) {
+    // Índice «En esta guía»: salta a la sección y le da el foco sin
+    // añadir entradas al historial (Atrás sigue volviendo al listado).
+    var salto = evento.target.closest('a[data-salto]');
+    if (salto && esClicNormal(evento)) {
+      var destino = document.getElementById(salto.getAttribute('href').slice(1));
+      if (destino) {
+        evento.preventDefault();
+        destino.focus({ preventScroll: true });
+        destino.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+      return;
+    }
     var enlace = evento.target.closest('a[data-volver]');
     if (!enlace || !esClicNormal(evento)) {
       return;
@@ -501,7 +546,7 @@
       return;
     }
     var recomendacionAbierta = history.state && history.state.guia;
-    history.replaceState(estadoListado(''), '', urlListado());
+    history.pushState(estadoListado(''), '', urlListado());
     mostrarListado(buscarRecomendacion(recomendacionAbierta) ? recomendacionAbierta : '');
   });
 
@@ -510,8 +555,10 @@
       restaurarEstado(evento.state);
       return;
     }
-    var id = leerGuiaDeURL();
-    var recomendacion = buscarRecomendacion(id);
+    var datosURL = leerURL();
+    estado.q = datosURL.q;
+    estado.situaciones = datosURL.situaciones;
+    var recomendacion = buscarRecomendacion(datosURL.guia);
     if (recomendacion) {
       mostrarDetalle(recomendacion, true);
     } else {
@@ -520,20 +567,21 @@
   });
 
   function iniciar() {
-    var id = leerGuiaDeURL();
+    var datosURL = leerURL();
+    var id = datosURL.guia;
     var recomendacion = buscarRecomendacion(id);
+    estado.q = datosURL.q;
+    estado.situaciones = datosURL.situaciones;
     var estadoInicial = {
       vista: recomendacion ? 'detalle' : 'listado',
       guia: recomendacion ? recomendacion.id : '',
       desdeListado: false,
-      q: '',
-      situaciones: []
+      q: estado.q,
+      situaciones: estado.situaciones.slice()
     };
 
     if (recomendacion) {
       history.replaceState(estadoInicial, '', urlDetalle(recomendacion.id));
-      estado.q = '';
-      estado.situaciones = [];
       mostrarDetalle(recomendacion, false);
     } else {
       history.replaceState(estadoListado(''), '', urlListado());

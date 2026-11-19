@@ -68,13 +68,14 @@
         <div>
           <p class="aviso__titulo">Tú tienes el control</p>
           <p>Ctrl+Me no rastrea Internet ni consulta tus cuentas. Solo muestra los datos que introduces manualmente. Se guardan en este navegador, no se envían a un servidor. Evita introducir contraseñas o datos sensibles.</p>
+          <p class="huella__almacen">Los registros se guardan en el almacenamiento local de este navegador. Se perderán si borras los datos de este sitio en la configuración del navegador (por ejemplo, «cookies y datos de sitios»), si usas una ventana privada o si cambias de navegador o de dispositivo.</p>
         </div>
       </div>
 
       <!-- Resumen -->
       <section class="tarjeta huella__bloque" aria-labelledby="titulo-resumen">
         <h2 id="titulo-resumen">Resumen de mi huella</h2>
-        <p id="huella-total" class="huella__total" role="status" aria-live="polite">0 elementos registrados</p>
+        <p id="huella-total" class="huella__total">0 elementos registrados</p>
         <div id="huella-resumen" class="huella__resumen"></div>
       </section>
 
@@ -124,22 +125,37 @@
       <!-- Listado -->
       <section class="huella__bloque" aria-labelledby="titulo-detalles">
         <h2 id="titulo-detalles">Consultar mi información</h2>
-        <p>Filtra por categoría y selecciona un elemento para consultar o modificar sus detalles.</p>
-        <div class="huella__filtros" role="group" aria-label="Filtrar por categoría">
-          <button class="huella__filtro" type="button" data-filtro="todas" aria-pressed="true">Todas</button>
-          <button class="huella__filtro" type="button" data-filtro="personales" aria-pressed="false">Personales</button>
-          <button class="huella__filtro" type="button" data-filtro="sociales" aria-pressed="false">Sociales</button>
-          <button class="huella__filtro" type="button" data-filtro="comportamiento" aria-pressed="false">Comportamiento</button>
-          <button class="huella__filtro" type="button" data-filtro="profesionales" aria-pressed="false">Profesionales</button>
+        <p>Busca por nombre o detalles y filtra por categoría. Puedes combinar la búsqueda con un filtro.</p>
+        <div class="huella__herramientas">
+          <form id="huella-busqueda" role="search" aria-label="Mi información de Huella">
+            <label class="campo__etiqueta" for="huella-buscar">Buscar en mi información</label>
+            <span id="huella-buscar-ayuda" class="campo__ayuda">Busca en el nombre y en los detalles. No importan las mayúsculas ni las tildes.</span>
+            <div class="buscador__fila">
+              <input class="entrada" id="huella-buscar" type="search" autocomplete="off" aria-describedby="huella-buscar-ayuda">
+              <button type="submit" class="boton boton--principal">Buscar</button>
+            </div>
+          </form>
+          <fieldset class="huella__filtros">
+            <legend class="campo__etiqueta">Filtrar por categoría</legend>
+            <button class="huella__filtro" type="button" data-filtro="todas" aria-pressed="true"><span class="huella__filtro-marca" aria-hidden="true">✓</span>Todas</button>
+            <button class="huella__filtro" type="button" data-filtro="personales" aria-pressed="false"><span class="huella__filtro-marca" aria-hidden="true">✓</span>Personales</button>
+            <button class="huella__filtro" type="button" data-filtro="sociales" aria-pressed="false"><span class="huella__filtro-marca" aria-hidden="true">✓</span>Sociales</button>
+            <button class="huella__filtro" type="button" data-filtro="comportamiento" aria-pressed="false"><span class="huella__filtro-marca" aria-hidden="true">✓</span>Comportamiento</button>
+            <button class="huella__filtro" type="button" data-filtro="profesionales" aria-pressed="false"><span class="huella__filtro-marca" aria-hidden="true">✓</span>Profesionales</button>
+          </fieldset>
+          <div>
+            <button type="button" id="huella-restablecer" class="boton boton--secundario">Restablecer búsqueda y filtros</button>
+          </div>
         </div>
-        <div id="huella-lista" class="huella__lista" aria-live="polite"></div>
+        <p id="huella-estado" class="huella__estado" role="status"></p>
+        <div id="huella-lista" class="huella__lista"></div>
         <p class="huella__nota">Consejo: revisa periódicamente qué información es pública. Puedes consultar las secciones <a href="aprender.html">Aprender</a> y <a href="limpieza.html">Limpieza</a> para conocer medidas de privacidad.</p>
       </section>
     </section>
   </main>
 
   <footer class="pie">
-    <p>Ctrl+Me · Prototipo v2.0 · Interacción Persona-Ordenador, grupo 7. Contenido educativo y orientativo.</p>
+    <p>Ctrl+Me · Prototipo v3.0 · Interacción Persona-Ordenador, grupo 7. Contenido educativo y orientativo.</p>
   </footer>
 </body>
 </html>

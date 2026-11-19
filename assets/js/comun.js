@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ctrl+Me · JavaScript común (base compartida v2.0)
+   Ctrl+Me · JavaScript común (base compartida, v3.0)
    Archivo compartido: coordinar con el grupo antes de modificarlo.
    - Ajusta la navegación inferior en móvil para que no oculte contenido
      y para que no se recorten sus etiquetas.
@@ -60,7 +60,10 @@
 
   ajustarNavegacion();
   window.addEventListener('resize', programarAjuste);
-  window.addEventListener('load', programarAjuste);
+  // v3.0: al cargar se ajusta también de forma síncrona. requestAnimationFrame
+  // no se ejecuta en pestañas en segundo plano y la barra podía quedarse con
+  // las medidas del texto normal aunque se hubiera elegido «Muy grande».
+  window.addEventListener('load', function () { ajustarNavegacion(); programarAjuste(); });
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(programarAjuste);
   }
@@ -152,6 +155,8 @@
   function aplicarAspecto() {
     raiz.setAttribute('data-texto', prefs.texto);
     raiz.setAttribute('data-tema', prefs.tema);
+    // El tamaño del texto cambia lo que ocupa la barra inferior
+    ajustarNavegacion();
   }
   aplicarAspecto();
 
@@ -161,7 +166,7 @@
   var TEXTOS_EN = {
     'comun.saltar': 'Skip to content',
     'comun.nav': 'Main',
-    'comun.pie': 'Ctrl+Me · Prototype v2.0 · Human-Computer Interaction, group 7. Educational guidance content.',
+    'comun.pie': 'Ctrl+Me · Prototype v3.0 · Human-Computer Interaction, group 7. Educational guidance content.',
     'nav.index.html': 'Home',
     'nav.test.html': 'Test',
     'nav.huella.html': 'Footprint',
@@ -184,23 +189,29 @@
     'inicio.titulo': 'Home · Ctrl+Me',
     'inicio.meta': 'Ctrl+Me: an educational app to understand and look after your digital identity.',
     'inicio.h1': 'Know, protect and improve your digital identity',
-    'inicio.intro': 'Ctrl+Me helps you understand what information you share on the Internet and what you can do to look after it. It is an educational guidance tool: it does not access your accounts or search for data about you.',
-    'inicio.aviso.titulo': 'No sign-up or log-in',
-    'inicio.aviso.texto': 'You do not need to create an account. Ctrl+Me will never ask for your passwords, and the examples you will see are fictitious.',
-    'inicio.h2': 'Choose where to start',
-    'inicio.orden': 'You can open the modules in any order. You do not need to take the test before reading the Learn guides.',
-    'inicio.pendiente': 'In development',
+    'inicio.intro': 'Ctrl+Me helps you understand what information you share on the Internet and what you can do to look after it.',
+    'inicio.recomendado.ante': 'Recommended starting point',
+    'inicio.recomendado.titulo': 'Take the digital habits test',
+    'inicio.recomendado.texto': '10 questions, about 3–5 minutes. At the end you will see which habits you can improve and a guide for each tip. The test is only available in Spanish.',
+    'inicio.recomendado.empezar': 'Start the test',
+    'inicio.recomendado.continuar': 'Continue the test',
+    'inicio.recomendado.resultados': 'See my test results',
+    'inicio.aviso.titulo': 'An educational tool, no sign-up',
+    'inicio.aviso.texto': 'Ctrl+Me does not access your accounts or search for data about you, and it will never ask for your passwords. What you type is saved only in this browser.',
+    'inicio.h2': 'Or choose any module',
+    'inicio.orden': 'You can use them in any order. The Learn guides do not require taking the test.',
     'inicio.disponible': 'Available',
-    'inicio.test.texto': 'Answer 10 questions about your digital habits and get recommendations based on your answers. It takes 3–5 minutes, with no registration.',
+    'inicio.solo-es': 'Only available in Spanish',
+    'inicio.test.texto': '10 questions about your digital habits and tips based on your answers.',
     'inicio.test.ir': 'Go to Test',
     'inicio.huella.titulo': 'Footprint',
-    'inicio.huella.texto': 'You will be able to organise into categories the information you say you share. It will not search for data on the Internet.',
+    'inicio.huella.texto': 'Organise into categories the information you decide to record. It does not search for data on the Internet.',
     'inicio.huella.ir': 'Go to Footprint',
     'inicio.limpieza.titulo': 'Clean-up',
-    'inicio.limpieza.texto': 'Recommendations for reviewing unused accounts, old posts and privacy settings, with steps that you carry out yourself. This module is only available in Spanish.',
+    'inicio.limpieza.texto': 'Steps for reviewing unused accounts, old posts and privacy. You make the changes yourself in each service.',
     'inicio.limpieza.ir': 'Go to Clean-up',
     'inicio.aprender.titulo': 'Learn',
-    'inicio.aprender.texto': 'Short guides with examples about privacy, account protection, artificial intelligence and impersonation.',
+    'inicio.aprender.texto': 'Short guides with examples about privacy, accounts, artificial intelligence and impersonation.',
     'inicio.aprender.ir': 'Go to Learn'
   };
 
@@ -386,6 +397,7 @@
       } else {
         aplicarAspecto();
       }
+      ajustarNavegacion();
       programarAjuste();
     });
   }
@@ -395,7 +407,14 @@
   // Se espera a que los scripts de cada página registren sus textos
   document.addEventListener('DOMContentLoaded', function () {
     aplicarIdioma();
+    ajustarNavegacion();
     programarAjuste();
+    // Activa las transiciones cuando ya se han pintado el tema y el idioma
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        raiz.classList.add('listo');
+      });
+    });
   });
 
   window.CtrlMe = {

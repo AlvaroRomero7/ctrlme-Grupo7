@@ -386,3 +386,194 @@ No se han ejecutado WAVE, un validador de contraste externo, el validador del W3
 - `assets/css/limpieza.css`: **una línea** (`color: #FFFFFF` → `var(--color-sobre-principal)` en el filtro activo) para que el filtro de Limpieza sea legible en el tema oscuro. Avisar a su responsable.
 - Nuevos: `assets/img/aprender-{visibilidad,cuentas,ia,suplantacion,contenido}-en.svg`.
 - `README.md` y `docs/registro-tecnico-aprender.md`: documentación de los cambios y comprobaciones.
+
+## Sesión del 19/11/2026: prototipo v3.0 (continuación de la conversación del 26/10/2026)
+
+- **Herramienta:** Claude Code (aplicación de escritorio, pestaña Code) con el modelo Claude Opus 5.5 de Anthropic. Es la misma conversación que la sesión del 26/10/2026.
+- **Persona que la utilizó:** Álvaro (grupo 7).
+- **Finalidad:** crear el prototipo v3.0 a partir de v2.0 aplicando los requisitos U01–U03 y A01–A07 de la plantilla de la memoria de la práctica 2.
+- **Archivo aportado:** `Memoria_P2.CtrlMe_Grupo7_plantilla.docx (1).pdf` (plantilla de la memoria con las tablas de requisitos).
+
+### Mensajes enviados después de lo registrado el 26/10/2026 (literales)
+
+1. «ya has acabado?»
+2. «haz el commit y el push» (la IA hizo el *commit* y el *push* de `feature/base-aprender`).
+3. «crea tú el pull request haz todo» (la IA no pudo crearlo: el navegador de la aplicación no tenía sesión en GitHub).
+4. «sigues teniendo acceso a github?»
+5. Archivo adjunto `Memoria_P2.CtrlMe_Grupo7_plantilla.docx (1).pdf` y el siguiente texto:
+
+```text
+Trabaja sobre el proyecto adjunto Ctrl+Me del grupo 7 de Interacción Persona Ordenador de la Universidad Rey Juan Carlos.
+
+OBJETIVO
+Crear la versión v3 del prototipo web y móvil a partir de v2, aplicando mejoras justificadas por las evaluaciones de compañeros y los requisitos de la memoria.
+
+Quiero que modifiques el código y entregues el proyecto funcionando. No te limites a dar recomendaciones.
+
+ANTES DE MODIFICAR
+1. Lee el código, README, registros técnicos y tablas de requisitos de la memoria.
+2. Conserva una copia intacta de v2 o crea una rama para v3.
+3. Comprueba qué módulos están implementados y qué mejoras ya existen.
+4. No atribuyas al prototipo un fallo solo porque lo diga un comentario: contrástalo.
+5. Mantén las tecnologías actuales, la identidad visual morada y la estructura del proyecto. Evita nuevas dependencias si no son necesarias.
+6. No inventes resultados de validaciones, pruebas o funcionalidades.
+
+AVISO SOBRE EL TEST
+En el último ZIP revisado, test.html era una página provisional con “Módulo pendiente de desarrollo”. Huella, Limpieza y Aprender sí tenían código.
+
+Comprueba el ZIP que recibas ahora:
+- Si ya incluye el Test completo, intégralo y conserva sus preguntas, cálculo de resultados y respuestas guardadas.
+- Si sigue faltando, no inventes sus preguntas ni su puntuación, ni presentes un cuestionario nuevo como si fuese el de v2.
+- Continúa con los demás módulos y deja identificado qué depende de recibir el Test original.
+- No declares terminada toda la v3 mientras falte ese módulo.
+
+ALCANCE FUNCIONAL
+Ctrl+Me es una herramienta educativa:
+- No necesita registro ni inicio de sesión.
+- No pide contraseñas.
+- No rastrea Internet ni consulta cuentas reales.
+- Huella organiza información introducida manualmente.
+- Limpieza ofrece instrucciones que el usuario ejecuta en los servicios correspondientes.
+- Los datos y preferencias existentes se guardan localmente.
+
+No añadas autenticación, servidores ni funciones de rastreo.
+
+REQUISITOS DE LA MEMORIA
+Conserva los identificadores U01, U02, U03 y A01, A02, etc. que aparezcan en el documento adjunto. No les asignes otro significado.
+Si una propuesta adicional no tiene identificador, usa uno provisional distinto, como P01, y explica su origen.
+Si un requisito está incompleto o es ambiguo, identifica la duda; avanza con el resto.
+
+MEJORAS QUE DEBES REVISAR Y APLICAR
+
+1. INICIO Y CLARIDAD
+- Revisar U01: destacar una acción recomendada para empezar, conservando la libertad de entrar en cualquier módulo.
+- Simplificar explicaciones repetidas y mantener una jerarquía clara.
+- Mostrar la disponibilidad real de cada módulo.
+- No presentar un módulo provisional como funcional.
+- Mantener visibles las advertencias sobre el propósito educativo y los datos locales.
+
+2. REGRESO DESDE LAS GUÍAS
+- Revisar U02: al abrir una guía desde otro módulo, permitir regresar al origen real.
+- Si se abrió desde Test, regresar al Test conservando su estado.
+- Si se abrió desde Aprender, volver al listado conservando búsqueda y filtros.
+- Si se entra por un enlace directo, ofrecer un destino de regreso explícito y razonable.
+- La etiqueta debe indicar el destino: “Volver a los resultados”, “Volver a las guías”, etc.
+- Evitar enlaces de retorno externos arbitrarios: admitir únicamente rutas internas previstas.
+- Respetar Atrás/Adelante del navegador y gestionar el foco.
+
+3. HUELLA
+- Añadir búsqueda por nombre y detalles, combinable con los filtros por categoría.
+- Ignorar mayúsculas y tildes.
+- Mostrar el número de resultados y un mensaje útil cuando no haya coincidencias.
+- Incorporar una acción clara para restablecer búsqueda y filtros.
+- Mantener crear, editar, cancelar y eliminar registros.
+- Mejorar la confirmación de borrado indicando qué se elimina y que no puede deshacerse, salvo que implementes realmente una función Deshacer.
+- Tras editar o eliminar, situar el foco en un elemento lógico.
+- Explicar que borrar los datos del sitio en el navegador puede eliminar los registros. No confundir “borrar caché” con “borrar almacenamiento del sitio”.
+- Si incorporas exportación, que sea voluntaria, local y con aviso de que el archivo puede contener información introducida por el usuario. No añadas importación sin validación.
+- No cambies las claves de almacenamiento sin conservar los datos existentes.
+
+4. APRENDER
+- Conservar las guías, ejemplos, ilustraciones y glosarios existentes. No duplicar el glosario.
+- Mantener búsqueda, filtros, cambio de idioma y preferencias.
+- Hacer visibles los filtros activos y la acción de restablecerlos.
+- Mantener el contexto al regresar de una guía y anunciar el estado del listado de forma accesible.
+- Mejorar la lectura de bloques extensos mediante encabezados, listas y separación.
+- No añadir vídeos, medallas o exámenes ficticios solo para aparentar más funcionalidades.
+- Si la memoria exige recursos multimedia, comprobar si se aportan recursos reales y accesibles; no simular su existencia.
+
+5. LIMPIEZA
+- Mantener búsqueda, filtros, ejemplos, pasos y enlaces oficiales existentes.
+- Mejorar la organización de contenidos largos, especialmente en móvil.
+- Conservar el contexto al volver al listado.
+- Valorar ordenar por tiempo solo si hay estimaciones justificables. Distinguir tiempo de lectura del tiempo de realizar una acción externa.
+- No inventar duraciones precisas ni afirmar que la aplicación elimina datos por sí misma.
+
+6. ACCESIBILIDAD
+- Revisar los requisitos A de la memoria en los temas claro y oscuro.
+- Medir contraste de textos, etiquetas, controles, estados y foco. No cambiar toda la paleta sin comprobar los problemas.
+- No transmitir estados únicamente por color: usar texto, iconos o marcas adicionales.
+- No crear un “modo daltónico” como sustituto de una interfaz accesible.
+- Usar HTML semántico, etiquetas visibles y nombres accesibles.
+- Permitir operar con teclado todos los controles.
+- Asegurar foco visible, orden lógico y ausencia de trampas.
+- Revisar apertura y cierre del panel de preferencias y devolución del foco.
+- Anunciar errores, resultados de búsqueda y confirmaciones cuando corresponda, sin avisos redundantes.
+- Mantener las alternativas textuales de las ilustraciones y ocultar iconos decorativos a tecnologías de apoyo.
+- Respetar preferencias de movimiento reducido.
+- Evitar que la navegación inferior tape contenido o controles.
+- Comprobar que el contenido siga siendo utilizable con texto ampliado.
+- No afirmar compatibilidad con lectores de pantalla sin probarla.
+
+7. IDIOMAS
+En la versión anterior el inglés estaba preparado para Inicio y Aprender, no para todo Huella y Limpieza.
+- Comprueba el alcance actual.
+- Evita prometer que toda la aplicación está traducida si no lo está.
+- Si completas traducciones, incluye títulos, formularios, errores, estados, contenido dinámico y nombres accesibles.
+- Mantén correcto el atributo lang de la página y de los fragmentos que lo necesiten.
+- Conserva la preferencia elegida al navegar.
+
+8. TEST, SI ESTÁ INCLUIDO
+- Mantener las preguntas y el sistema de puntuación originales.
+- Conservar validación, progreso, revisión y edición de respuestas.
+- Revisar U03 contra la implementación: no crear una función que ya exista.
+- Explicar antes de comenzar qué preguntas son obligatorias.
+- Conservar las respuestas al navegar o recargar cuando esa función ya exista.
+- Revisar contraste y etiquetas de resultados.
+- Permitir abrir una guía recomendada y volver sin perder el resultado.
+- Confirmar acciones que borren respuestas.
+
+WEB Y MÓVIL
+- Comprobar al menos anchuras de 320, 375, 768 y 1280 píxeles.
+- Evitar desplazamiento horizontal accidental.
+- Mantener controles cómodos y separados.
+- Adaptar la organización del contenido al espacio disponible.
+- No hace falta un botón para “activar móvil”: debe responder al ancho de pantalla.
+- Revisar la navegación inferior con texto ampliado.
+
+VALIDACIONES
+- Ejecuta las pruebas disponibles y registra qué se ha comprobado realmente.
+- Usa WAVE y un validador de contraste si tienes acceso.
+- Si no puedes ejecutar WAVE, indícalo expresamente y deja instrucciones concretas para hacerlo. No lo sustituyas por otra herramienta afirmando que se ha usado WAVE.
+- Otras herramientas automáticas pueden complementar la revisión, pero no prueban por sí solas accesibilidad completa.
+- Comprueba los recorridos afectados por tus cambios y que no se pierdan datos.
+- Distingue errores corregidos, advertencias justificadas y comprobaciones pendientes.
+
+DOCUMENTACIÓN TÉCNICA
+Genera dentro de docs un registro de cambios que permita al equipo redactar su memoria:
+- ID del requisito.
+- Comentario o problema de origen.
+- Comportamiento anterior.
+- Cambio implementado.
+- Archivos y pantallas afectados.
+- Justificación de usabilidad o accesibilidad.
+- Prueba realizada y resultado.
+- Pendientes o límites.
+
+Este registro debe describir el trabajo real, no afirmar pruebas no ejecutadas. No redactes por nosotros la memoria evaluable.
+
+Añade una lista de pantallas y estados que conviene capturar para documentar v3. Si puedes generar capturas reales, organízalas por web y móvil; nunca fabriques imágenes de funciones inexistentes.
+
+ENTREGA
+- Proyecto modificado y ejecutable.
+- ZIP de v3 si el entorno permite generarlo.
+- Instrucciones breves para abrirlo.
+- Registro técnico de cambios y pruebas.
+- Lista clara de pendientes, incluido el Test si no se ha aportado.
+- Conservación de la versión v2 para poder compararla.
+
+Empieza inspeccionando los archivos y después implementa las mejoras confirmadas. No te detengas a pedir permiso para ajustes reversibles dentro de este alcance. Si falta un dato imprescindible, avanza con lo independiente y pregunta únicamente por ese bloqueo.
+```
+
+### Herramientas que usó la IA durante la sesión
+
+| Herramienta | Uso |
+|---|---|
+| `git` | Descargar `main` actualizado, crear la etiqueta local `v2.0`, la rama `feature/v3` y el *commit* local de v3.0. Generar los ZIP de v2.0 y v3.0 (`git archive`). |
+| Lector de PDF de Claude Code | Leer la plantilla de la memoria (tablas 7 y 8: U01–U03 y A01–A07). |
+| Python (`http.server`) y scripts temporales de Python | Servidor local. Reemplazos de texto en el código (no forman parte del repositorio). |
+| Navegador integrado de la aplicación (Chromium) | Recorridos con clics y teclado, emulación de 320/375/768/1280 px, temas claro/oscuro/del dispositivo y scripts de comprobación (contraste, desbordamiento, estructura, enlaces). |
+| `docs/pruebas/auditoria-contraste.js` (creado en esta sesión) | Cálculo WCAG 2.x de contraste de texto, límites de campos y foco. **No es WAVE.** |
+| Node.js y Google Chrome sin interfaz | `node --check` de los JS y generación de las capturas reales con `docs/pruebas/capturas.mjs`. |
+
+**No se han ejecutado WAVE, un validador de contraste externo, el validador del W3C ni lectores de pantalla, ni se han hecho pruebas con personas.** Los textos nuevos en inglés de Inicio son de la IA y deben revisarse.
