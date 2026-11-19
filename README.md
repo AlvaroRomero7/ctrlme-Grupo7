@@ -3,7 +3,7 @@ Prototipo web y móvil de Ctrl+Me — IPO, grupo 7
 
 Prototipo de alta fidelidad **v3.0** de Ctrl+Me para la práctica 2 (Usabilidad y Accesibilidad) de Interacción Persona-Ordenador. Está hecho con HTML, CSS y JavaScript, sin frameworks, sin *backend* y sin proceso de compilación. Una misma página se adapta a PC y a móvil.
 
-- **v3.0** (rama `feature/v3`): mejoras de las evaluaciones de los compañeros (U01–U03, A01–A07) y de una auditoría propia. Todo está explicado en [`docs/registro-cambios-v3.md`](docs/registro-cambios-v3.md).
+- **v3.0**: mejoras de las evaluaciones de los compañeros (U01–U03, A01–A07), cierre con U08 (finalización de guías y Test), A07 (resúmenes visuales «De un vistazo») y las incidencias de WAVE de v2.0 (W01–W06), además de una auditoría propia. Todo está explicado en [`docs/registro-cambios-v3.md`](docs/registro-cambios-v3.md).
 - **v2.0** se conserva en la etiqueta git `v2.0` (`git checkout v2.0`) y en `ctrlme-v2.0.zip`.
 
 Los cuatro módulos (Test, Huella, Limpieza y Aprender) están implementados. Inicio y Aprender están en español e inglés; Test, Huella y Limpieza solo en español, y la interfaz lo indica.
@@ -41,7 +41,7 @@ docs/registro-tecnico-aprender.md  Requisitos de Aprender → implementación �
 docs/registro-tecnico-limpieza.md  Registro técnico de Limpieza
 ```
 
-Datos que se guardan en el navegador (`localStorage`), sin servidor: `ctrlme.test-habitos.v1` (Test), `ctrlme_huella_v1` (Huella) y `ctrlme-idioma`, `ctrlme-texto` y `ctrlme-tema` (preferencias). **No cambiéis estas claves:** se perderían los datos guardados.
+Datos que se guardan en el navegador (`localStorage`), sin servidor: `ctrlme.test-habitos.v1` (Test), `ctrlme_huella_v1` (Huella) y `ctrlme-aprender-leidas` (guías marcadas como leídas, desde el cierre de v3.0) y `ctrlme-idioma`, `ctrlme-texto` y `ctrlme-tema` (preferencias). **No cambiéis estas claves:** se perderían los datos guardados.
 
 ## Base compartida (preparada por Álvaro)
 
@@ -80,7 +80,9 @@ Para añadir o editar guías, modifica el array `GUIAS` de `assets/js/aprender.j
 - **Test:** «Cómo funciona» antes de empezar (las 10 preguntas son obligatorias). Mapa «Ir a una pregunta» para saltar sin perder respuestas (U03). Aviso de preguntas pendientes en la revisión. Colores del resultado y de las prioridades unificados con la paleta (A04). Los consejos abren la guía con `&origen=test` y se puede volver a los resultados (U02). Preguntas, puntuación y clave de guardado sin cambios.
 - **Huella:** búsqueda por nombre y detalles combinable con el filtro, recuento, «Restablecer búsqueda y filtros», confirmación de borrado clara y gestión del foco tras editar o eliminar. Estilos con las variables comunes: ahora funciona en el tema oscuro y en «Según el dispositivo».
 - **Limpieza:** búsqueda y situaciones en la dirección (`?q=…&sit=…`), «Resumen» e índice en el detalle.
-- **Aprender:** «Volver a mis resultados del test» cuando la guía se abre desde el Test (solo orígenes admitidos en `ORIGENES`), recuadro de filtros activos e índice en cada guía.
+- **Aprender:** «Volver a mis resultados del test» cuando la guía se abre desde el Test (solo orígenes admitidos en `ORIGENES`), recuadro de filtros activos e índice en cada guía. En el cierre: «De un vistazo» (resumen en tres pasos) y «Marcar como leída» / «Has completado esta guía» al final de cada guía (U08).
+- **Test (cierre):** mensaje «Has completado el test» con el foco al llegar a los resultados (U08).
+- **Limpieza (cierre):** «De un vistazo: dónde haces cada paso» en cada recomendación (A07) y casillas de filtro sin texto transparente (W01).
 
 Cada módulo tiene sus propios archivos (`<módulo>.html`, `assets/css/<módulo>.css` y `assets/js/<módulo>.js`). El JS se enlaza con `defer` después de `comun.js`.
 
@@ -139,6 +141,8 @@ Con el servidor en marcha, abre estas URL en el navegador:
 - Sin resultados: <http://127.0.0.1:8000/aprender.html?q=xyz>
 - Filtros activos: <http://127.0.0.1:8000/aprender.html?q=datos&tema=ia>
 - Guía abierta desde el Test: <http://127.0.0.1:8000/aprender.html?guia=cuentas&origen=test>
+- Guía leída: abre una guía y pulsa «Marcar como leída» al final (U08).
+- Limpieza con dos situaciones: <http://127.0.0.1:8000/limpieza.html?sit=cuentas,datos> (W01)
 - Limpieza, detalle: <http://127.0.0.1:8000/limpieza.html?guia=cuentas>
 - Estados del Test (bienvenida, pregunta con mapa, revisión, resultados) y de Huella (con datos, búsqueda): se alcanzan usando la propia interfaz; WAVE analiza lo que se está mostrando en ese momento.
 - Las guías:

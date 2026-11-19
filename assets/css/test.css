@@ -156,3 +156,8 @@
 .test__pendientes-lista { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .75rem 0 0; }
 .test__pendientes-lista li + li { margin-top: 0; }
 .test__revision--pendiente { border-left: 4px solid var(--color-aviso-texto); }
+
+/* U08: finalización del test */
+.test__completado { margin: 0 0 1.5rem; }
+.test__completado .aviso__icono { color: var(--color-confirmacion); }
+.test__completado:focus { outline: 3px solid var(--color-principal); outline-offset: 4px; }

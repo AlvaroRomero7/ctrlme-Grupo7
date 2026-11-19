@@ -26,6 +26,8 @@
       motivo: 'El cierre puede afectar archivos, compras, suscripciones o el acceso a otros servicios. Comprueba las consecuencias que describe el servicio.',
       prioridad: 'Antes de confirmar el cierre, revisa lo que depende de esa cuenta.',
       tipo: 'Cierre de cuenta',
+      // A07 (v3.0): fases del resumen visual: [nombre, pasos, ocurre en el servicio]
+      fases: [['Infórmate', [1, 2, 3], false], ['Actúa en el servicio', [4], true], ['Comprueba', [5], true]],
       pasos: [
         'Anota para ti qué servicios quizá ya no utilizas. No introduzcas nombres de cuenta ni contraseñas en Ctrl+Me.',
         'Comprueba si esa cuenta sirve para entrar en otros servicios, recibir avisos o recuperar accesos.',
@@ -63,6 +65,8 @@
       motivo: 'Un perfil, una publicación y una etiqueta pueden tener opciones distintas. Revisarlas ayuda a decidir qué quieres compartir y con quién.',
       prioridad: 'En tu próxima revisión de privacidad o antes de publicar algo nuevo.',
       tipo: 'Cambio de privacidad',
+      // A07 (v3.0): fases del resumen visual: [nombre, pasos, ocurre en el servicio]
+      fases: [['Infórmate', [1, 2], true], ['Elige y guarda', [3, 4], true], ['Revisa lo antiguo', [5], true]],
       pasos: [
         'Elige un servicio y abre su sección oficial de privacidad o seguridad.',
         'Busca la información sobre visibilidad del perfil, audiencia de publicaciones, etiquetas y ubicación.',
@@ -100,6 +104,8 @@
       motivo: 'Retirar una publicación no es lo mismo que cerrar la cuenta ni garantiza que desaparezcan las copias que otras personas hayan hecho.',
       prioridad: 'Cuando identifiques una publicación concreta que quieres retirar.',
       tipo: 'Retirada de una publicación',
+      // A07 (v3.0): fases del resumen visual: [nombre, pasos, ocurre en el servicio]
+      fases: [['Infórmate', [1, 2], true], ['Actúa en el servicio', [3], true], ['Comprueba', [4], true]],
       pasos: [
         'Localiza la publicación desde tu propia cuenta y confirma que es tuya.',
         'Lee en la ayuda oficial qué ocurre al retirarla y si existen límites, copias o republicaciones.',
@@ -137,6 +143,8 @@
       motivo: 'Solicitar la eliminación de datos asociados no equivale necesariamente a cerrar una cuenta ni a retirar cada publicación. El alcance depende del servicio.',
       prioridad: 'Después de identificar qué servicio y qué tipo de información quieres revisar.',
       tipo: 'Solicitud de eliminación de datos',
+      // A07 (v3.0): fases del resumen visual: [nombre, pasos, ocurre en el servicio]
+      fases: [['Infórmate', [1, 2], true], ['Prepara tu solicitud', [3, 4], false], ['Envíala al servicio', [5], true]],
       pasos: [
         'Consulta la política de privacidad o el centro de privacidad oficial del servicio.',
         'Busca las opciones para ver, descargar o solicitar la eliminación de información.',
@@ -174,6 +182,8 @@
       motivo: 'Un historial de actividad y una cuenta completa son cosas distintas. Revisar cada herramienta ayuda a entender qué acción vas a realizar.',
       prioridad: 'Al revisar una cuenta o cuando quieras ordenar su actividad.',
       tipo: 'Revisión de actividad y accesos',
+      // A07 (v3.0): fases del resumen visual: [nombre, pasos, ocurre en el servicio]
+      fases: [['Infórmate', [1, 2, 3], true], ['Comprueba el alcance', [4], true], ['Actúa en el servicio', [5], true]],
       pasos: [
         'Abre la ayuda oficial del servicio y localiza sus herramientas de datos, historial o aplicaciones conectadas.',
         'Comprueba a qué cuenta, producto o dispositivo se refiere cada herramienta.',
@@ -371,12 +381,44 @@
       '</figure>';
   }
 
+  /* A07 (v3.0): resumen visual por fases. Agrupa los pasos ya existentes
+     y señala con icono y texto los que se hacen en el servicio, fuera de
+     Ctrl+Me. Cada fase enlaza a sus pasos detallados. */
+  var ICONO_SERVICIO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+
+  function textoPasos(lista) {
+    if (lista.length === 1) {
+      return 'Paso ' + lista[0];
+    }
+    return 'Pasos ' + lista.slice(0, -1).join(', ') + ' y ' + lista[lista.length - 1];
+  }
+
+  function vistazoHTML(recomendacion) {
+    var fases = recomendacion.fases.map(function (fase) {
+      return '<li class="vistazo__paso">' +
+        '<span class="vistazo__titulo">' + escaparHTML(fase[0]) + '</span>' +
+        '<a class="vistazo__texto" href="#paso-' + fase[1][0] + '" data-salto>' + textoPasos(fase[1]) + '</a>' +
+        (fase[2]
+          ? '<span class="vistazo__lugar">' + ICONO_SERVICIO + 'En el servicio, fuera de Ctrl+Me</span>'
+          : '<span class="vistazo__lugar">Por tu cuenta, antes de actuar</span>') +
+      '</li>';
+    }).join('');
+    return '' +
+      '<section class="vistazo" aria-labelledby="titulo-vistazo">' +
+        '<h2 id="titulo-vistazo" tabindex="-1">De un vistazo: dónde haces cada paso</h2>' +
+        '<figure class="vistazo__figura">' +
+          '<ol class="vistazo__pasos">' + fases + '</ol>' +
+          '<figcaption>Resumen de los pasos agrupados en tres fases. Ctrl+Me no realiza ninguno de ellos: tú decides y actúas en cada servicio.</figcaption>' +
+        '</figure>' +
+      '</section>';
+  }
+
   function detalleHTML(recomendacion) {
     var ayudas = recomendacion.ayuda.map(function (ayuda) {
       return '<li><a href="' + escaparHTML(ayuda.url) + '">' + escaparHTML(ayuda.texto) + '</a></li>';
     }).join('');
-    var pasos = recomendacion.pasos.map(function (paso) {
-      return '<li>' + escaparHTML(paso) + '</li>';
+    var pasos = recomendacion.pasos.map(function (paso, i) {
+      return '<li id="paso-' + (i + 1) + '" tabindex="-1">' + escaparHTML(paso) + '</li>';
     }).join('');
     return '' +
       '<p class="limpieza__volver"><a class="enlace-volver" href="' + escaparHTML(urlListado()) + '" data-volver>Volver a las recomendaciones</a></p>' +
@@ -397,11 +439,13 @@
       '<nav class="indice-guia" aria-labelledby="titulo-indice">' +
         '<h2 id="titulo-indice" class="indice-guia__titulo">En esta guía</h2>' +
         '<ol>' +
+          '<li><a href="#titulo-vistazo" data-salto>De un vistazo: dónde haces cada paso</a></li>' +
           '<li><a href="#titulo-pasos" data-salto>Pasos para hacerlo en el servicio</a></li>' +
           '<li><a href="#titulo-ejemplo" data-salto>Ejemplo</a></li>' +
           '<li><a href="#titulo-ayuda" data-salto>Ayuda oficial de algunos servicios</a></li>' +
         '</ol>' +
       '</nav>' +
+      vistazoHTML(recomendacion) +
       '<section aria-labelledby="titulo-pasos">' +
         '<h2 id="titulo-pasos" tabindex="-1">Pasos para hacerlo en el servicio</h2>' +
         '<p class="limpieza__nota-pasos">' + recomendacion.pasos.length + ' pasos. Los haces tú en el servicio; Ctrl+Me no realiza ningún cambio.</p>' +

@@ -38,7 +38,9 @@
     catch (_) { almacenamiento = false; }
     nota();
   }
-  function nota() { aviso.textContent = descartado ? 'Se han borrado las respuestas de este navegador.' : almacenamiento ? 'Tus respuestas se guardan solo en este navegador. No se envían a servidores.' : 'No se puede guardar en este navegador. Puedes completar el test, pero el progreso se perderá al cerrar o recargar.'; }
+  // A06 (v3.0): la región role="status" solo se reescribe si el texto cambia;
+  // antes se reescribía con cada respuesta y podía volver a anunciarse.
+  function nota() { var texto = descartado ? 'Se han borrado las respuestas de este navegador.' : almacenamiento ? 'Tus respuestas se guardan solo en este navegador. No se envían a servidores.' : 'No se puede guardar en este navegador. Puedes completar el test, pero el progreso se perderá al cerrar o recargar.'; if (aviso.textContent !== texto) aviso.textContent = texto; }
   function boton(texto, accion, principal) { return '<button type="button" class="boton boton--' + (principal ? 'principal' : 'secundario') + '" data-accion="' + accion + '">' + texto + '</button>'; }
   function opciones(i) { return preguntas[i][2].concat(preguntas[i][5] ? [preguntas[i][5]] : []); }
   function foco() { var el = vista.querySelector('[data-foco]'); if (el) { el.focus(); el.scrollIntoView({ block:'nearest' }); } }
@@ -152,10 +154,17 @@
       '<details class="test__motivo"><summary>¿Por qué este consejo?</summary>' + motivosConsejo[x.i].map(function(texto) { return '<p>' + texto + '</p>'; }).join('') + '</details></li>';
   }
   function resultados() {
+    // U08: nunca se muestra el éxito si faltan respuestas
+    if (!completo()) { estado.pantalla = 'revision'; revision(); return; }
     var datos = calcular();
     var pendientes = preguntas.map(function(q,i) { return { q:q, r:estado.respuestas[i], i:i }; }).filter(function(x) { return x.r < 2; }).sort(function(a,b) { return prioridadConsejo(a)-prioridadConsejo(b) || a.r-b.r || a.i-b.i; });
-    var resumen = '<section class="tarjeta test__panel test__resultado" data-nivel="' + nivel(datos.total) + '" style="' + colorResultado(datos.total) + '">' +
-      '<h2 tabindex="-1" data-foco>Tu resultado</h2>' +
+    // U08 (v3.0): mensaje claro de finalización. Recibe el foco al llegar a
+    // los resultados, así se anuncia una sola vez (sin región viva extra).
+    var completado = '<div class="aviso aviso--exito test__completado" tabindex="-1" data-foco>' +
+      '<svg class="aviso__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>' +
+      '<div><p class="aviso__titulo">Has completado el test</p><p>Has respondido las 10 preguntas. Debajo tienes tu orientación y los consejos.</p></div></div>';
+    var resumen = completado + '<section class="tarjeta test__panel test__resultado" data-nivel="' + nivel(datos.total) + '" style="' + colorResultado(datos.total) + '">' +
+      '<h2 tabindex="-1">Tu resultado</h2>' +
       '<div class="test__resumen"><p class="test__puntuacion">' + datos.total + '<span class="test__sobre"> / 100</span></p>' +
       '<p><strong>' + etiquetaNivel(datos.total) + '</strong></p></div>' +
       '<progress class="test__progreso" max="100" value="' + datos.total + '" aria-label="Puntuación general: ' + datos.total + ' de 100">' + datos.total + ' / 100</progress>' +
