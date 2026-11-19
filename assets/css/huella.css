@@ -2,6 +2,10 @@
 /* =========================================
    CTRL+ME - MI HUELLA DIGITAL
    Estilos propios del modulo Huella
+   v3.0: los colores salen de las variables de comun.css, así el módulo
+   funciona igual en los temas claro, oscuro y «según el dispositivo»
+   (en v2.0 había colores fijos y un bloque oscuro propio que no cubría
+   el tema del dispositivo ni el contorno de foco).
    ========================================= */
 
 .huella {
@@ -12,7 +16,7 @@
 
 .huella__intro {
   font-size: 1.2em;
-  color: #475569;
+  color: var(--color-texto-secundario);
   margin-bottom: 24px;
 }
 
@@ -22,11 +26,11 @@
 }
 
 .huella .tarjeta {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 16px;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-grande);
   padding: 28px;
-  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+  box-shadow: var(--sombra);
 }
 
 .huella h2 {
@@ -37,7 +41,7 @@
 .huella__total {
   font-size: 1.1em;
   font-weight: 700;
-  color: #5b21b6;
+  color: var(--color-principal);
   margin: 14px 0 22px;
 }
 
@@ -50,9 +54,9 @@
 }
 
 .huella__categoria {
-  background: #f8fafc;
-  border: 1px solid #d5dce8;
-  border-radius: 12px;
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-grande);
   padding: 20px;
 }
 
@@ -63,7 +67,7 @@
 
 .huella__numero {
   display: block;
-  color: #5b21b6;
+  color: var(--color-principal);
   font-size: 2em;
   font-weight: 800;
   line-height: 1.3;
@@ -71,7 +75,7 @@
 
 .huella__categoria p {
   margin: 8px 0 0;
-  color: #475569;
+  color: var(--color-texto-secundario);
   font-size: 0.95em;
 }
 
@@ -97,24 +101,14 @@
 .huella .entrada {
   display: block;
   width: 100%;
-  box-sizing: border-box;
   min-height: 48px;
   padding: 12px 14px;
-  border: 2px solid #64748b;
-  border-radius: 9px;
-  background: #ffffff;
-  color: #0f172a;
-  font: inherit;
+  border-radius: var(--radio-pequeno);
 }
 
 .huella textarea.entrada {
   min-height: 110px;
   resize: vertical;
-}
-
-.huella .entrada:focus-visible {
-  outline: 3px solid #5b21b6;
-  outline-offset: 2px;
 }
 
 .huella .acciones {
@@ -125,29 +119,6 @@
   margin-top: 18px;
 }
 
-.huella .boton--principal {
-  background: #5b21b6;
-  border: 2px solid #5b21b6;
-  color: #ffffff;
-  border-radius: 9px;
-  padding: 12px 22px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.huella .boton--principal:hover {
-  background: #46188e;
-}
-
-.huella .boton--principal:focus-visible,
-.huella .boton--secundario:focus-visible,
-.huella__filtro:focus-visible,
-.huella__accion:focus-visible {
-  outline: 3px solid #5b21b6;
-  outline-offset: 3px;
-}
-
 .huella [hidden] {
   display: none !important;
 }
@@ -155,38 +126,94 @@
 #huella-mensaje:not(:empty) {
   margin-top: 16px;
   font-weight: 700;
-  color: #5b21b6;
+  color: var(--color-principal);
 }
 
-/* Filtros */
+.huella__almacen {
+  margin: 1rem 0 0;
+  color: var(--color-texto-secundario);
+  font-size: 0.9375rem;
+}
+
+/* Búsqueda y filtros (v3.0) */
+
+.huella__herramientas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* sin esto, con texto muy grande a 320 px la columna crecía más que la pantalla */
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.huella__herramientas .buscador__fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.huella__herramientas .buscador__fila .entrada {
+  flex: 1 1 12rem;
+  width: auto;
+  min-width: 0;
+}
 
 .huella__filtros {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 22px 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.huella__filtros legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
 }
 
 .huella__filtro {
-  border: 2px solid #64748b;
-  border-radius: 30px;
-  background: #ffffff;
-  color: #0f172a;
-  padding: 11px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--tactil-minimo);
+  border: 2px solid var(--color-borde-control);
+  border-radius: 999px;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  padding: 0.5rem 1rem;
   font: inherit;
   cursor: pointer;
 }
 
 .huella__filtro:hover {
-  border-color: #5b21b6;
-  color: #5b21b6;
+  border-color: var(--color-principal);
+  color: var(--color-principal);
 }
 
+/* Seleccionado: color + marca ✓ + negrita (no solo color) */
 .huella__filtro[aria-pressed="true"] {
-  background: #5b21b6;
-  border-color: #5b21b6;
-  color: #ffffff;
+  background: var(--color-principal);
+  border-color: var(--color-principal);
+  color: var(--color-sobre-principal);
   font-weight: 700;
+}
+
+.huella__filtro-marca {
+  display: none;
+}
+
+.huella__filtro[aria-pressed="true"] .huella__filtro-marca {
+  display: inline;
+}
+
+.huella__estado {
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+.huella__activos {
+  margin: 0 0 1rem;
+  color: var(--color-texto-secundario);
 }
 
 /* Elementos registrados */
@@ -197,11 +224,11 @@
 }
 
 .huella__elemento {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 14px;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-grande);
   padding: 22px;
-  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+  box-shadow: var(--sombra);
 }
 
 .huella__elemento h3 {
@@ -209,13 +236,18 @@
   overflow-wrap: anywhere;
 }
 
+.huella__elemento h3:focus {
+  outline: 3px solid var(--color-principal);
+  outline-offset: 4px;
+}
+
 .huella__etiqueta {
   display: inline-block;
-  background: #ede9fe;
-  border: 1px solid #7c3aed;
-  color: #5b21b6;
-  border-radius: 25px;
-  padding: 5px 12px;
+  background: var(--color-principal-suave);
+  border: 1px solid var(--color-principal);
+  color: var(--color-principal);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
   font-size: 0.9em;
   font-weight: 700;
   margin-bottom: 12px;
@@ -234,131 +266,50 @@
 }
 
 .huella__accion {
-  border: 2px solid #5b21b6;
-  border-radius: 9px;
-  background: #ffffff;
-  color: #5b21b6;
-  padding: 10px 18px;
+  min-height: var(--tactil-minimo);
+  border: 2px solid var(--color-principal);
+  border-radius: var(--radio-pequeno);
+  background: var(--color-superficie);
+  color: var(--color-principal);
+  padding: 0.5rem 1.125rem;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 .huella__accion:hover {
-  background: #ede9fe;
+  background: var(--color-principal-suave);
 }
 
 .huella__accion--eliminar {
-  border-color: #b91c1c;
-  color: #991b1b;
+  border-color: var(--color-error);
+  color: var(--color-error);
 }
 
 .huella__accion--eliminar:hover {
-  background: #fef2f2;
+  background: var(--color-error-suave);
 }
 
 .huella__vacio {
   padding: 30px;
-  border: 1px dashed #94a3b8;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #475569;
+  border: 1px dashed var(--color-borde-control);
+  border-radius: var(--radio-grande);
+  background: var(--color-superficie);
+  color: var(--color-texto);
   text-align: center;
+}
+
+.huella__vacio p {
+  margin: 0 0 0.75rem;
+}
+
+.huella__vacio p:last-child {
+  margin-bottom: 0;
 }
 
 .huella__nota {
   margin-top: 24px;
-  color: #475569;
-}
-
-/* Tema oscuro: compatible con distintas
-   formas de aplicar el tema compartido */
-
-:is(
-  [data-theme="dark"],
-  [data-tema="oscuro"],
-  .tema-oscuro,
-  .dark
-) .huella .tarjeta,
-:is(
-  [data-theme="dark"],
-  [data-tema="oscuro"],
-  .tema-oscuro,
-  .dark
-) .huella__elemento,
-:is(
-  [data-theme="dark"],
-  [data-tema="oscuro"],
-  .tema-oscuro,
-  .dark
-) .huella__vacio {
-  background: #1e293b;
-  border-color: #475569;
-  color: #f8fafc;
-}
-
-:is(
-  [data-theme="dark"],
-  [data-tema="oscuro"],
-  .tema-oscuro,
-  .dark
-) .huella__categoria {
-  background: #273449;
-  border-color: #475569;
-  color: #f8fafc;
-}
-
-:is(
-  [data-theme="dark"],
-  [data-tema="oscuro"],
-  .tema-oscuro,
-  .dark
-) .huella__intro,
-:is(
-  [data-theme="dark"],
-  [data-tema="oscuro"],
-  .tema-oscuro,
-  .dark
-) .huella__categoria p,
-:is(
-  [data-theme="dark"],
-  [data-tema="oscuro"],
-  .tema-oscuro,
-  .dark
-) .huella__nota {
-  color: #cbd5e1;
-}
-
-:is(
-  [data-theme="dark"],
-  [data-tema="oscuro"],
-  .tema-oscuro,
-  .dark
-) .huella__numero,
-:is(
-  [data-theme="dark"],
-  [data-tema="oscuro"],
-  .tema-oscuro,
-  .dark
-) .huella__total {
-  color: #c4b5fd;
-}
-
-:is(
-  [data-theme="dark"],
-  [data-tema="oscuro"],
-  .tema-oscuro,
-  .dark
-) .huella .entrada,
-:is(
-  [data-theme="dark"],
-  [data-tema="oscuro"],
-  .tema-oscuro,
-  .dark
-) .huella__filtro:not([aria-pressed="true"]) {
-  background: #0f172a;
-  color: #f8fafc;
-  border-color: #94a3b8;
+  color: var(--color-texto-secundario);
 }
 
 /* Adaptacion a movil */
@@ -375,10 +326,6 @@
 
   .huella__elemento {
     padding: 18px;
-  }
-
-  .huella__filtro {
-    padding: 10px 14px;
   }
 
   .huella .acciones,

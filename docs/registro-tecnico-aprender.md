@@ -67,3 +67,7 @@ Se conserva el nombre «Limpieza» (la memoria menciona un posible cambio de nom
 - Pruebas con lectores de pantalla (NVDA, VoiceOver, TalkBack) y con zoom real del navegador o del sistema en dispositivos.
 - Pruebas con personas usuarias.
 - Revisión del contenido de las guías por el equipo.
+
+## v3.0
+
+Los cambios de v3.0 en Aprender (regreso al Test con `origen=test` [U02], recuadro de filtros activos [P04], índice «En esta guía» [A05] y referencia ARIA de la vista de guía [A06]) y sus pruebas están en [`registro-cambios-v3.md`](registro-cambios-v3.md).

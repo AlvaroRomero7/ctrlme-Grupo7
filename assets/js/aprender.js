@@ -445,7 +445,8 @@
     'ap.restablecer': 'Reset search and filters',
     'ap.guias': 'Guides',
     'ap.sin.titulo': 'No guides match',
-    'ap.mostrar': 'Show all guides'
+    'ap.mostrar': 'Show all guides',
+    'ap.criterios.quitar': 'Clear search and filters'
   };
 
   /* Textos que genera este archivo, en los dos idiomas */
@@ -455,6 +456,15 @@
       lectura: function (m) { return 'Lectura estimada: ' + m + ' min'; },
       leer: 'Leer la guía',
       volver: 'Volver a las guías',
+      volverTest: 'Volver a mis resultados del test',
+      verTodas: 'Ver todas las guías',
+      indice: 'En esta guía',
+      criterios: function (q, nombreTema) {
+        var partes = [];
+        if (nombreTema) { partes.push('tema «' + nombreTema + '»'); }
+        if (q) { partes.push('búsqueda «' + q + '»'); }
+        return 'Filtros activos: ' + partes.join(' y ') + '.';
+      },
       formato: 'Formato: texto con ilustración',
       porQue: 'Por qué es importante',
       ejemplo: 'Ejemplo',
@@ -475,6 +485,15 @@
       lectura: function (m) { return 'Estimated reading time: ' + m + ' min'; },
       leer: 'Read the guide',
       volver: 'Back to the guides',
+      volverTest: 'Back to my test results',
+      verTodas: 'See all guides',
+      indice: 'In this guide',
+      criterios: function (q, nombreTema) {
+        var partes = [];
+        if (nombreTema) { partes.push('topic “' + nombreTema + '”'); }
+        if (q) { partes.push('search “' + q + '”'); }
+        return 'Active filters: ' + partes.join(' and ') + '.';
+      },
       formato: 'Format: text with illustration',
       porQue: 'Why it matters',
       ejemplo: 'Example',
@@ -555,12 +574,21 @@
   var botonMostrarTodas = document.getElementById('boton-mostrar-todas');
   var lista = document.getElementById('lista-guias');
   var avisoNoEncontrada = document.getElementById('aviso-guia-no-encontrada');
+  var criteriosActivos = document.getElementById('criterios-activos');
+  var textoCriterios = document.getElementById('texto-criterios');
+  var botonQuitarCriterios = document.getElementById('boton-quitar-criterios');
+
+  /* U02 (v3.0): orígenes admitidos para volver desde una guía. Solo se
+     aceptan rutas internas de esta lista; cualquier otro valor se ignora. */
+  var ORIGENES = {
+    test: { href: 'test.html', etiqueta: 'volverTest' }
+  };
 
   var TITULO_BASE = 'Ctrl+Me';
   var ruta = window.location.pathname;
 
   /* Estado actual del listado y de la vista */
-  var estado = { q: '', tema: 'todos' };
+  var estado = { q: '', tema: 'todos', origen: '' };
   var guiaActual = null;
 
   /* ---------- Utilidades ---------- */
@@ -588,6 +616,9 @@
     if (params.tema && params.tema !== 'todos') {
       busqueda.set('tema', params.tema);
     }
+    if (params.guia && params.origen && ORIGENES[params.origen]) {
+      busqueda.set('origen', params.origen);
+    }
     var cadena = busqueda.toString();
     return ruta + (cadena ? '?' + cadena : '');
   }
@@ -597,7 +628,8 @@
     return {
       guia: params.get('guia') || '',
       q: (params.get('q') || '').trim(),
-      tema: temaValido(params.get('tema') || 'todos')
+      tema: temaValido(params.get('tema') || 'todos'),
+      origen: ORIGENES[params.get('origen')] ? params.get('origen') : ''
     };
   }
 
@@ -668,6 +700,12 @@
       textoSinResultados.textContent = ui().sinTexto;
     }
 
+    var hayCriterios = Boolean(estado.q) || estado.tema !== 'todos';
+    criteriosActivos.hidden = !hayCriterios;
+    if (hayCriterios) {
+      textoCriterios.textContent = ui().criterios(estado.q, estado.tema !== 'todos' ? nombreTema(estado.tema) : '');
+    }
+
     var mensaje = mensajeResultados(encontradas.length, estado.q, estado.tema);
     if (anunciarCambio) {
       anunciar(estadoResultados, mensaje);
@@ -691,11 +729,16 @@
     var guia = localizar(guiaOriginal);
     var t = ui();
     var hrefVolver = escaparHTML(crearURL({ q: estado.q, tema: estado.tema }));
+    var origen = ORIGENES[estado.origen];
+    var hrefOrigen = origen ? escaparHTML(origen.href + '#consejo-' + guia.id) : '';
     var iconoVolver = '<svg class="boton__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>';
     var partes = [];
 
     partes.push(
-      '<p class="guia__volver"><a class="enlace-volver" href="' + hrefVolver + '" data-volver>' + iconoVolver + t.volver + '</a></p>',
+      origen
+        ? '<p class="guia__volver"><a class="enlace-volver" href="' + hrefOrigen + '" data-volver-origen>' + iconoVolver + t[origen.etiqueta] + '</a>' +
+          ' <a class="guia__otras" href="' + hrefVolver + '" data-volver>' + t.verTodas + '</a></p>'
+        : '<p class="guia__volver"><a class="enlace-volver" href="' + hrefVolver + '" data-volver>' + iconoVolver + t.volver + '</a></p>',
       '<header class="guia__cabecera">',
         '<p class="guia__tema"><span class="solo-lector">' + t.tema + '</span><span class="etiqueta">' + escaparHTML(nombreTema(guia.tema)) + '</span></p>',
         '<h1 id="titulo-guia" tabindex="-1">' + escaparHTML(guia.titulo) + '</h1>',
@@ -707,7 +750,18 @@
       '</header>'
     );
 
-    partes.push('<section aria-labelledby="guia-por-que"><h2 id="guia-por-que">' + t.porQue + '</h2>');
+    // Índice de la guía (v3.0): orienta en contenidos largos
+    var indice = [['guia-por-que', t.porQue]];
+    if (guia.listaExtra) { indice.push(['guia-extra', guia.listaExtra.titulo]); }
+    indice.push(['guia-pasos', guia.pasosTitulo], ['guia-ejemplo', t.ejemplo], ['guia-terminos', t.terminos]);
+    if (guia.ayuda && guia.ayuda.length) { indice.push(['guia-ayuda', t.ayuda]); }
+    partes.push(
+      '<nav class="indice-guia" aria-labelledby="guia-indice"><h2 id="guia-indice" class="indice-guia__titulo">' + t.indice + '</h2><ol>' +
+      indice.map(function (e) { return '<li><a href="#' + e[0] + '" data-salto>' + escaparHTML(e[1]) + '</a></li>'; }).join('') +
+      '</ol></nav>'
+    );
+
+    partes.push('<section aria-labelledby="guia-por-que"><h2 id="guia-por-que" tabindex="-1">' + t.porQue + '</h2>');
     guia.introduccion.forEach(function (p) {
       partes.push('<p>' + escaparHTML(p) + '</p>');
     });
@@ -715,20 +769,20 @@
 
     if (guia.listaExtra) {
       partes.push(
-        '<section aria-labelledby="guia-extra"><h2 id="guia-extra">' + escaparHTML(guia.listaExtra.titulo) + '</h2><ul>' +
+        '<section aria-labelledby="guia-extra"><h2 id="guia-extra" tabindex="-1">' + escaparHTML(guia.listaExtra.titulo) + '</h2><ul>' +
         guia.listaExtra.elementos.map(function (e) { return '<li>' + escaparHTML(e) + '</li>'; }).join('') +
         '</ul></section>'
       );
     }
 
     partes.push(
-      '<section aria-labelledby="guia-pasos"><h2 id="guia-pasos">' + escaparHTML(guia.pasosTitulo) + '</h2><ol class="guia__pasos">' +
+      '<section aria-labelledby="guia-pasos"><h2 id="guia-pasos" tabindex="-1">' + escaparHTML(guia.pasosTitulo) + '</h2><ol class="guia__pasos">' +
       guia.pasos.map(function (p) { return '<li>' + escaparHTML(p) + '</li>'; }).join('') +
       '</ol></section>'
     );
 
     var ej = guia.ejemplo;
-    partes.push('<section class="guia__ejemplo" aria-labelledby="guia-ejemplo"><h2 id="guia-ejemplo">' + t.ejemplo + '</h2>');
+    partes.push('<section class="guia__ejemplo" aria-labelledby="guia-ejemplo"><h2 id="guia-ejemplo" tabindex="-1">' + t.ejemplo + '</h2>');
     ej.texto.forEach(function (p) {
       partes.push('<p>' + escaparHTML(p) + '</p>');
     });
@@ -741,7 +795,7 @@
     );
 
     partes.push(
-      '<section class="glosario" aria-labelledby="guia-terminos"><h2 id="guia-terminos">' + t.terminos + '</h2><dl>' +
+      '<section class="glosario" aria-labelledby="guia-terminos"><h2 id="guia-terminos" tabindex="-1">' + t.terminos + '</h2><dl>' +
       guia.terminos.map(function (t) {
         return '<div class="glosario__item"><dt>' + escaparHTML(t[0]) + '</dt><dd>' + escaparHTML(t[1]) + '</dd></div>';
       }).join('') +
@@ -750,7 +804,7 @@
 
     if (guia.ayuda && guia.ayuda.length) {
       partes.push(
-        '<section aria-labelledby="guia-ayuda"><h2 id="guia-ayuda">' + t.ayuda + '</h2><ul class="guia__ayuda">' +
+        '<section aria-labelledby="guia-ayuda"><h2 id="guia-ayuda" tabindex="-1">' + t.ayuda + '</h2><ul class="guia__ayuda">' +
         guia.ayuda.map(function (a) {
           return '<li><a href="' + escaparHTML(a.url) + '"' + (a.hreflang ? ' hreflang="' + a.hreflang + '"' : '') + ' rel="noopener">' + escaparHTML(a.texto) + '</a>. ' + escaparHTML(a.detalle) + '</li>';
         }).join('') +
@@ -763,7 +817,10 @@
         '<svg class="aviso__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></svg>' +
         '<p>' + t.aviso + '</p>' +
       '</div>',
-      '<p class="acciones"><a class="boton boton--secundario" href="' + hrefVolver + '" data-volver>' + iconoVolver + t.volver + '</a></p>'
+      origen
+        ? '<p class="acciones"><a class="boton boton--secundario" href="' + hrefOrigen + '" data-volver-origen>' + iconoVolver + t[origen.etiqueta] + '</a>' +
+          '<a class="boton boton--secundario" href="' + hrefVolver + '" data-volver>' + t.verTodas + '</a></p>'
+        : '<p class="acciones"><a class="boton boton--secundario" href="' + hrefVolver + '" data-volver>' + iconoVolver + t.volver + '</a></p>'
     );
 
     return partes.join('');
@@ -773,6 +830,8 @@
   function mostrarGuia(guia, enfocar) {
     guiaActual = guia.id;
     vistaGuia.innerHTML = htmlGuia(guia);
+    // La referencia se añade cuando el título existe (evita una referencia ARIA rota)
+    vistaGuia.setAttribute('aria-labelledby', 'titulo-guia');
     vistaListado.hidden = true;
     vistaGuia.hidden = false;
     document.title = localizar(guia).titulo + ' · ' + ui().tituloPagina + ' · ' + TITULO_BASE;
@@ -787,10 +846,16 @@
     guiaActual = null;
     vistaGuia.hidden = true;
     vistaGuia.innerHTML = '';
+    vistaGuia.removeAttribute('aria-labelledby');
     vistaListado.hidden = false;
     document.title = ui().tituloPagina + ' · ' + TITULO_BASE;
     actualizarControles();
     pintarListado(false);
+
+    if (guiaOrigen && (estado.q || estado.tema !== 'todos')) {
+      // Al volver con criterios activos se anuncia cuántas guías hay
+      anunciar(estadoResultados, estadoResultados.textContent);
+    }
 
     if (guiaOrigen) {
       // Devuelve el foco al enlace desde el que se abrió la guía
@@ -808,6 +873,7 @@
     var anterior = guiaActual;
     estado.q = datos.q || '';
     estado.tema = temaValido(datos.tema || 'todos');
+    estado.origen = datos.guia && ORIGENES[datos.origen] ? datos.origen : '';
 
     var guia = datos.guia ? buscarGuia(datos.guia) : null;
     if (guia) {
@@ -832,6 +898,12 @@
 
   botonRestablecer.addEventListener('click', function () {
     aplicarCriterios('', 'todos');
+  });
+
+  botonQuitarCriterios.addEventListener('click', function () {
+    aplicarCriterios('', 'todos');
+    // El botón desaparece: el foco pasa al encabezado de los resultados
+    tituloResultados.focus();
   });
 
   botonMostrarTodas.addEventListener('click', function () {
@@ -863,8 +935,47 @@
   });
 
   vistaGuia.addEventListener('click', function (evento) {
+    if (!esClicNormal(evento)) {
+      return;
+    }
+
+    // Índice: salta a la sección sin añadir entradas al historial
+    var salto = evento.target.closest('a[data-salto]');
+    if (salto) {
+      var destino = document.getElementById(salto.getAttribute('href').slice(1));
+      if (destino) {
+        evento.preventDefault();
+        destino.focus({ preventScroll: true });
+        destino.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+      return;
+    }
+
+    // U02: volver al módulo de origen (solo rutas de ORIGENES)
+    var volverOrigen = evento.target.closest('a[data-volver-origen]');
+    if (volverOrigen) {
+      var origen = ORIGENES[estado.origen];
+      if (!origen) {
+        return;
+      }
+      evento.preventDefault();
+      var referencia = null;
+      try { referencia = new URL(document.referrer); } catch (e) { referencia = null; }
+      var vieneDelOrigen = referencia && referencia.origin === window.location.origin &&
+        referencia.pathname.split('/').pop() === origen.href;
+      // El módulo de origen devuelve el foco al consejo desde el que se abrió
+      try { window.sessionStorage.setItem('ctrlme.volver-desde-guia', JSON.stringify({ destino: origen.href, guia: guiaActual })); } catch (e) { /* sin almacenamiento de sesión */ }
+      if (vieneDelOrigen && history.state && !history.state.desdeListado && history.length > 1) {
+        // Se llegó desde ese módulo: Atrás conserva su estado y su posición
+        history.back();
+      } else {
+        window.location.href = volverOrigen.getAttribute('href');
+      }
+      return;
+    }
+
     var enlace = evento.target.closest('a[data-volver]');
-    if (!enlace || !esClicNormal(evento)) {
+    if (!enlace) {
       return;
     }
     evento.preventDefault();
@@ -873,7 +984,9 @@
       history.back();
       return;
     }
-    // Se entró directamente a la guía: el listado se abre como una página nueva
+    // Se entró directamente a la guía (o desde otro módulo): el listado se
+    // abre como una página nueva
+    estado.origen = '';
     var origen = guiaActual;
     history.pushState({ vista: 'listado', q: estado.q, tema: estado.tema }, '', crearURL(estado));
     mostrarListado(origen);
@@ -908,9 +1021,9 @@
     }
 
     history.replaceState(
-      { vista: guia ? 'guia' : 'listado', guia: guia ? guia.id : '', q: datos.q, tema: datos.tema, desdeListado: false },
+      { vista: guia ? 'guia' : 'listado', guia: guia ? guia.id : '', q: datos.q, tema: datos.tema, origen: guia ? datos.origen : '', desdeListado: false },
       '',
-      crearURL({ guia: guia ? guia.id : '', q: datos.q, tema: datos.tema })
+      crearURL({ guia: guia ? guia.id : '', q: datos.q, tema: datos.tema, origen: guia ? datos.origen : '' })
     );
     aplicarEstado(datos, false);
   }

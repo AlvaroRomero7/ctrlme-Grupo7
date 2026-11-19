@@ -1,7 +1,12 @@
 # ctrlme-Grupo7
 Prototipo web y móvil de Ctrl+Me — IPO, grupo 7
 
-Prototipo de alta fidelidad **v2.0** de Ctrl+Me para la práctica 2 (Usabilidad y Accesibilidad) de Interacción Persona-Ordenador. Está hecho con HTML, CSS y JavaScript, sin frameworks, sin *backend* y sin proceso de compilación. Una misma página se adapta a PC y a móvil.
+Prototipo de alta fidelidad **v3.0** de Ctrl+Me para la práctica 2 (Usabilidad y Accesibilidad) de Interacción Persona-Ordenador. Está hecho con HTML, CSS y JavaScript, sin frameworks, sin *backend* y sin proceso de compilación. Una misma página se adapta a PC y a móvil.
+
+- **v3.0** (rama `feature/v3`): mejoras de las evaluaciones de los compañeros (U01–U03, A01–A07) y de una auditoría propia. Todo está explicado en [`docs/registro-cambios-v3.md`](docs/registro-cambios-v3.md).
+- **v2.0** se conserva en la etiqueta git `v2.0` (`git checkout v2.0`) y en `ctrlme-v2.0.zip`.
+
+Los cuatro módulos (Test, Huella, Limpieza y Aprender) están implementados. Inicio y Aprender están en español e inglés; Test, Huella y Limpieza solo en español, y la interfaz lo indica.
 
 ## Cómo ejecutarlo
 
@@ -16,19 +21,27 @@ Después, abre <http://127.0.0.1:8000/> en el navegador. Si `python` no funciona
 ## Estructura
 
 ```text
-index.html              Inicio (base compartida)
-test.html               Página base del módulo Test (pendiente)
-huella.html             Página base del módulo Huella (pendiente)
-limpieza.html           Página base del módulo Limpieza (pendiente)
-aprender.html           Módulo Aprender
-assets/css/comun.css    Estilos comunes (compartido)
-assets/css/aprender.css Estilos de Aprender
-assets/js/comun.js      JavaScript común (compartido)
-assets/js/aprender.js   Datos y lógica de Aprender
-assets/img/             Logotipo e ilustraciones SVG de Aprender
-docs/registro-ia.md                Registro de uso de IA (prompt literal y herramientas)
-docs/registro-tecnico-aprender.md  Requisitos → implementación → comprobaciones
+index.html                 Inicio (base compartida)
+test.html                  Test de hábitos digitales
+huella.html                Mi huella digital
+limpieza.html              Limpieza
+aprender.html              Aprender
+assets/css/comun.css       Estilos comunes (compartido)
+assets/css/<módulo>.css    Estilos de cada módulo
+assets/js/comun.js         JavaScript común: navegación, preferencias, idioma (compartido)
+assets/js/inicio.js        Acción recomendada de Inicio según el progreso del Test (v3.0)
+assets/js/<módulo>.js      Lógica de cada módulo
+assets/img/                Logotipo e ilustraciones SVG de Aprender (es y en)
+docs/registro-cambios-v3.md        Cambios v2.0 → v3.0, pruebas y pendientes
+docs/capturas-v3/                  Capturas reales de v3.0 (web y móvil) y estados que capturar a mano
+docs/pruebas/auditoria-contraste.js  Auditoría de contraste para la consola (no sustituye a WAVE)
+docs/pruebas/capturas.mjs            Genera las capturas con Chrome sin interfaz
+docs/registro-ia.md                Registro de uso de IA (prompts literales y herramientas)
+docs/registro-tecnico-aprender.md  Requisitos de Aprender → implementación → comprobaciones
+docs/registro-tecnico-limpieza.md  Registro técnico de Limpieza
 ```
+
+Datos que se guardan en el navegador (`localStorage`), sin servidor: `ctrlme.test-habitos.v1` (Test), `ctrlme_huella_v1` (Huella) y `ctrlme-idioma`, `ctrlme-texto` y `ctrlme-tema` (preferencias). **No cambiéis estas claves:** se perderían los datos guardados.
 
 ## Base compartida (preparada por Álvaro)
 
@@ -44,7 +57,8 @@ docs/registro-tecnico-aprender.md  Requisitos → implementación → comprobaci
   - **Tamaño del texto:** Normal, Grande (125 %) o Muy grande (150 %), en porcentaje para respetar el tamaño del navegador.
   - **Tema:** Claro, Oscuro o Según el dispositivo (`prefers-color-scheme`).
   - Se aplican al momento, se guardan en el navegador (`localStorage`) y valen para todas las páginas. Es un panel desplegable (no modal) con `aria-expanded`; Escape o «Cerrar preferencias» lo cierran y devuelven el foco al botón.
-- **Páginas pendientes:** `test.html`, `huella.html` y `limpieza.html` dicen «Módulo pendiente de desarrollo», resumen lo previsto según los RF de la práctica 1 y enlazan a Inicio y a Aprender. No tienen botones que simulen funciones.
+- **Inicio (v3.0, U01):** bloque «Recomendado para empezar» con un único botón principal («Empezar el test», «Continuar el test» o «Ver mis resultados del test», según lo guardado) y debajo las cuatro tarjetas con su estado («Disponible», con icono).
+- **Componentes v3.0** (`comun.css`, apartado 9): índice `.indice-guia` («En esta guía»), recuadro `.criterios-activos` y estado `.estado-modulo`.
 
 ## Módulo Aprender
 
@@ -61,23 +75,21 @@ docs/registro-tecnico-aprender.md  Requisitos → implementación → comprobaci
 
 Para añadir o editar guías, modifica el array `GUIAS` de `assets/js/aprender.js` y su traducción en `GUIAS_EN`. Los temas están en `TEMAS` y `TEMAS_EN`, y cada tema necesita su botón de filtro en `aprender.html`.
 
-## Cómo trabajar en los módulos pendientes
+## Novedades de v3.0 por módulo
 
-Cada módulo trabaja en sus propios archivos:
+- **Test:** «Cómo funciona» antes de empezar (las 10 preguntas son obligatorias). Mapa «Ir a una pregunta» para saltar sin perder respuestas (U03). Aviso de preguntas pendientes en la revisión. Colores del resultado y de las prioridades unificados con la paleta (A04). Los consejos abren la guía con `&origen=test` y se puede volver a los resultados (U02). Preguntas, puntuación y clave de guardado sin cambios.
+- **Huella:** búsqueda por nombre y detalles combinable con el filtro, recuento, «Restablecer búsqueda y filtros», confirmación de borrado clara y gestión del foco tras editar o eliminar. Estilos con las variables comunes: ahora funciona en el tema oscuro y en «Según el dispositivo».
+- **Limpieza:** búsqueda y situaciones en la dirección (`?q=…&sit=…`), «Resumen» e índice en el detalle.
+- **Aprender:** «Volver a mis resultados del test» cuando la guía se abre desde el Test (solo orígenes admitidos en `ORIGENES`), recuadro de filtros activos e índice en cada guía.
 
-| Módulo | Página | Estilos (crear) | Lógica (crear) |
-|---|---|---|---|
-| Test | `test.html` | `assets/css/test.css` | `assets/js/test.js` |
-| Huella | `huella.html` | `assets/css/huella.css` | `assets/js/huella.js` |
-| Limpieza | `limpieza.html` | `assets/css/limpieza.css` | `assets/js/limpieza.js` |
-
-En cada página pendiente, sustituye el contenido entre los comentarios `INICIO DEL CONTENIDO DEL MÓDULO` y `FIN DEL CONTENIDO DEL MÓDULO` y deja un único `<h1>`. Los comentarios del `<head>` indican dónde enlazar el CSS y el JS del módulo (el JS, con `defer` y después de `comun.js`).
+Cada módulo tiene sus propios archivos (`<módulo>.html`, `assets/css/<módulo>.css` y `assets/js/<módulo>.js`). El JS se enlaza con `defer` después de `comun.js`.
 
 ### Archivos compartidos: coordinar antes de cambiarlos
 
 - `assets/css/comun.css` y `assets/js/comun.js`.
 - **La cabecera y la navegación**, que están copiadas en las 5 páginas HTML: si cambia un nombre, un icono o un enlace, hay que cambiarlo en todas.
-- `index.html` (tarjetas de los módulos): al terminar un módulo, cambia su etiqueta a «Disponible» y su texto, también en inglés (`TEXTOS_EN` de `comun.js`, claves `inicio.*`).
+- `index.html` (tarjetas de los módulos y acción recomendada) y sus textos en inglés (`TEXTOS_EN` de `comun.js`, claves `inicio.*`).
+- Si otro módulo enlaza a una guía de Aprender y debe poder volver a él, añádelo a `ORIGENES` en `aprender.js` (solo rutas internas).
 - `assets/img/logo.svg`.
 
 ### Colores y componentes reutilizables (`comun.css`)
@@ -125,6 +137,10 @@ Con el servidor en marcha, abre estas URL en el navegador:
 - <http://127.0.0.1:8000/test.html>, <http://127.0.0.1:8000/huella.html> y <http://127.0.0.1:8000/limpieza.html>
 - <http://127.0.0.1:8000/aprender.html>
 - Sin resultados: <http://127.0.0.1:8000/aprender.html?q=xyz>
+- Filtros activos: <http://127.0.0.1:8000/aprender.html?q=datos&tema=ia>
+- Guía abierta desde el Test: <http://127.0.0.1:8000/aprender.html?guia=cuentas&origen=test>
+- Limpieza, detalle: <http://127.0.0.1:8000/limpieza.html?guia=cuentas>
+- Estados del Test (bienvenida, pregunta con mapa, revisión, resultados) y de Huella (con datos, búsqueda): se alcanzan usando la propia interfaz; WAVE analiza lo que se está mostrando en ese momento.
 - Las guías:
   - <http://127.0.0.1:8000/aprender.html?guia=visibilidad>
   - <http://127.0.0.1:8000/aprender.html?guia=cuentas>
@@ -136,4 +152,8 @@ Con el servidor en marcha, abre estas URL en el navegador:
 
 **Contraste:** introduce los pares de la tabla de colores en un validador, por ejemplo el WebAIM Contrast Checker (<https://webaim.org/resources/contrastchecker/>), o usa la pestaña *Contrast* de WAVE. Para probar el móvil, usa el modo de dispositivo de las herramientas de desarrollo (por ejemplo, 375 px y 320 px de ancho).
 
-Estas validaciones todavía **no se han hecho**. Consulta `docs/registro-tecnico-aprender.md` para ver qué está comprobado y qué falta.
+Revisad cada pantalla en los temas **claro y oscuro** (y en «Según el dispositivo» con el sistema en oscuro).
+
+**Auditoría propia de apoyo (no es WAVE):** con el servidor en marcha, abre la consola de las herramientas de desarrollo en `http://127.0.0.1:8000/index.html`, pega `docs/pruebas/auditoria-contraste.js` y ejecuta `await CtrlMeAuditoria.ejecutar()`. Devuelve los textos, límites de campos y contornos de foco por debajo del mínimo en cada página y tema.
+
+**WAVE y el validador de contraste externo todavía no se han ejecutado** (no estaban disponibles en el entorno en el que se hizo v3.0). Consulta `docs/registro-cambios-v3.md` para ver qué está comprobado y qué falta.

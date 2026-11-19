@@ -244,3 +244,28 @@
     border-width: 4px;
   }
 }
+
+/* ---------- v3.0 ---------- */
+/* Enlace secundario junto a «Volver a mis resultados del test» */
+.guia__volver {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.guia__otras {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tactil-minimo);
+}
+
+/* Bloques largos: más separación entre pasos y elementos de lista */
+.guia__pasos li + li,
+.guia section > ul li + li {
+  margin-top: 0.625rem;
+}
+
+.guia section + section {
+  margin-top: 0.5rem;
+}

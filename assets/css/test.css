@@ -58,7 +58,7 @@
 .test__progreso::-webkit-progress-value { background: var(--color-principal); border-radius: 1rem; }
 .test__progreso::-moz-progress-bar { background: var(--color-principal); border-radius: 1rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .test__opcion { transition: border-color .15s ease, background-color .15s ease; }
+  html.listo .test__opcion { transition: border-color .15s ease, background-color .15s ease; }
 }
 
 /* Resultado: color acompañado de puntuación y descripción textual. */
@@ -71,16 +71,17 @@
 .test__resultado .test__progreso::-webkit-progress-value { background: var(--test-color); }
 .test__resultado .test__progreso::-moz-progress-bar { background: var(--test-color); }
 
-/* El valor exacto define el color, sin saltos entre franjas.
-   Cifra oscura sobre el color para que el amarillo también sea legible. */
+/* A04 (v3.0): cifra con el color de texto sobre el fondo suave del nivel
+   y borde del color del nivel. Funciona igual en los temas claro y oscuro. */
 .test__resultado .test__puntuacion {
   display: inline-block;
   padding: .125rem .75rem;
   border-radius: var(--radio);
-  color: #111827;
-  background: var(--test-color);
+  color: var(--color-texto);
+  background: var(--test-fondo, var(--color-principal-suave));
+  border: 2px solid var(--test-color, var(--color-principal));
 }
-.test__resultado .test__nivel { color: #111827; }
+.test__resultado .test__nivel { color: var(--color-texto); }
 
 /* Resultados: una acción visible y el detalle bajo petición. */
 .test__resumen { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin: .75rem 0 1rem; }
@@ -120,6 +121,38 @@
 
 /* La prioridad se identifica siempre por texto, además del color. */
 .test__prioridad { display: inline-block; margin: 0 0 .5rem; padding: .125rem .5rem; font-size: .75rem; line-height: 1.5; font-weight: bold; border: 1px solid transparent; }
-.test__prioridad--0 { color: #FFFFFF; background: #B91C1C; }
-.test__prioridad--1 { color: #422006; background: #FDE047; }
-.test__prioridad--2 { color: #FFFFFF; background: #166534; }
+/* A04 (v3.0): mismos colores semánticos que el resto de la interfaz
+   (en v2.0: rojo, amarillo #FDE047 y verde intensos). El nivel también se
+   indica con texto y con ●●● / ●●○ / ●○○. */
+.test__prioridad { border-radius: var(--radio-pequeno); }
+.test__prioridad--0 { color: var(--color-error); background: var(--color-error-suave); border-color: var(--color-error); }
+.test__prioridad--1 { color: var(--color-aviso-texto); background: var(--color-aviso-suave); border-color: var(--color-aviso-texto); }
+.test__prioridad--2 { color: var(--color-confirmacion); background: var(--color-confirmacion-suave); border-color: var(--color-confirmacion); }
+
+/* ---------- v3.0 ---------- */
+.test__instrucciones li + li { margin-top: .5rem; }
+
+/* U03: mapa de preguntas */
+.test__mapa { margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--color-borde-suave); }
+.test__mapa-titulo { font-weight: bold; margin: 0 0 .25rem; }
+.test__mapa-lista { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .75rem 0 0; }
+.test__mapa-lista li + li { margin-top: 0; }
+.test__mapa-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .125rem;
+  min-width: 3rem; min-height: var(--tactil-minimo); padding: .25rem .5rem;
+  font: inherit; font-weight: bold; cursor: pointer;
+  color: var(--color-texto); background: var(--color-superficie);
+  border: 2px solid var(--color-borde-control); border-radius: var(--radio-pequeno);
+}
+.test__mapa-boton:hover { border-color: var(--color-principal); color: var(--color-principal); }
+.test__mapa-boton--hecha { background: var(--color-principal-suave); border-color: var(--color-principal); }
+.test__mapa-marca { min-width: .75em; color: var(--color-principal); }
+/* Pregunta actual: borde más grueso + subrayado, además del color */
+.test__mapa-boton[aria-current="step"] { border-width: 3px; border-color: var(--color-principal); text-decoration: underline; text-underline-offset: .2em; }
+.test__acciones-mapa { margin-top: 1rem; }
+
+/* Revisión: preguntas pendientes */
+.test__pendientes { margin: 1rem 0 1.5rem; }
+.test__pendientes-lista { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .75rem 0 0; }
+.test__pendientes-lista li + li { margin-top: 0; }
+.test__revision--pendiente { border-left: 4px solid var(--color-aviso-texto); }

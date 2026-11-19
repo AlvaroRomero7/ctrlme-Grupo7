@@ -51,11 +51,24 @@
   }
   function bienvenida() {
     var hay = estado.respuestas.some(function (r) { return r !== null; });
-    vista.innerHTML = '<section class="tarjeta test__panel"><span class="test__entrada">ANTES DE EMPEZAR</span><h2 tabindex="-1" data-foco style="margin-top:1rem">Lo que haces cada día cuenta</h2><p>Piensa en cómo usas el móvil, tus cuentas y las redes. Elige lo que sueles hacer, aunque no sea lo que te gustaría responder.</p><div class="test__datos"><span>3–5 minutos</span><span>10 preguntas</span><span>Sin registro</span></div><p>Revisarás tus respuestas antes de ver una orientación sobre contraseñas, privacidad, redes sociales y seguridad.</p><p>No escribas contraseñas ni datos personales. Ctrl+Me no consulta tus cuentas ni detecta si estás a salvo.</p><div class="acciones">' + boton(hay ? 'Continuar mi test' : 'Empezar el test', 'empezar', true) + (hay ? boton('Borrar mis respuestas', 'borrar') : '') + '</div></section>';
+    vista.innerHTML = '<section class="tarjeta test__panel"><span class="test__entrada">ANTES DE EMPEZAR</span><h2 tabindex="-1" data-foco style="margin-top:1rem">Lo que haces cada día cuenta</h2><p>Piensa en cómo usas el móvil, tus cuentas y las redes. Elige lo que sueles hacer, aunque no sea lo que te gustaría responder.</p><div class="test__datos"><span>3–5 minutos</span><span>10 preguntas</span><span>Sin registro</span></div><p>Revisarás tus respuestas antes de ver una orientación sobre contraseñas, privacidad, redes sociales y seguridad.</p><h3>Cómo funciona</h3><ul class="test__instrucciones"><li><strong>Las 10 preguntas son obligatorias</strong> para ver el resultado. En las preguntas 4 a 7, si no te pasa, puedes elegir una opción como «No utilizo herramientas de IA».</li><li>Puedes ir hacia delante y hacia atrás, o saltar a cualquier pregunta desde «Ir a una pregunta». Tus respuestas se conservan.</li><li>Antes del resultado verás todas tus respuestas y podrás cambiarlas.</li></ul><p>No escribas contraseñas ni datos personales. Ctrl+Me no consulta tus cuentas ni detecta si estás a salvo.</p><div class="acciones">' + boton(hay ? 'Continuar mi test' : 'Empezar el test', 'empezar', true) + (hay ? boton('Borrar mis respuestas', 'borrar') : '') + '</div></section>';
+  }
+  // U03 (v3.0): mapa para saltar a cualquier pregunta sin perder respuestas
+  function mapaPreguntas(actual) {
+    return '<nav class="test__mapa" aria-labelledby="test-mapa-titulo"><p id="test-mapa-titulo" class="test__mapa-titulo">Ir a una pregunta</p>' +
+      '<p class="test__nota"><span aria-hidden="true">✓</span> = respondida. Puedes dejar una pregunta para más tarde, pero tendrás que responderla antes de ver el resultado.</p><ol class="test__mapa-lista">' +
+      preguntas.map(function (q, j) {
+        var hecha = valido(estado.respuestas[j], j);
+        return '<li><button type="button" class="test__mapa-boton' + (hecha ? ' test__mapa-boton--hecha' : '') + '" data-ir="' + j + '"' +
+          (j === actual ? ' aria-current="step"' : '') +
+          ' aria-label="Pregunta ' + (j + 1) + ', ' + q[0] + ': ' + (hecha ? 'respondida' : 'sin responder') + (j === actual ? ' (pregunta actual)' : '') + '">' +
+          (j + 1) + '<span class="test__mapa-marca" aria-hidden="true">' + (hecha ? '✓' : '') + '</span></button></li>';
+      }).join('') + '</ol></nav>';
   }
   function pregunta() {
     var i = estado.paso, q = preguntas[i], n = estado.respuestas.filter(function(r) { return r !== null; }).length;
-    vista.innerHTML = '<div class="test__cabecera"><p>Pregunta ' + (i+1) + ' de 10</p><span class="etiqueta">' + q[0] + '</span></div><label class="solo-lector" for="test-progreso">Preguntas respondidas: ' + n + ' de 10</label><progress id="test-progreso" class="test__progreso" max="10" value="' + n + '">' + n + ' de 10</progress><form class="tarjeta test__panel" id="test-form"><fieldset class="test__pregunta"><legend tabindex="-1" data-foco>' + q[1] + '</legend><p class="test__nota">Elige la opción que mejor describa tu hábito actual.</p><div class="test__opciones">' + opciones(i).map(function (o, j) { return '<label class="test__opcion"><input type="radio" name="respuesta" value="' + j + '"' + (estado.respuestas[i] === j ? ' checked' : '') + '><span>' + o + '</span></label>'; }).join('') + '</div></fieldset><p id="test-error" class="test__error" role="alert"></p><div class="acciones">' + boton('Anterior', 'anterior') + '<button class="boton boton--principal" type="submit">' + (editando ? 'Guardar y volver a la revisión' : i === 9 ? 'Revisar mis respuestas' : 'Siguiente') + '</button></div></form>';
+    vista.innerHTML = '<div class="test__cabecera"><p>Pregunta ' + (i+1) + ' de 10</p><span class="etiqueta">' + q[0] + '</span></div><label class="solo-lector" for="test-progreso">Preguntas respondidas: ' + n + ' de 10</label><progress id="test-progreso" class="test__progreso" max="10" value="' + n + '">' + n + ' de 10</progress><form class="tarjeta test__panel" id="test-form"><fieldset class="test__pregunta"><legend tabindex="-1" data-foco>' + q[1] + '</legend><p class="test__nota">Elige la opción que mejor describa tu hábito actual.</p><div class="test__opciones">' + opciones(i).map(function (o, j) { return '<label class="test__opcion"><input type="radio" name="respuesta" value="' + j + '"' + (estado.respuestas[i] === j ? ' checked' : '') + '><span>' + o + '</span></label>'; }).join('') + '</div></fieldset><p id="test-error" class="test__error" role="alert"></p><div class="acciones">' + boton('Anterior', 'anterior') + '<button class="boton boton--principal" type="submit">' + (editando ? 'Guardar y volver a la revisión' : i === 9 ? 'Revisar mis respuestas' : 'Siguiente') + '</button></div></form>' +
+      mapaPreguntas(i) + '<div class="acciones test__acciones-mapa">' + boton('Revisar todas mis respuestas', 'revisar') + '</div>';
     document.getElementById('test-form').addEventListener('submit', function (e) {
       e.preventDefault();
       if (!valido(estado.respuestas[i], i)) { document.getElementById('test-error').textContent = 'Selecciona una respuesta para continuar.'; vista.querySelector('input').focus(); return; }
@@ -63,8 +76,20 @@
       guardar(); pintar(); foco();
     });
   }
+  function pendientesTest() {
+    return preguntas.map(function (q, i) { return i; }).filter(function (i) { return !valido(estado.respuestas[i], i); });
+  }
+  function avisoPendientes() {
+    var faltan = pendientesTest();
+    if (!faltan.length) return '';
+    return '<div class="aviso aviso--pendiente test__pendientes" id="test-pendientes" tabindex="-1"><div><p class="aviso__titulo">' +
+      (faltan.length === 1 ? 'Te falta 1 pregunta por responder' : 'Te faltan ' + faltan.length + ' preguntas por responder') + '</p>' +
+      '<p>Responde todas para ver tu resultado.</p><ul class="test__pendientes-lista">' +
+      faltan.map(function (i) { return '<li><button type="button" class="boton boton--secundario" data-editar="' + i + '">Responder la pregunta ' + (i + 1) + '</button></li>'; }).join('') +
+      '</ul></div></div>';
+  }
   function revision() {
-    vista.innerHTML = '<h2 tabindex="-1" data-foco>Revisa tus respuestas</h2><p>Puedes modificar cualquier respuesta antes de ver tu orientación.</p><ol class="test__revision">' + preguntas.map(function(q,i) { return '<li class="tarjeta"><h3>' + (i+1) + '. ' + q[1] + '</h3><p>' + (opciones(i)[estado.respuestas[i]] || 'Sin responder') + '</p><button class="boton boton--secundario" data-editar="' + i + '" aria-label="Modificar respuesta ' + (i+1) + ': ' + q[0] + '">Modificar respuesta ' + (i+1) + '</button></li>'; }).join('') + '</ol><div class="acciones">' + boton('Volver a la última pregunta', 'ultima') + boton('Ver mis resultados', 'resultados', true) + '</div>';
+    vista.innerHTML = '<h2 tabindex="-1" data-foco>Revisa tus respuestas</h2><p>Puedes modificar cualquier respuesta antes de ver tu orientación.</p>' + avisoPendientes() + '<ol class="test__revision">' + preguntas.map(function(q,i) { var hecha = valido(estado.respuestas[i], i); return '<li class="tarjeta' + (hecha ? '' : ' test__revision--pendiente') + '"><h3>' + (i+1) + '. ' + q[1] + '</h3><p>' + (hecha ? opciones(i)[estado.respuestas[i]] : '<strong>Sin responder</strong>') + '</p><button class="boton boton--secundario" data-editar="' + i + '" aria-label="' + (hecha ? 'Modificar respuesta ' : 'Responder la pregunta ') + (i+1) + ': ' + q[0] + '">' + (hecha ? 'Modificar respuesta ' : 'Responder la pregunta ') + (i+1) + '</button></li>'; }).join('') + '</ol><p id="test-error-revision" class="test__error" role="alert"></p><div class="acciones">' + boton('Volver a la última pregunta', 'ultima') + boton('Ver mis resultados', 'resultados', true) + '</div>';
   }
   function calcular() {
     var categorias = {};
@@ -77,12 +102,11 @@
     Object.keys(categorias).forEach(function(c) { puntos += categorias[c].puntos; max += categorias[c].max; });
     return { categorias:categorias, total:max ? Math.round(puntos / max * 100) : null };
   }
-  // Matiz continuo: rojo (0°), amarillo (60°), verde (120°).
-  function colorResultado(valor) {
-    if (valor === null) return '';
-    var matiz = Math.max(0, Math.min(100, valor)) * 1.2;
-    return '--test-color:hsl(' + matiz + ' 90% 55%);--test-fondo:hsl(' + matiz + ' 90% 88%);';
-  }
+  // A04 (v3.0): el color del resultado sale de los tres colores semánticos
+  // de la interfaz (error, aviso y confirmación) según data-nivel, y siempre
+  // va acompañado de la cifra y de un texto. En v2.0 era un matiz continuo
+  // rojo-amarillo-verde distinto del resto de la paleta.
+  function colorResultado() { return ''; }
   function nivel(valor) {
     return valor === null ? 'neutro' : valor >= 80 ? 'verde' : valor >= 50 ? 'amarillo' : 'rojo';
   }
@@ -123,8 +147,8 @@
   function tarjetaConsejo(x) {
     var prioridad = prioridadConsejo(x);
     var nombres = ['Alta', 'Media', 'Baja'];
-    return '<li class="tarjeta test__recomendacion" data-prioridad="' + prioridad + '"><p class="etiqueta test__prioridad test__prioridad--' + prioridad + '">Prioridad ' + nombres[prioridad].toLowerCase() + '</p><h3>' + accionesCortas[x.i][0] + '</h3>' +
-      '<a class="boton boton--principal" href="aprender.html?guia=' + x.q[4] + '">' + accionesCortas[x.i][1] + '<span aria-hidden="true"> →</span></a>' +
+    return '<li class="tarjeta test__recomendacion" data-prioridad="' + prioridad + '"><p class="etiqueta test__prioridad test__prioridad--' + prioridad + '"><span aria-hidden="true">' + ['●●●', '●●○', '●○○'][prioridad] + ' </span>Prioridad ' + nombres[prioridad].toLowerCase() + '</p><h3>' + accionesCortas[x.i][0] + '</h3>' +
+      '<a class="boton boton--principal" href="aprender.html?guia=' + x.q[4] + '&amp;origen=test" data-guia="' + x.q[4] + '">' + accionesCortas[x.i][1] + '<span aria-hidden="true"> →</span></a>' +
       '<details class="test__motivo"><summary>¿Por qué este consejo?</summary>' + motivosConsejo[x.i].map(function(texto) { return '<p>' + texto + '</p>'; }).join('') + '</details></li>';
   }
   function resultados() {
@@ -159,10 +183,18 @@
     var n = estado.respuestas.filter(function(r) { return r !== null; }).length;
     document.getElementById('test-progreso').value = n;
     vista.querySelector('label[for="test-progreso"]').textContent = 'Preguntas respondidas: ' + n + ' de 10';
+    // Mapa de preguntas: la actual pasa a «respondida»
+    var actual = vista.querySelector('.test__mapa-boton[data-ir="' + estado.paso + '"]');
+    if (actual) {
+      actual.classList.add('test__mapa-boton--hecha');
+      actual.querySelector('.test__mapa-marca').textContent = '✓';
+      actual.setAttribute('aria-label', 'Pregunta ' + (estado.paso + 1) + ', ' + preguntas[estado.paso][0] + ': respondida (pregunta actual)');
+    }
   });
   vista.addEventListener('click', function(e) {
     var b = e.target.closest('button'); if (!b) return;
-    if (b.hasAttribute('data-editar')) { estado.paso = Number(b.dataset.editar); estado.pantalla = 'pregunta'; editando = true; }
+    if (b.hasAttribute('data-ir')) { estado.paso = Number(b.dataset.ir); estado.pantalla = 'pregunta'; editando = false; }
+    else if (b.hasAttribute('data-editar')) { estado.paso = Number(b.dataset.editar); estado.pantalla = 'pregunta'; editando = true; }
     else {
       var a = b.dataset.accion; if (!a) return;
       if (a === 'borrar') {
@@ -175,9 +207,42 @@
       if (a === 'anterior') { if (editando) { estado.pantalla = 'revision'; editando = false; } else if (estado.paso > 0) estado.paso--; else estado.pantalla = 'bienvenida'; }
       if (a === 'ultima') { estado.paso = 9; estado.pantalla = 'pregunta'; }
       if (a === 'revisar') estado.pantalla = 'revision';
-      if (a === 'resultados') { if (!completo()) return; estado.pantalla = 'resultados'; }
+      if (a === 'resultados') {
+        if (!completo()) {
+          // En v2.0 no pasaba nada al pulsar; ahora se explica qué falta
+          var faltan = pendientesTest().map(function (i) { return i + 1; });
+          var error = document.getElementById('test-error-revision');
+          if (error) error.textContent = 'Todavía no puedes ver el resultado: ' + (faltan.length === 1 ? 'falta la pregunta ' : 'faltan las preguntas ') + faltan.join(', ') + '.';
+          var avisoP = document.getElementById('test-pendientes');
+          if (avisoP) { avisoP.focus(); avisoP.scrollIntoView({ block:'nearest' }); }
+          return;
+        }
+        estado.pantalla = 'resultados';
+      }
     }
     guardar(); pintar(); foco();
   });
   pintar();
+  // U02 (v3.0): al volver desde una guía abierta en los resultados, el foco
+  // va al consejo de origen. La guía llega por sessionStorage (si se vuelve
+  // con el historial) o por la dirección test.html#consejo-<guía>.
+  function enfocarConsejo() {
+    var guia = null;
+    try {
+      var dato = JSON.parse(window.sessionStorage.getItem('ctrlme.volver-desde-guia'));
+      window.sessionStorage.removeItem('ctrlme.volver-desde-guia');
+      if (dato && dato.destino === 'test.html') guia = dato.guia;
+    } catch (_) { guia = null; }
+    var ancla = /^#consejo-([a-z]+)$/.exec(window.location.hash);
+    if (ancla) {
+      guia = ancla[1];
+      history.replaceState(null, '', window.location.pathname);
+    }
+    if (!guia || !/^[a-z]+$/.test(guia) || estado.pantalla !== 'resultados') return;
+    // Si esa guía no corresponde a ningún consejo actual, el foco va al título del resultado
+    var consejo = vista.querySelector('a[data-guia="' + guia + '"]') || vista.querySelector('[data-foco]');
+    if (consejo) { consejo.focus({ preventScroll: true }); consejo.scrollIntoView({ block:'center' }); }
+  }
+  enfocarConsejo();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) enfocarConsejo(); });
 })();
